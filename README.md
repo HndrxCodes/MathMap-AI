@@ -23,7 +23,7 @@ A wrong answer tells a student very little. MathMap traces it back to a *specifi
 
 ## How it works
 
-1. **Diagnose.** A 10-question scan (*Find my root cause*) covers four foundations, or a 15-question focused test covers one topic (Limits). Each question has five options. Every wrong option is the result of one specific mistake and carries a misconception code and a short reason. The server shuffles option order per session and never sends the answer key or misconception codes to the browser during a test.
+1. **Diagnose.** A 10-question scan (*Find my root cause*) covers four foundations, or a 15-question focused test covers two main topics (Limits & Algebra). Each question has five options. Every wrong option is the result of one specific mistake and carries a misconception code and a short reason. The server shuffles option order per session and never sends the answer key or misconception codes to the browser during a test.
 2. **Score.** Mastery per concept is `(correct + 1) / (total + 2)` (rule of succession), so two or three questions never overstate the evidence. `strong` is 0.70 or higher, `developing` is 0.45 or higher, and below that is `needs work`. "I don't know" counts as incorrect and carries no misconception.
 3. **Map.** Mistakes are linked to root concepts on the prerequisite graph, and the result shows a learning path with a *Start here* marker. The path is Integer Operations → Basic Algebra → Factoring → (Quadratic Equations) and Basic Algebra → Functions; Limits need Factoring and Functions.
 4. **Learn.** Tap any topic on the path for a short lesson. Open any wrong answer and tap *Ask the tutor about this* for an explanation of the student's specific mistake.
