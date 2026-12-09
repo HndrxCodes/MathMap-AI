@@ -4,32 +4,20 @@ from app.agent import run_agent_turn
 
 app = FastAPI(title="MathMap AI")
 
-import time
-from collections import defaultdict, deque
+import os
 from fastapi import Request
-from fastapi.responses import JSONResponse
+from app.ratelimit import guard, client_ip
 
-_RL_PATHS = ("/api/tutor", "/api/agent/chat", "/api/navigator")  # endpoint yang memanggil LLM
-_RL_PER_IP, _RL_TOTAL = 40, 800  # permintaan per jam
-_hits, _all = defaultdict(deque), deque()
+# Pembatas pemakaian ada di app/ratelimit.py dan dipanggil langsung di tiap
+# endpoint yang memanggil LLM (tutor, lesson, navigator, agent).
 
-
-@app.middleware("http")
-async def _limit(request: Request, call_next):
-    if request.url.path.startswith(_RL_PATHS):
-        now = time.time()
-        ip = request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else "?")
-        q = _hits[ip]
-        while q and now - q[0] > 3600:
-            q.popleft()
-        while _all and now - _all[0] > 3600:
-            _all.popleft()
-        if len(q) >= _RL_PER_IP or len(_all) >= _RL_TOTAL:
-            return JSONResponse({"reply": "The tutor has reached its hourly limit. Please try again a little later.",
-                                 "lesson": "", "error": "rate_limited"})
-        q.append(now)
-        _all.append(now)
-    return await call_next(request)
+if os.environ.get("DEBUG_WHOAMI") == "1":
+    # Hanya untuk memeriksa pengaturan TRUSTED_PROXY_HOPS setelah deploy. Matikan setelahnya.
+    @app.get("/api/_whoami")
+    def whoami(request: Request):
+        return {"ip_used": client_ip(request),
+                "x_forwarded_for": request.headers.get("x-forwarded-for", ""),
+                "direct_peer": request.client.host if request.client else None}
 
 
 class ChatRequest(BaseModel):
@@ -44,7 +32,10 @@ def health():
 
 
 @app.post("/api/agent/chat")
-def chat(req: ChatRequest):
+def chat(req: ChatRequest, request: Request):
+    blocked = guard(request, req.student_id, 3)
+    if blocked:
+        return blocked
     full_message = f"[student_id: {req.student_id}] {req.message}"
     reply, updated_history = run_agent_turn(full_message, req.history, req.student_id)
     return {"reply": reply, "history": updated_history}

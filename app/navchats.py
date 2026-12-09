@@ -1,8 +1,9 @@
 import json, uuid
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 from pydantic import BaseModel
 from app import navigator as N
 from app.baseline import conn
+from app.ratelimit import guard
 
 router = APIRouter(prefix="/api")
 MAX_CHATS, MAX_MSGS = 3, 60
@@ -84,12 +85,15 @@ def purge(req: Ref):
 
 
 @router.post("/navigator/send")
-def send(req: SendReq):
+def send(req: SendReq, request: Request):
     sid = req.student_id[:64]
     row = _row(sid, req.chat_id)
     if not row:
         return {"reply": "This chat no longer exists. Please start a new one.", "trace": [], "actions": [],
                 "error": "no_chat"}
+    blocked = guard(request, sid, N.NAV_COST)
+    if blocked:
+        return blocked
     msgs = json.loads(row[0] or "[]")
     hist = [{"role": "user" if m.get("role") == "me" else "assistant", "content": m.get("text", "")}
             for m in msgs if m.get("role") in ("me", "bot")]

@@ -1,11 +1,13 @@
 import json, os, re
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 from pydantic import BaseModel
 from app import baseline as B
 from app.baseline import conn
+from app.ratelimit import guard
 
 router = APIRouter(prefix="/api")
 LESSON_MIN, PRACTICE_MIN = 3, 6  # perkiraan menit: baca materi / latihan 5 soal
+NAV_COST = 3  # poin rate limit: satu pesan Navigator bisa memanggil LLM beberapa kali
 
 
 class NavReq(BaseModel):
@@ -246,7 +248,10 @@ def _run(sid, msg, hist):
 
 
 @router.post("/navigator/chat")
-def navigator_chat(req: NavReq):
+def navigator_chat(req: NavReq, request: Request):
+    blocked = guard(request, req.student_id, NAV_COST)
+    if blocked:
+        return blocked
     out = _run(req.student_id[:64], req.message, req.history)
     if not out:
         return {"reply": "The navigator is unavailable right now. Please try again in a moment.",

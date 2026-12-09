@@ -116,7 +116,27 @@ The demo is hosted on a free tier (Render). Please expect the following:
 - **The first load can take 30–50 seconds.** Free instances sleep after about 15 minutes without traffic. If the page looks slow or empty, wait a minute and reload.
 - **Progress may reset when the server restarts.** The free tier has no persistent disk, so the SQLite database (progress, history, Navigator chats) is recreated on restart or redeploy. Question banks and lessons are files in this repository and are unaffected.
 - **Privacy.** There are no accounts and no emails. A random ID is stored in your browser, plus an optional nickname. *Reset my data* in the profile menu deletes everything tied to that ID.
-- **Fair use.** The tutor and Navigator endpoints are rate-limited (40 requests per IP per hour, 800 per hour in total).
+- **Fair use.** Every endpoint that calls an LLM (tutor, lessons, Navigator) is rate-limited per student, per IP and for the whole app. See [Rate limit](#rate-limit) below.
+
+---
+
+## Rate limit
+
+Limits are counted in points: a tutor question or lesson costs 1, a Navigator message costs 3 (it can call the model several times). Each limit can be changed with an environment variable, with no code change.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `RL_STUDENT_PER_HOUR` | 20 | Points per student per hour (main quota) |
+| `RL_STUDENT_PER_DAY` | 60 | Points per student per day |
+| `RL_IP_PER_HOUR` | 150 | Points per IP per hour (a loose fence, because a school Wi-Fi shares one IP) |
+| `RL_GLOBAL_PER_DAY` | 3000 | Points for the whole app per day (emergency brake on cost) |
+| `TRUSTED_PROXY_HOPS` | 1 | How many trusted proxies sit in front of the app |
+
+Student and IP limits are checked before the global one, so one person cannot use up the global budget for everyone. When a limit is hit, the app answers with a normal message (`error: "rate_limited"`) and a `Retry-After` header. Counters live in memory and reset when the server restarts.
+
+**Checking `TRUSTED_PROXY_HOPS` after a deploy.** Set `DEBUG_WHOAMI=1`, then open `/api/_whoami`. `ip_used` must be your real public IP. If it shows a proxy address instead, raise `TRUSTED_PROXY_HOPS` by one and try again. Remove `DEBUG_WHOAMI` afterwards.
+
+Tests: `pip install pytest httpx` then `python -m pytest tests -q`.
 
 ---
 

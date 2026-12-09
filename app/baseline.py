@@ -1,9 +1,10 @@
 import json, os, random, uuid
 from datetime import date
 from collections import Counter
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 from app.database import conn
+from app.ratelimit import guard
 
 router = APIRouter(prefix="/api")
 _DIR = os.path.dirname(__file__)
@@ -604,12 +605,15 @@ def _make_lesson(concept,info):
     out=clients.nebius_client.chat.completions.create(model=model,messages=[{"role":"user","content":pr}])
     return (out.choices[0].message.content or '').strip()
 @router.get("/lesson/{concept}")
-def lesson(concept: str):
+def lesson(concept: str, request: Request):
     cj=_concepts()
     if concept not in cj:
         return {"lesson":"","error":"unknown concept"}
     data=_lessons()
     if concept not in data:
+        blocked=guard(request,"",1)  # hanya saat pelajaran harus dibuat oleh LLM
+        if blocked:
+            return blocked
         try:
             text=_make_lesson(concept,cj[concept])
         except Exception as e:
@@ -708,7 +712,10 @@ def reset_profile(req: ProfileReq):
 
 
 @router.post("/tutor")
-def tutor(req: TutorReq):
+def tutor(req: TutorReq, request: Request):
+    blocked = guard(request, req.student_id, 1)
+    if blocked:
+        return blocked
     try:
         from app import clients  # impor lazy: server tetap menyala kalau nama konstanta berbeda
         model = os.environ.get("TUTOR_MODEL") or getattr(clients, "MICROLESSON_MODEL", None) or clients.ORCHESTRATOR_MODEL
