@@ -1,0 +1,7 @@
+.venv-workers/
+.wrangler/
+pylock.toml
+src/vendor/
+__pycache__/
+.pytest_cache/
+.dev.vars
