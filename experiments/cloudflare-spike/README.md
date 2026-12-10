@@ -124,3 +124,43 @@ Kalau `full-cycle` gagal tetapi `start` dan `submit` terpisah lulus, itu masih b
 - Hapus token di Cloudflare (**My Profile → API Tokens → Roll/Delete**).
 - Kalau mau menghapus Worker uji: dashboard → Workers & Pages → mathmap-spike → Settings → Delete.
 - Kirim hasilnya ke saya: angka CPU p50/p99, jumlah error 1102, dan hasil sel 5 dan 6.
+
+---
+
+# Putaran 2: database, login, dan beban mirip request asli
+
+Hasil putaran 1: 605 request, 0 error, CPU sekitar 7 ms (angka persentilnya belum terbaca).
+Putaran 2 menambah tiga hal yang belum teruji.
+
+| Endpoint | Yang diukur |
+|---|---|
+| `POST /api/spike/login` | Verifikasi ID token RS256 (seperti Google) lalu terbitkan token sesi. Terjadi sekali per login |
+| `GET /api/spike/auth` | Hanya verifikasi token sesi (HS256). Terjadi di **setiap** request |
+| `GET /api/spike/db` | Token sesi + 1 INSERT + 1 SELECT ke database D1 |
+| `POST /api/spike/real` | Token sesi + SELECT + pilih 10 soal + INSERT. Paling mirip request asli |
+
+Sympy **tidak diuji** karena tidak perlu: sympy hanya dipakai pemeriksa jawaban di `app/tools.py`,
+yang hanya dipanggil agent lama (`/api/agent/chat`, tidak dipakai UI). Di versi Cloudflare, fungsi
+`get_mastery_map` dan `get_goal` dipindah ke file tanpa sympy.
+
+## Menyiapkan D1 (sekali saja, di dashboard)
+
+1. dash.cloudflare.com, menu **Storage & Databases → D1 SQL Database → Create database**.
+2. Nama: `mathmap-spike-db`. Buat.
+3. Salin **Database ID** (deretan huruf dan angka panjang). Dimasukkan saat sel Colab bertanya.
+
+Tabel dibuat otomatis oleh Worker saat request pertama, jadi token API tidak perlu izin D1.
+Batas D1 gratis: 100.000 baris ditulis per hari, jadi uji ini (sekitar 400 tulis) aman.
+
+## Kriteria lulus
+
+| Pertanyaan | Lulus jika |
+|---|---|
+| Semua endpoint | Tidak ada error 1102 dan tidak ada status 5xx |
+| `POST /api/spike/real` | CPU p99 di bawah 10 ms, dengan sisa ruang yang jelas |
+| Request pertama setelah diam 10 menit | Tidak ada error 1102 |
+
+Cara membaca CPU: dashboard Cloudflare → mathmap-spike → Metrics, pilih rentang **Last hour**,
+dan baca P50 dan P99. Tiap endpoint diuji di menit yang berbeda (ada jeda 65 detik) supaya
+grafik per menit bisa dibandingkan. Sel Colab juga mencoba `wrangler tail` yang bisa memuat
+`cpuTime` per request; kalau tidak tersedia, pakai dashboard.

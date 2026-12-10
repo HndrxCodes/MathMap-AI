@@ -2,5 +2,14 @@
   "name": "mathmap-spike",
   "main": "src/main.py",
   "compatibility_date": "2026-12-01",
-  "compatibility_flags": ["python_workers"]
+  "compatibility_flags": ["python_workers"],
+  // Putaran 2: ganti REPLACE_WITH_D1_ID dengan ID database D1 (dibuat di dashboard Cloudflare).
+  // Panduan lengkap ada di README.md.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mathmap-spike-db",
+      "database_id": "REPLACE_WITH_D1_ID"
+    }
+  ]
 }
