@@ -137,8 +137,21 @@ function profileSheet(first,keep){
   <div class="cust"><input id="pfn" type="text" maxlength="24" placeholder="Nickname" value="${esc(S.pf.name)}" style="width:100%;text-align:left;padding:0 14px"></div>
   <div class="mut" style="margin-top:14px">Your level (optional)</div><div class="pills">${pills}</div>
   <button class="btn" style="width:100%;margin-top:18px" id="pfsave">${first?'Continue':'Save'}</button>
-  ${first?'<button class="btn ghost" style="width:100%;margin-top:8px" id="pfskip">Skip for now</button>':`<div class="mut" style="margin-top:16px;font-size:.78rem">Your progress is tied to a private ID stored in this browser. There is no password, so clearing browser data starts you fresh.</div><div class="row" style="gap:8px;margin-top:10px"><button class="btn ghost" style="flex:1" id="pfnew">New student</button><button class="btn ghost" style="flex:1;color:#f87171" id="pfreset">Reset my data</button></div>`}</div></div>`;
+  ${first?'<button class="btn ghost" style="width:100%;margin-top:8px" id="pfskip">Skip for now</button>':acctBox()}</div></div>`;
+  if(!first&&!ME.logged_in)gsiButton();
 }
+function acctBox(){
+  if(ME.logged_in)return `<div class="mut" style="margin-top:16px;font-size:.78rem">Signed in as <b>${esc(ME.email||'your Google account')}</b>. Your progress is saved to your account and follows you to any device.</div><div class="row" style="gap:8px;margin-top:10px"><button class="btn ghost" style="flex:1" id="pfout">Sign out</button><button class="btn ghost" style="flex:1;color:#f87171" id="pfreset">Reset my data</button></div><button class="btn ghost" style="width:100%;margin-top:8px;color:#f87171" id="pfdel">Delete my account</button>`;
+  return `<div class="mut" style="margin-top:16px;font-size:.78rem">You are using MathMap as a guest. Sign in to keep your progress and use it on any device. Your guest progress moves to your account.</div>${ME.google_client_id?'<div id="gbtn" style="margin-top:10px;display:flex;justify-content:center;min-height:44px"></div>':''}<div class="row" style="gap:8px;margin-top:10px"><button class="btn ghost" style="flex:1" id="pfnew">New guest</button><button class="btn ghost" style="flex:1;color:#f87171" id="pfreset">Reset my data</button></div>`;
+}
+function gsiButton(t){
+  const el=document.getElementById('gbtn');if(!el||!ME.google_client_id)return;
+  if(!window.google||!google.accounts){return void((t||0)<40&&setTimeout(()=>gsiButton((t||0)+1),250))}
+  google.accounts.id.initialize({client_id:ME.google_client_id,callback:async r=>{
+    try{await api('/auth/google',{credential:r.credential});location.reload()}catch(e){alert('Sign-in failed ('+e.message+'). Please try again.')}}});
+  google.accounts.id.renderButton(el,{theme:'filled_black',size:'large',text:'continue_with',shape:'pill',width:260});
+}
+
 ov.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b||!document.getElementById('pfsave'))return;
   const d=b.dataset,i=b.id;
@@ -151,7 +164,9 @@ ov.addEventListener('click',async e=>{
       b.disabled=true;await api('/profile/reset',{student_id:SID});
       Object.keys(localStorage).filter(k=>k.startsWith('mm_ans_')).forEach(k=>localStorage.removeItem(k));
       location.reload();return}
-    if(i==='pfnew'){localStorage.removeItem('mm_student');localStorage.removeItem('mm_asked');location.href=location.pathname;return}
+    if(i==='pfnew'||i==='pfout'){await api('/auth/logout',{});Object.keys(localStorage).filter(k=>k.startsWith('mm_')).forEach(k=>localStorage.removeItem(k));location.href=location.pathname;return}
+    if(i==='pfdel'){if(!S.pf.arm2){S.pf.arm2=true;b.textContent='Tap again to delete everything';return}
+      b.disabled=true;await api('/auth/delete',{});Object.keys(localStorage).filter(k=>k.startsWith('mm_')).forEach(k=>localStorage.removeItem(k));location.href=location.pathname;return}
   }catch(err){alert('Something went wrong ('+err.message+')');b.disabled=false}
 });
 (()=>{const s=document.createElement('style');s.textContent=`
