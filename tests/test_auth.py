@@ -225,3 +225,22 @@ def test_nama_google_dibersihkan_dan_dipotong():
     me = c.post("/api/auth/google", json={"credential": idtoken(sub="sub-X", name="<b>Andi</b> " + "x" * 40)}).json()
     n = c.get(f"/api/profile/{me['student_id']}").json()["name"]
     assert "<" not in n and len(n) <= 24
+
+
+def test_foto_google_disimpan_dan_dikirim_ke_tampilan():
+    c = fresh()
+    assert "picture" not in c.get("/api/me").json()  # tamu: tanpa foto
+    url = "https://lh3.googleusercontent.com/a/abc123=s96-c"
+    me = c.post("/api/auth/google", json={"credential": idtoken(sub="sub-P", picture=url)}).json()
+    assert me["picture"] == url and c.get("/api/me").json()["picture"] == url
+    c.post("/api/auth/logout")
+    assert "picture" not in c.get("/api/me").json()
+
+
+@pytest.mark.parametrize("bad", ["http://lh3.googleusercontent.com/a", "https://evil.example/a.png",
+                                 "https://googleusercontent.com.evil.example/a", 'https://lh3.googleusercontent.com/a"onerror="x', "javascript:alert(1)"])
+def test_foto_dari_sumber_lain_ditolak(bad):
+    c = fresh()
+    c.get("/api/me")
+    me = c.post("/api/auth/google", json={"credential": idtoken(sub="sub-Z", picture=bad)}).json()
+    assert me["logged_in"] and not me.get("picture")

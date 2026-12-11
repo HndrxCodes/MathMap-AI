@@ -21,7 +21,7 @@ import threading
 DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 PG = bool(DATABASE_URL)
 SQLITE_PATH = os.environ.get("MATHMAP_DB", "mathmap.db")
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 # ---------------------------------------------------------------- skema
 
@@ -52,12 +52,12 @@ _SQLITE_SCHEMA = [
         bucket TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, expires INTEGER NOT NULL)""",
     """CREATE TABLE IF NOT EXISTS accounts (
         account_id TEXT PRIMARY KEY, google_sub TEXT UNIQUE, email TEXT, name TEXT,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)""",
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, picture TEXT)""",
 ]
 
 _SQLITE_ADD = [("students", "level TEXT"), ("attempt_log", "soal_id TEXT"), ("goals", "goal_type TEXT"),
                ("goals", "study_minutes INTEGER"), ("goals", "exam TEXT"), ("goals", "study_days INTEGER"),
-               ("goals", "plan_start TEXT")]
+               ("goals", "plan_start TEXT"), ("accounts", "picture TEXT")]
 
 # Di Postgres kolom waktu dibuat TEXT "YYYY-MM-DD HH:MM:SS" (UTC) agar hasilnya persis
 # sama dengan SQLite; kode aplikasi (mis. _ts) tidak perlu diubah.
@@ -92,7 +92,8 @@ _PG_SCHEMA = [
         bucket TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, expires BIGINT NOT NULL)""",
     f"""CREATE TABLE IF NOT EXISTS accounts (
         account_id TEXT PRIMARY KEY, google_sub TEXT UNIQUE, email TEXT, name TEXT,
-        created_at TEXT DEFAULT ({_NOW}))""",
+        created_at TEXT DEFAULT ({_NOW}), picture TEXT)""",
+    "ALTER TABLE accounts ADD COLUMN IF NOT EXISTS picture TEXT",
 ]
 
 # ---------------------------------------------------------------- penerjemah SQL (SQLite -> Postgres)

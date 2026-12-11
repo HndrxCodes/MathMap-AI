@@ -135,10 +135,10 @@ def _me_payload(request, student_id):
            "google_client_id": os.environ.get("GOOGLE_CLIENT_ID", "")}
     if out["logged_in"]:
         cur = conn.cursor()
-        cur.execute("SELECT email, name FROM accounts WHERE account_id=?", (student_id[2:],))
+        cur.execute("SELECT email, name, picture FROM accounts WHERE account_id=?", (student_id[2:],))
         r = cur.fetchone()
         if r:
-            out["email"], out["display_name"] = r[0], r[1]
+            out["email"], out["display_name"], out["picture"] = r[0], r[1], r[2]
     return out
 
 
@@ -191,6 +191,12 @@ def _nickname(full_name):
     return re.sub(r"[^\w .'\-]", "", str(full_name or ""), flags=re.U).strip()[:24]
 
 
+def _picture(url):
+    """Hanya foto profil Google yang diterima (https://*.googleusercontent.com/...)."""
+    m = re.match(r"^https://([a-z0-9-]+\.)*googleusercontent\.com/[^\s\"'<>]{1,500}$", str(url or ""))
+    return m.group(0) if m else None
+
+
 _USER_TABLES = ("mastery_records", "attempt_log", "goals", "nav_chats")
 
 
@@ -222,12 +228,12 @@ def login_google(req: GoogleReq, request: Request, response: Response):
     r = cur.fetchone()
     if r:
         aid = r[0]
-        cur.execute("UPDATE accounts SET email=?, name=? WHERE account_id=?",
-                    (claims.get("email"), claims.get("name"), aid))
+        cur.execute("UPDATE accounts SET email=?, name=?, picture=? WHERE account_id=?",
+                    (claims.get("email"), claims.get("name"), _picture(claims.get("picture")), aid))
     else:
         aid = uuid.uuid4().hex
-        cur.execute("INSERT INTO accounts (account_id, google_sub, email, name) VALUES (?,?,?,?)",
-                    (aid, claims["sub"], claims.get("email"), claims.get("name")))
+        cur.execute("INSERT INTO accounts (account_id, google_sub, email, name, picture) VALUES (?,?,?,?,?)",
+                    (aid, claims["sub"], claims.get("email"), claims.get("name"), _picture(claims.get("picture"))))
     conn.commit()
     sid = "u_" + aid
     adopt(student_of(request), sid)

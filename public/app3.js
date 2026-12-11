@@ -150,7 +150,7 @@ function gsiButton(t){
   if(!window.google||!google.accounts){return void((t||0)<40&&setTimeout(()=>gsiButton((t||0)+1),250))}
   google.accounts.id.initialize({client_id:ME.google_client_id,callback:async r=>{
     try{await api('/auth/google',{credential:r.credential});localStorage.mm_asked='1';location.reload()}catch(e){alert('Sign-in failed ('+e.message+'). Please try again.')}}});
-  google.accounts.id.renderButton(el,{theme:'filled_black',size:'large',text:'continue_with',shape:'pill',width:280});
+  google.accounts.id.renderButton(el,{theme:'filled_black',size:'large',text:'continue_with',shape:'pill',width:280,locale:'en'});
 }
 
 ov.addEventListener('click',async e=>{
