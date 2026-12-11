@@ -49,4 +49,7 @@ app.include_router(auth_router)
 app.include_router(baseline_router)
 app.include_router(navigator_router)
 app.include_router(navchats_router)
-app.mount("/", StaticFiles(directory="static", html=True), name="static")
+# Di Vercel, isi folder public/ disajikan langsung oleh CDN (jangan di-mount).
+# Mount ini hanya untuk menjalankan di laptop / server biasa.
+if not os.environ.get("VERCEL") and os.path.isdir("public"):
+    app.mount("/", StaticFiles(directory="public", html=True), name="static")

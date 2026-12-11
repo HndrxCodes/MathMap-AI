@@ -1,0 +1,7 @@
+tests
+experiments
+legacy
+*.db
+generate_*.py
+review*.py
+.replit

@@ -160,7 +160,7 @@ On Replit: add `NEBIUS_API_KEY` in Secrets and run `python3.11 -m uvicorn app.ma
 
 ```
 app/
-  main.py           FastAPI app, rate limiter, routers, static files
+  main.py           FastAPI app, routers, session middleware
   baseline.py       Tests, results, practice, history, profile, lessons, tutor
   navigator.py      Navigator agent: six tools and the tool-calling loop
   navchats.py       Server-side storage for Navigator chats (max 3 per student)
@@ -172,7 +172,7 @@ app/
   concepts_v2.json        Display names and plain-language descriptions
   lessons_v1.json         Pre-generated lessons
   agent.py, tools.py      Earlier experimental agent (not used by the current UI)
-static/             Vanilla JS front end (index.html, app.css, app.js ... app5.js)
+public/             Vanilla JS front end (index.html, app.css, app.js ... app5.js)
 generate_bank_v2.py, generate_topic_bank.py, review_v2.py   Question tooling
 ```
 
@@ -197,3 +197,13 @@ Built entirely from an Android phone.
 MIT. See [LICENSE](LICENSE).
 
 <!-- END README -->
+
+
+## Accounts, database and deployment (branch `further-improvement`)
+
+- **Database**: `DATABASE_URL` set -> PostgreSQL (Neon); empty -> a local SQLite file (`MATHMAP_DB`, default `mathmap.db`). See `app/db.py`.
+- **Identity**: everyone gets a guest session (HttpOnly cookie); signing in with Google moves the guest progress to the account. Every endpoint that takes a `student_id` checks it against the cookie. See `app/auth.py`.
+- **Rate limit**: counters live in the database; guests get `RL_GUEST_FACTOR` (default 0.5) of the per-student quota.
+- **Environment variables**: `NEBIUS_API_KEY`, `DATABASE_URL`, `SESSION_SECRET` (required with Postgres), `GOOGLE_CLIENT_ID`, `RL_*`, `TRUSTED_PROXY_HOPS`.
+- **Deploy**: step-by-step guide for Vercel + Neon + Google in [`DEPLOY.md`](DEPLOY.md) (Indonesian).
+- **Tests**: `python -m pytest tests -q` (SQLite) and `DATABASE_URL=postgresql://... SESSION_SECRET=x python -m pytest tests -q` (Postgres).
