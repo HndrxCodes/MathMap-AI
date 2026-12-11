@@ -1,11 +1,12 @@
 import json, uuid
-from fastapi import APIRouter, Request
+from app.auth import owner
+from fastapi import Depends, APIRouter, Request
 from pydantic import BaseModel
 from app import navigator as N
 from app.db import conn
 from app.ratelimit import guard
 
-router = APIRouter(prefix="/api")
+router = APIRouter(prefix="/api", dependencies=[Depends(owner)])
 MAX_CHATS, MAX_MSGS = 3, 60
 
 

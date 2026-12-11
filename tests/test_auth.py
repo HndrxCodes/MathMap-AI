@@ -1,0 +1,199 @@
+"""Tes login: sesi tamu, akun Google, pemindahan data, dan pemeriksaan pemilik data."""
+import time
+
+import jwt
+import pytest
+from cryptography.hazmat.primitives.asymmetric import rsa
+from fastapi.testclient import TestClient
+
+from app import auth, baseline as B
+from app.main import app
+from app.ratelimit import limiter
+
+CID = "test-client.apps.googleusercontent.com"
+KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+
+
+@pytest.fixture(autouse=True)
+def _env(monkeypatch):
+    monkeypatch.setenv("GOOGLE_CLIENT_ID", CID)
+    monkeypatch.setattr(auth, "_signing_key", lambda token: KEY.public_key())
+    monkeypatch.delenv("RL_GUEST_FACTOR", raising=False)
+    limiter.reset()
+
+
+def idtoken(sub="g-1", email="a@b.com", **over):
+    c = {"iss": "https://accounts.google.com", "aud": CID, "sub": sub, "email": email,
+         "email_verified": True, "name": "Ana B", "iat": int(time.time()), "exp": int(time.time()) + 600}
+    c.update(over)
+    return jwt.encode({k: v for k, v in c.items() if v is not None}, KEY, algorithm="RS256")
+
+
+def fresh():
+    return TestClient(app)
+
+
+def practice(c, sid):
+    st = c.post("/api/practice/start", json={"student_id": sid, "concept": "Aljabar Dasar"}).json()
+    from tests.test_db_flows import answer_all
+    c.post("/api/practice/submit", json={"session_id": st["session_id"], "answers": answer_all(st["questions"])})
+
+
+def test_me_membuat_tamu_dan_cookie_aman():
+    c = fresh()
+    r = c.get("/api/me")
+    sid = r.json()["student_id"]
+    assert sid.startswith("g_") and r.json()["logged_in"] is False and r.json()["google_client_id"] == CID
+    sc = r.headers["set-cookie"].lower()
+    assert "httponly" in sc and "samesite=lax" in sc and "secure" not in sc
+    assert c.get("/api/me").json()["student_id"] == sid  # sama
+    assert "secure" in fresh().get("/api/me", headers={"x-forwarded-proto": "https"}).headers["set-cookie"].lower()
+
+
+def test_tidak_bisa_memakai_student_id_orang_lain():
+    a, b = fresh(), fresh()
+    sa, sb = a.get("/api/me").json()["student_id"], b.get("/api/me").json()["student_id"]
+    practice(a, sa)
+    assert a.get(f"/api/mastery/{sa}").json()["mastery"]
+    assert b.get(f"/api/mastery/{sa}").status_code == 403  # path
+    assert b.get(f"/api/history/{sa}").status_code == 403
+    assert b.get(f"/api/nav/chat/x?student_id={sa}").status_code == 403  # query
+    assert b.post("/api/profile/reset", json={"student_id": sa}).status_code == 403  # body
+    assert b.post("/api/tutor", json={"message": "x", "student_id": sa}).status_code == 403
+    assert fresh().get(f"/api/mastery/{sa}").status_code == 401  # tanpa cookie
+    assert a.get(f"/api/mastery/{sa}").json()["mastery"]  # data korban utuh
+    assert b.get(f"/api/mastery/{sb}").status_code == 200
+
+
+def test_cookie_dipalsukan_ditolak():
+    c = fresh()
+    sid = c.get("/api/me").json()["student_id"]
+    tok = c.cookies.get("mm_session")
+    body, mac = tok.split(".")
+    forged = auth.sign({"s": "g_victim", "exp": int(time.time()) + 100}).split(".")[0] + "." + mac
+    c.cookies.clear()
+    c.cookies.set("mm_session", forged)
+    assert c.get("/api/mastery/g_victim").status_code == 401
+    c.cookies.clear()
+    c.cookies.set("mm_session", auth.sign({"s": sid, "exp": int(time.time()) - 5}))  # kedaluwarsa
+    assert c.get(f"/api/mastery/{sid}").status_code == 401
+
+
+def test_submit_sesi_orang_lain_ditolak():
+    a, b = fresh(), fresh()
+    sa = a.get("/api/me").json()["student_id"]
+    b.get("/api/me")
+    st = a.post("/api/practice/start", json={"student_id": sa, "concept": "Faktorisasi"}).json()
+    assert b.post("/api/practice/submit", json={"session_id": st["session_id"], "answers": {}}).status_code == 404
+    assert b.get(f"/api/history/session/{st['session_id']}").status_code in (404,)
+    assert a.post("/api/practice/submit", json={"session_id": st["session_id"], "answers": {}}).status_code == 200
+
+
+def test_origin_asing_ditolak():
+    c = fresh()
+    sid = c.get("/api/me").json()["student_id"]
+    r = c.post("/api/goal", json={"student_id": sid, "goal_type": "find_gaps"}, headers={"Origin": "https://evil.example"})
+    assert r.status_code == 403
+    r = c.post("/api/goal", json={"student_id": sid, "goal_type": "find_gaps"}, headers={"Origin": "http://testserver"})
+    assert r.status_code == 200
+
+
+def test_login_memindahkan_data_tamu_ke_akun():
+    c = fresh()
+    g = c.get("/api/me").json()["student_id"]
+    practice(c, g)
+    before = c.get(f"/api/mastery/{g}").json()["mastery"]
+    me = c.post("/api/auth/google", json={"credential": idtoken(sub="sub-A", email="ana@x.com")}).json()
+    assert me["logged_in"] and me["student_id"].startswith("u_") and me["email"] == "ana@x.com"
+    assert c.get(f"/api/mastery/{me['student_id']}").json()["mastery"] == before
+    assert fresh().get("/api/me")  # tamu lama sudah kosong:
+    cur = B.conn.cursor()
+    cur.execute("SELECT COUNT(*) FROM mastery_records WHERE student_id=?", (g,))
+    assert cur.fetchone()[0] == 0
+    cur.execute("SELECT COUNT(*) FROM baseline_sessions WHERE student_id IN (?,?)", (g, g + "~p"))
+    assert cur.fetchone()[0] == 0
+    assert c.get("/api/me").json()["student_id"] == me["student_id"]  # cookie ikut berganti
+
+
+def test_login_di_perangkat_lain_data_akun_menang_dan_tamu_dibuang():
+    a = fresh()
+    ga = a.get("/api/me").json()["student_id"]
+    practice(a, ga)
+    acc = a.post("/api/auth/google", json={"credential": idtoken(sub="sub-B")}).json()["student_id"]
+    saved = a.get(f"/api/mastery/{acc}").json()["mastery"]
+    n_hist = len(a.get(f"/api/history/{acc}").json())
+    b = fresh()  # perangkat kedua, tamu dengan data sendiri
+    gb = b.get("/api/me").json()["student_id"]
+    st = b.post("/api/practice/start", json={"student_id": gb, "concept": "Faktorisasi"}).json()
+    assert st["questions"]
+    again = b.post("/api/auth/google", json={"credential": idtoken(sub="sub-B")}).json()["student_id"]
+    assert again == acc
+    assert b.get(f"/api/mastery/{acc}").json()["mastery"] == saved
+    assert len(b.get(f"/api/history/{acc}").json()) == n_hist > 0  # sesi tamu tidak ikut masuk
+    cur = B.conn.cursor()
+    cur.execute("SELECT COUNT(*) FROM baseline_sessions WHERE student_id IN (?,?)", (gb, gb + "~p"))
+    assert cur.fetchone()[0] == 0
+
+
+def test_logout_lalu_login_lagi_dan_hapus_akun():
+    c = fresh()
+    c.get("/api/me")
+    acc = c.post("/api/auth/google", json={"credential": idtoken(sub="sub-C")}).json()["student_id"]
+    practice(c, acc)
+    out = c.post("/api/auth/logout").json()
+    assert out["student_id"].startswith("g_") and c.get(f"/api/mastery/{acc}").status_code == 403
+    assert c.post("/api/auth/google", json={"credential": idtoken(sub="sub-C")}).json()["student_id"] == acc
+    assert c.get(f"/api/mastery/{acc}").json()["mastery"]
+    assert c.post("/api/auth/delete").json()["logged_in"] is False
+    cur = B.conn.cursor()
+    cur.execute("SELECT COUNT(*) FROM accounts WHERE account_id=?", (acc[2:],))
+    assert cur.fetchone()[0] == 0
+    cur.execute("SELECT COUNT(*) FROM mastery_records WHERE student_id=?", (acc,))
+    assert cur.fetchone()[0] == 0
+    assert fresh().post("/api/auth/delete").status_code == 401
+
+
+@pytest.mark.parametrize("over", [
+    {"aud": "orang-lain"}, {"exp": int(time.time()) - 10}, {"email_verified": False},
+    {"iss": "https://evil.example"}, {"sub": None}])
+def test_token_google_tidak_sah_ditolak(over):
+    c = fresh()
+    c.get("/api/me")
+    assert c.post("/api/auth/google", json={"credential": idtoken(**over)}).status_code == 401
+
+
+def test_token_dengan_kunci_lain_ditolak():
+    other = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    tok = jwt.encode({"iss": "accounts.google.com", "aud": CID, "sub": "x", "email_verified": True,
+                      "iat": int(time.time()), "exp": int(time.time()) + 60}, other, algorithm="RS256")
+    assert fresh().post("/api/auth/google", json={"credential": tok}).status_code == 401
+
+
+def test_login_mati_jika_client_id_kosong(monkeypatch):
+    monkeypatch.setenv("GOOGLE_CLIENT_ID", "")
+    assert fresh().post("/api/auth/google", json={"credential": "x"}).status_code == 503
+
+
+def test_tamu_kuota_lebih_kecil_dari_akun(monkeypatch):
+    monkeypatch.setattr(B, "_tutor_call", lambda *a, **k: "ok")
+    monkeypatch.setenv("RL_STUDENT_PER_HOUR", "4")  # tamu = 4 * 0.5 = 2
+    g = fresh()
+    gs = g.get("/api/me").json()["student_id"]
+    post = lambda c, s: c.post("/api/tutor", json={"message": "x", "student_id": s}).json()
+    assert post(g, gs)["reply"] == "ok" and post(g, gs)["reply"] == "ok"
+    assert post(g, gs)["error"] == "rate_limited"
+    u = fresh()
+    u.get("/api/me")
+    us = u.post("/api/auth/google", json={"credential": idtoken(sub="sub-Q")}).json()["student_id"]
+    assert [post(u, us).get("error") for _ in range(5)] == [None] * 4 + ["rate_limited"]
+
+
+def test_kuota_dihitung_dari_cookie_bukan_dari_student_id_kiriman(monkeypatch):
+    monkeypatch.setattr(B, "_tutor_call", lambda *a, **k: "ok")
+    monkeypatch.setenv("RL_STUDENT_PER_HOUR", "2")
+    monkeypatch.setenv("RL_GUEST_FACTOR", "1")
+    c = fresh()
+    s = c.get("/api/me").json()["student_id"]
+    assert c.post("/api/tutor", json={"message": "x", "student_id": s}).json()["reply"] == "ok"
+    assert c.post("/api/tutor", json={"message": "x", "student_id": s}).json()["reply"] == "ok"
+    assert c.post("/api/tutor", json={"message": "x", "student_id": s}).json()["error"] == "rate_limited"

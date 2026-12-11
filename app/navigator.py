@@ -1,11 +1,12 @@
 import json, os, re
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
+from app.auth import owner
 from pydantic import BaseModel
 from app import baseline as B
 from app.db import conn
 from app.ratelimit import guard
 
-router = APIRouter(prefix="/api")
+router = APIRouter(prefix="/api", dependencies=[Depends(owner)])
 LESSON_MIN, PRACTICE_MIN = 3, 6  # perkiraan menit: baca materi / latihan 5 soal
 NAV_COST = 3  # poin rate limit: satu pesan Navigator bisa memanggil LLM beberapa kali
 

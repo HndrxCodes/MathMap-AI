@@ -27,9 +27,11 @@ def health():
 
 
 from app.studentdata import get_mastery_map, get_goal
+from app.auth import owner, router as auth_router
+from fastapi import Depends
 
 
-@app.get("/api/mastery/{student_id}")
+@app.get("/api/mastery/{student_id}", dependencies=[Depends(owner)])
 def mastery(student_id: str):
     return {
         "student_id": student_id,
@@ -43,6 +45,7 @@ from fastapi.staticfiles import StaticFiles
 from app.baseline import router as baseline_router
 from app.navigator import router as navigator_router
 from app.navchats import router as navchats_router
+app.include_router(auth_router)
 app.include_router(baseline_router)
 app.include_router(navigator_router)
 app.include_router(navchats_router)

@@ -1,12 +1,13 @@
 import json, os, random, uuid
 from datetime import date
 from collections import Counter
-from fastapi import APIRouter, HTTPException, Request
+from app.auth import owner, must_own
+from fastapi import Depends, APIRouter, HTTPException, Request
 from pydantic import BaseModel
 from app.db import conn
 from app.ratelimit import guard
 
-router = APIRouter(prefix="/api")
+router = APIRouter(prefix="/api", dependencies=[Depends(owner)])
 _DIR = os.path.dirname(__file__)
 
 
@@ -286,12 +287,13 @@ def baseline_abandon(req: AbandonReq):
 
 
 @router.post("/baseline/submit")
-def baseline_submit(req: SubmitReq):
+def baseline_submit(req: SubmitReq, request: Request):
     cur = conn.cursor()
     cur.execute("SELECT student_id, plan, result FROM baseline_sessions WHERE session_id=?", (req.session_id,))
     row = cur.fetchone()
     if not row:
         raise HTTPException(404, "Session not found")
+    must_own(request, row[0])
     student_id, sess, stored = row[0], _unpack(row[1]), row[2]
     if stored:
         res = json.loads(stored)
@@ -433,12 +435,13 @@ def practice_start(req: PracticeReq):
 
 
 @router.post("/practice/submit")
-def practice_submit(req: SubmitReq):
+def practice_submit(req: SubmitReq, request: Request):
     cur = conn.cursor()
     cur.execute("SELECT student_id, plan, result FROM baseline_sessions WHERE session_id=?", (req.session_id,))
     row = cur.fetchone()
     if not row or not str(row[0]).endswith(_PS):
         raise HTTPException(404, "Session not found")
+    must_own(request, row[0])
     owner, sess, stored = row[0], _unpack(row[1]), row[2]
     if stored:
         return json.loads(stored)
@@ -499,13 +502,14 @@ def practice_submit(req: SubmitReq):
 
 
 @router.get("/history/session/{session_id}")
-def history_session(session_id: str):
+def history_session(session_id: str, request: Request):
     cur = conn.cursor()
     cur.execute("SELECT student_id, result FROM baseline_sessions WHERE session_id=? AND result IS NOT NULL",
                 (session_id,))
     row = cur.fetchone()
     if not row:
         raise HTTPException(404, "Session not found")
+    must_own(request, row[0])
     res = json.loads(row[1])
     owner = str(row[0])
     res["goal"] = _goal(owner[:-len(_PS)] if owner.endswith(_PS) else owner)

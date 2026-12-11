@@ -11,7 +11,9 @@ c = TestClient(app)
 
 
 def sid():
-    return "t_" + uuid.uuid4().hex[:12]
+    """Tamu baru (cookie baru) pada klien bersama."""
+    c.cookies.clear()
+    return c.get("/api/me").json()["student_id"]
 
 
 def answer_all(qs, ok=True):

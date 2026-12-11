@@ -24,6 +24,7 @@ import time
 from fastapi import Request
 from fastapi.responses import JSONResponse
 
+from app.auth import is_guest, student_of
 from app.db import conn
 
 HOUR, DAY = 3600, 86400
@@ -32,6 +33,13 @@ HOUR, DAY = 3600, 86400
 def _int_env(name, default):
     try:
         return max(0, int(os.environ.get(name, default)))
+    except (TypeError, ValueError):
+        return default
+
+
+def _float_env(name, default):
+    try:
+        return max(0.0, float(os.environ.get(name, default)))
     except (TypeError, ValueError):
         return default
 
@@ -54,23 +62,26 @@ class RateLimiter:
         self._calls = 0
 
     @staticmethod
-    def _buckets(ip, student, now):
+    def _buckets(ip, student, now, guest=False):
         h, d = int(now // HOUR), int(now // DAY)
+        f = _float_env("RL_GUEST_FACTOR", 0.5) if guest else 1.0  # tamu: kuota lebih kecil
+        sh = max(1, int(_int_env("RL_STUDENT_PER_HOUR", 20) * f))
+        sd = max(1, int(_int_env("RL_STUDENT_PER_DAY", 60) * f))
         # (kunci, batas, alasan, akhir_jendela)
         return [
-            (f"sh:{student}:{h}", _int_env("RL_STUDENT_PER_HOUR", 20), "student_hour", (h + 1) * HOUR),
-            (f"sd:{student}:{d}", _int_env("RL_STUDENT_PER_DAY", 60), "student_day", (d + 1) * DAY),
+            (f"sh:{student}:{h}", sh, "student_hour", (h + 1) * HOUR),
+            (f"sd:{student}:{d}", sd, "student_day", (d + 1) * DAY),
             (f"ip:{ip}:{h}", _int_env("RL_IP_PER_HOUR", 150), "ip", (h + 1) * HOUR),
             (f"g:{d}", _int_env("RL_GLOBAL_PER_DAY", 3000), "global", (d + 1) * DAY),
         ]
 
-    def check(self, ip, student, cost=1, now=None):
+    def check(self, ip, student, cost=1, now=None, guest=False):
         """Kembalikan (True, None, 0) jika boleh, atau (False, alasan, detik_tunggu).
 
         Satu pernyataan SQL menambah keempat penghitung sekaligus. Kalau salah satu melewati
         batas, tambahan dibatalkan lagi supaya percobaan yang ditolak tidak memakan kuota."""
         now = time.time() if now is None else now
-        bs = sorted(self._buckets(ip, student, now))  # urutan tetap -> tidak saling kunci
+        bs = sorted(self._buckets(ip, student, now, guest))  # urutan tetap -> tidak saling kunci
         self._calls += 1
         cur = conn.cursor()
         if self._calls % 200 == 0:
@@ -132,8 +143,9 @@ def guard(request: Request, student_id, cost=1):
     error. Header Retry-After ikut dikirim untuk klien lain.
     """
     ip = client_ip(request)
-    sid = (student_id or "").strip()[:64] or f"anon:{ip}"
-    ok, reason, wait = limiter.check(ip, sid, cost)
+    mine = student_of(request)  # identitas dari cookie menang atas apa yang dikirim browser
+    sid = mine or (student_id or "").strip()[:64] or f"anon:{ip}"
+    ok, reason, wait = limiter.check(ip, sid, cost, guest=bool(mine) and is_guest(mine))
     if ok:
         return None
     msg = _MESSAGES[reason].format(wait=_wait_text(wait))

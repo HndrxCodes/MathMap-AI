@@ -21,7 +21,7 @@ import threading
 DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 PG = bool(DATABASE_URL)
 SQLITE_PATH = os.environ.get("MATHMAP_DB", "mathmap.db")
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 # ---------------------------------------------------------------- skema
 
@@ -50,6 +50,9 @@ _SQLITE_SCHEMA = [
         concept TEXT PRIMARY KEY, body TEXT NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)""",
     """CREATE TABLE IF NOT EXISTS rate_counters (
         bucket TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, expires INTEGER NOT NULL)""",
+    """CREATE TABLE IF NOT EXISTS accounts (
+        account_id TEXT PRIMARY KEY, google_sub TEXT UNIQUE, email TEXT, name TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)""",
 ]
 
 _SQLITE_ADD = [("students", "level TEXT"), ("attempt_log", "soal_id TEXT"), ("goals", "goal_type TEXT"),
@@ -87,6 +90,9 @@ _PG_SCHEMA = [
         concept TEXT PRIMARY KEY, body TEXT NOT NULL, created_at TEXT DEFAULT ({_NOW}))""",
     """CREATE TABLE IF NOT EXISTS rate_counters (
         bucket TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, expires BIGINT NOT NULL)""",
+    f"""CREATE TABLE IF NOT EXISTS accounts (
+        account_id TEXT PRIMARY KEY, google_sub TEXT UNIQUE, email TEXT, name TEXT,
+        created_at TEXT DEFAULT ({_NOW}))""",
 ]
 
 # ---------------------------------------------------------------- penerjemah SQL (SQLite -> Postgres)

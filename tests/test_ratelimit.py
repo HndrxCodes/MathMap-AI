@@ -22,9 +22,26 @@ def _clean(monkeypatch):
     for k in ("RL_STUDENT_PER_HOUR", "RL_STUDENT_PER_DAY", "RL_IP_PER_HOUR", "RL_GLOBAL_PER_DAY",
               "TRUSTED_PROXY_HOPS"):
         monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("RL_GUEST_FACTOR", "1")
+    _jar.clear()
     limiter.reset()
     yield
     limiter.reset()
+
+
+_jar = {}
+
+
+def _as(name):
+    """Masuk sebagai tamu bernama `name` (satu sesi per nama); mengembalikan student_id asli."""
+    client.cookies.clear()
+    if name not in _jar:
+        sid = client.get("/api/me").json()["student_id"]
+        _jar[name] = (sid, client.cookies.get("mm_session"))
+    sid, tok = _jar[name]
+    client.cookies.clear()
+    client.cookies.set("mm_session", tok)
+    return sid
 
 
 class _Req:  # tiruan sederhana dari Request
@@ -122,7 +139,8 @@ def test_pembersihan_kunci_kosong(monkeypatch):
 # ---------- Lewat endpoint sungguhan ----------
 def _post_tutor(student, xff=None):
     h = {"X-Forwarded-For": xff} if xff else {}
-    return client.post("/api/tutor", json={"message": "hi", "student_id": student}, headers=h)
+    sid = _as(student)
+    return client.post("/api/tutor", json={"message": "hi", "student_id": sid}, headers=h)
 
 
 def test_endpoint_tutor_dibatasi_dan_bentuk_jawaban_kompatibel(monkeypatch):
@@ -151,18 +169,19 @@ def test_endpoint_xff_palsu_tidak_melewati_batas_ip(monkeypatch):
 def test_endpoint_navigator_send_pakai_bobot(monkeypatch):
     monkeypatch.setattr(N, "_run", lambda sid, msg, hist: ("halo", [], [], "m"))
     monkeypatch.setenv("RL_STUDENT_PER_HOUR", "5")
-    cid = client.post("/api/nav/new", json={"student_id": "navtest"}).json()["chat_id"]
-    ok = client.post("/api/navigator/send", json={"student_id": "navtest", "chat_id": cid, "message": "a"}).json()
+    me = _as("navtest")
+    cid = client.post("/api/nav/new", json={"student_id": me}).json()["chat_id"]
+    ok = client.post("/api/navigator/send", json={"student_id": me, "chat_id": cid, "message": "a"}).json()
     assert ok["reply"] == "halo"
-    blocked = client.post("/api/navigator/send", json={"student_id": "navtest", "chat_id": cid, "message": "b"}).json()
+    blocked = client.post("/api/navigator/send", json={"student_id": me, "chat_id": cid, "message": "b"}).json()
     assert blocked["error"] == "rate_limited"  # 3 + 3 > 5
-    client.post("/api/nav/delete", json={"student_id": "navtest", "chat_id": cid})
+    client.post("/api/nav/delete", json={"student_id": me, "chat_id": cid})
 
 
 def test_endpoint_navigator_chat_dibatasi(monkeypatch):
     monkeypatch.setattr(N, "_run", lambda sid, msg, hist: ("halo", [], [], "m"))
     monkeypatch.setenv("RL_STUDENT_PER_HOUR", "3")
-    body = {"student_id": "nav2", "message": "hi", "history": []}
+    body = {"student_id": _as("nav2"), "message": "hi", "history": []}
     assert client.post("/api/navigator/chat", json=body).json()["reply"] == "halo"
     assert client.post("/api/navigator/chat", json=body).json()["error"] == "rate_limited"
 
@@ -176,6 +195,7 @@ def test_endpoint_lesson_hanya_dibatasi_saat_perlu_membuat(monkeypatch, tmp_path
     monkeypatch.setenv("RL_IP_PER_HOUR", "1")
     concepts = list(B._concepts().keys())
     assert len(concepts) >= 2
+    client.cookies.clear()
     assert client.get(f"/api/lesson/{concepts[0]}").json()["lesson"]  # dibuat: memakai 1 poin
     assert client.get(f"/api/lesson/{concepts[0]}").json()["lesson"]  # sudah tersimpan: gratis, tanpa batas
     blocked = client.get(f"/api/lesson/{concepts[1]}").json()  # perlu dibuat lagi: kena batas
