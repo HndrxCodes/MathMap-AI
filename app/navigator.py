@@ -2,7 +2,7 @@ import json, os, re
 from fastapi import APIRouter, Request
 from pydantic import BaseModel
 from app import baseline as B
-from app.baseline import conn
+from app.db import conn
 from app.ratelimit import guard
 
 router = APIRouter(prefix="/api")
@@ -143,7 +143,7 @@ def t_lesson(sid, A, a):
     c = _resolve(a.get("concept"))
     if not c:
         return {"error": "unknown topic"}
-    txt = B._lessons().get(c, "")
+    txt = B._lesson_get(c) or ""
     _act(A, {"type": "lesson", "concept": c, "label": "Open lesson: " + _disp(c)})
     return {"topic": _disp(c), "lesson_ready": bool(txt), "preview": txt[:420]}
 

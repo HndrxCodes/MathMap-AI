@@ -14,17 +14,17 @@ IP klien: TRUSTED_PROXY_HOPS (default 1) = berapa lapis proxy tepercaya di depan
 app. Alamat diambil dari kanan header X-Forwarded-For, karena bagian kiri bisa
 dipalsukan oleh client. Cara memeriksanya ada di README (bagian "Rate limit").
 
-CATATAN: penghitung disimpan di memori, jadi ikut hilang saat server restart.
-Nanti saat database sudah persisten, bagian `RateLimiter` ini diganti agar
-menyimpan hitungan di database.
+Penghitung disimpan di database (tabel rate_counters) dengan jendela tetap per jam /
+per hari (UTC), jadi berlaku untuk semua instance server dan tahan restart.
+Percobaan yang ditolak tidak memakan kuota.
 """
 import os
-import threading
 import time
-from collections import defaultdict, deque
 
 from fastapi import Request
 from fastapi.responses import JSONResponse
+
+from app.db import conn
 
 HOUR, DAY = 3600, 86400
 
@@ -45,78 +45,68 @@ def client_ip(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
-class _Window:
-    """Jendela geser: mencatat (waktu, poin) dan menjumlahkan yang masih berlaku."""
-
-    def __init__(self, seconds):
-        self.seconds = seconds
-        self.items = deque()
-        self.total = 0
-
-    def prune(self, now):
-        while self.items and now - self.items[0][0] >= self.seconds:
-            self.total -= self.items.popleft()[1]
-
-    def would_exceed(self, cost, limit):
-        return self.total + cost > limit
-
-    def retry_after(self, now):
-        # Perkiraan: sampai catatan tertua kedaluwarsa (minimal 1 detik).
-        if not self.items:
-            return 1
-        return max(1, int(self.items[0][0] + self.seconds - now) + 1)
-
-    def add(self, now, cost):
-        self.items.append((now, cost))
-        self.total += cost
-
-
 class RateLimiter:
+    """Penghitung disimpan di database (tabel rate_counters), jadi sama untuk semua
+    instance server dan tidak hilang saat restart. Jendelanya tetap (per jam / per hari
+    UTC): hitungan mulai dari nol di awal tiap jam / hari."""
+
     def __init__(self):
-        self._lock = threading.Lock()
-        self._ip = defaultdict(lambda: _Window(HOUR))
-        self._stu_h = defaultdict(lambda: _Window(HOUR))
-        self._stu_d = defaultdict(lambda: _Window(DAY))
-        self._glob = _Window(DAY)
         self._calls = 0
 
-    def check(self, ip, student, cost=1, now=None):
-        """Kembalikan (True, None, 0) jika boleh, atau (False, alasan, detik_tunggu)."""
-        now = time.time() if now is None else now
-        lim_ip = _int_env("RL_IP_PER_HOUR", 150)
-        lim_sh = _int_env("RL_STUDENT_PER_HOUR", 20)
-        lim_sd = _int_env("RL_STUDENT_PER_DAY", 60)
-        lim_g = _int_env("RL_GLOBAL_PER_DAY", 3000)
-        with self._lock:
-            self._calls += 1
-            if self._calls % 500 == 0:
-                self._cleanup(now)
-            w_ip, w_sh, w_sd = self._ip[ip], self._stu_h[student], self._stu_d[student]
-            for w in (w_ip, w_sh, w_sd, self._glob):
-                w.prune(now)
-            # Urutan penting: siswa dan IP dicek dulu, global terakhir.
-            if w_sh.would_exceed(cost, lim_sh):
-                return False, "student_hour", w_sh.retry_after(now)
-            if w_sd.would_exceed(cost, lim_sd):
-                return False, "student_day", w_sd.retry_after(now)
-            if w_ip.would_exceed(cost, lim_ip):
-                return False, "ip", w_ip.retry_after(now)
-            if self._glob.would_exceed(cost, lim_g):
-                return False, "global", self._glob.retry_after(now)
-            for w in (w_ip, w_sh, w_sd, self._glob):
-                w.add(now, cost)
-            return True, None, 0
+    @staticmethod
+    def _buckets(ip, student, now):
+        h, d = int(now // HOUR), int(now // DAY)
+        # (kunci, batas, alasan, akhir_jendela)
+        return [
+            (f"sh:{student}:{h}", _int_env("RL_STUDENT_PER_HOUR", 20), "student_hour", (h + 1) * HOUR),
+            (f"sd:{student}:{d}", _int_env("RL_STUDENT_PER_DAY", 60), "student_day", (d + 1) * DAY),
+            (f"ip:{ip}:{h}", _int_env("RL_IP_PER_HOUR", 150), "ip", (h + 1) * HOUR),
+            (f"g:{d}", _int_env("RL_GLOBAL_PER_DAY", 3000), "global", (d + 1) * DAY),
+        ]
 
-    def _cleanup(self, now):
-        """Buang kunci yang sudah kosong supaya memori tidak membengkak."""
-        for table in (self._ip, self._stu_h, self._stu_d):
-            for key in list(table.keys()):
-                table[key].prune(now)
-                if not table[key].items:
-                    del table[key]
+    def check(self, ip, student, cost=1, now=None):
+        """Kembalikan (True, None, 0) jika boleh, atau (False, alasan, detik_tunggu).
+
+        Satu pernyataan SQL menambah keempat penghitung sekaligus. Kalau salah satu melewati
+        batas, tambahan dibatalkan lagi supaya percobaan yang ditolak tidak memakan kuota."""
+        now = time.time() if now is None else now
+        bs = sorted(self._buckets(ip, student, now))  # urutan tetap -> tidak saling kunci
+        self._calls += 1
+        cur = conn.cursor()
+        if self._calls % 200 == 0:
+            self._cleanup(now)
+        vals = ",".join(["(?,?,?)"] * len(bs))
+        params = []
+        for key, _lim, _why, end in bs:
+            params += [key, cost, int(end) + 3600]
+        cur.execute(f"INSERT INTO rate_counters (bucket, n, expires) VALUES {vals} "
+                    f"ON CONFLICT(bucket) DO UPDATE SET n = rate_counters.n + {int(cost)} RETURNING bucket, n",
+                    params)
+        now_n = dict(cur.fetchall())
+        over = {why: end for key, lim, why, end in bs if now_n[key] > lim}
+        if not over:
+            conn.commit()
+            return True, None, 0
+        cur.execute("UPDATE rate_counters SET n = n - ? WHERE bucket IN (%s)" % ",".join("?" * len(bs)),
+                    [cost] + [b[0] for b in bs])
+        conn.commit()
+        # Urutan penting: siswa dan IP dilaporkan dulu, global terakhir.
+        for why in ("student_hour", "student_day", "ip", "global"):
+            if why in over:
+                return False, why, max(1, int(over[why] - now) + 1)
+
+    def _cleanup(self, now=None):
+        """Hapus penghitung yang jendelanya sudah lewat."""
+        now = time.time() if now is None else now
+        cur = conn.cursor()
+        cur.execute("DELETE FROM rate_counters WHERE expires < ?", (int(now),))
+        conn.commit()
 
     def reset(self):
-        self.__init__()
+        cur = conn.cursor()
+        cur.execute("DELETE FROM rate_counters")
+        conn.commit()
+        self._calls = 0
 
 
 limiter = RateLimiter()

@@ -9,6 +9,7 @@ os.environ.setdefault("NEBIUS_API_KEY", "test-key")  # klien LLM tidak benar-ben
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app import baseline as B  # noqa: E402
+from app import db  # noqa: E402
 from app import navigator as N  # noqa: E402
 from app.main import app  # noqa: E402
 from app.ratelimit import HOUR, DAY, RateLimiter, client_ip, limiter  # noqa: E402
@@ -110,8 +111,12 @@ def test_pembersihan_kunci_kosong(monkeypatch):
     rl = RateLimiter()
     for i in range(50):
         rl.check(f"ip{i}", f"s{i}", 1, now=0)
+    cur = B.conn.cursor()
+    cur.execute("SELECT COUNT(*) FROM rate_counters")
+    assert cur.fetchone()[0] == 50 * 3 + 1
     rl._cleanup(now=3 * DAY)
-    assert not rl._ip and not rl._stu_h and not rl._stu_d
+    cur.execute("SELECT COUNT(*) FROM rate_counters")
+    assert cur.fetchone()[0] == 0
 
 
 # ---------- Lewat endpoint sungguhan ----------
@@ -163,9 +168,10 @@ def test_endpoint_navigator_chat_dibatasi(monkeypatch):
 
 
 def test_endpoint_lesson_hanya_dibatasi_saat_perlu_membuat(monkeypatch, tmp_path):
-    lessons = tmp_path / "lessons.json"
-    lessons.write_text(json.dumps({"Dummy": "x" * 100}), encoding="utf-8")
-    monkeypatch.setattr(B, "_LESSON_PATH", str(lessons))
+    monkeypatch.setattr(B, "_SEED", {})  # tanpa pelajaran bawaan
+    cur = B.conn.cursor()
+    cur.execute("DELETE FROM lessons")
+    B.conn.commit()
     monkeypatch.setattr(B, "_make_lesson", lambda concept, info: "pelajaran " * 20)
     monkeypatch.setenv("RL_IP_PER_HOUR", "1")
     concepts = list(B._concepts().keys())
@@ -178,3 +184,29 @@ def test_endpoint_lesson_hanya_dibatasi_saat_perlu_membuat(monkeypatch, tmp_path
 
 def test_whoami_tidak_terbuka_secara_default():
     assert client.get("/api/_whoami").status_code == 404
+
+
+# ---------- Penyimpanan di database ----------
+def test_hitungan_dibagi_antar_instance_dan_penolakan_tidak_memakan_kuota(monkeypatch):
+    monkeypatch.setenv("RL_STUDENT_PER_HOUR", "3")
+    a, b = RateLimiter(), RateLimiter()  # dua "server" berbeda, satu database
+    assert a.check("ip", "s", 2, now=10)[0]
+    assert not b.check("ip", "s", 2, now=11)[0]  # 2+2 > 3 ditolak
+    assert not b.check("ip", "s", 2, now=12)[0]
+    assert b.check("ip", "s", 1, now=13)[0]  # penolakan tadi tidak mengurangi sisa 1 poin
+    cur = B.conn.cursor()
+    cur.execute("SELECT n FROM rate_counters WHERE bucket LIKE 'g:%'")
+    assert cur.fetchone()[0] == 3  # global ikut dikembalikan
+
+
+def test_banyak_thread_bersamaan_tidak_melewati_batas(monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    monkeypatch.setenv("RL_STUDENT_PER_HOUR", "7")
+    rl = RateLimiter()
+    def one(_):
+        with db.scope():
+            return rl.check("ip", "s", 1, now=5)[0]
+
+    with ThreadPoolExecutor(8) as ex:
+        res = list(ex.map(one, range(40)))
+    assert sum(res) == 7

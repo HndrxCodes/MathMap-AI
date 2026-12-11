@@ -3,7 +3,7 @@ from datetime import date
 from collections import Counter
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
-from app.database import conn
+from app.db import conn
 from app.ratelimit import guard
 
 router = APIRouter(prefix="/api")
@@ -55,22 +55,6 @@ EXAMS = {
     "school": {"name": "School exam or other test", "facts": "You choose the topics your test includes",
                "covers": [], "gaps": [], "topics": []},
 }
-
-
-def _init():
-    cur = conn.cursor()
-    cur.execute("""CREATE TABLE IF NOT EXISTS baseline_sessions (
-        session_id TEXT PRIMARY KEY, student_id TEXT, plan TEXT, result TEXT,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, submitted_at TIMESTAMP)""")
-    for col in ("goal_type TEXT", "study_minutes INTEGER", "exam TEXT", "study_days INTEGER", "plan_start TEXT"):
-        try:
-            cur.execute("ALTER TABLE goals ADD COLUMN " + col)
-        except Exception:
-            pass  # kolom sudah ada
-    conn.commit()
-
-
-_init()
 
 
 def _plan(mode, topics):
@@ -252,7 +236,7 @@ def save_goal(req: GoalReq):
     cur.execute("INSERT INTO goals (student_id, target_concept, description, goal_type, study_minutes, exam, "
                 "study_days, plan_start) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(student_id) DO UPDATE SET "
                 "target_concept=?, description=?, goal_type=?, study_minutes=?, exam=?, study_days=?, "
-                "plan_start=COALESCE(plan_start, ?)",
+                "plan_start=COALESCE(goals.plan_start, ?)",
                 (req.student_id, target, desc, req.goal_type, req.study_minutes, req.exam, req.study_days, today,
                  target, desc, req.goal_type, req.study_minutes, req.exam, req.study_days, today))
     conn.commit()
@@ -583,11 +567,26 @@ Write in English, 180-230 words in total. Use exactly these three bold labels, e
 **Worked example**
 **Common mistakes**
 Rules: write math as $...$ only (never backslash-parenthesis or backslash-bracket delimiters); keep every formula on a single line; no tables, no # headings, no emojis. Worked example: one concrete problem solved in short numbered steps. Common mistakes: two short bullets starting with "- ". Be mathematically precise. If the topic mixes algebra and trigonometry, cover both."""
-def _lessons():
-    try:
-        return _json.load(open(_LESSON_PATH,encoding='utf-8'))
-    except Exception:
-        return {}
+def _lesson_get(concept):
+    cur=conn.cursor()
+    cur.execute("SELECT body FROM lessons WHERE concept=?",(concept,))
+    r=cur.fetchone()
+    if r:
+        return r[0]
+    return _seed_lessons().get(concept)
+_SEED=None
+def _seed_lessons():
+    global _SEED
+    if _SEED is None:
+        try:
+            _SEED=_json.load(open(_LESSON_PATH,encoding='utf-8'))
+        except Exception:
+            _SEED={}
+    return _SEED
+def _lesson_put(concept,text):
+    cur=conn.cursor()
+    cur.execute("INSERT INTO lessons (concept, body) VALUES (?,?) ON CONFLICT(concept) DO UPDATE SET body=?",(concept,text,text))
+    conn.commit()
 def _concepts():
     try:
         d=_json.load(open(_os.path.join(_HERE,'concepts_v2.json'),encoding='utf-8'))
@@ -609,8 +608,8 @@ def lesson(concept: str, request: Request):
     cj=_concepts()
     if concept not in cj:
         return {"lesson":"","error":"unknown concept"}
-    data=_lessons()
-    if concept not in data:
+    text=_lesson_get(concept)
+    if not text:
         blocked=guard(request,"",1)  # hanya saat pelajaran harus dibuat oleh LLM
         if blocked:
             return blocked
@@ -620,19 +619,11 @@ def lesson(concept: str, request: Request):
             return {"lesson":"","error":str(e)[:200]}
         if len(text)<80:
             return {"lesson":"","error":"empty"}
-        data[concept]=text
-        _json.dump(data,open(_LESSON_PATH,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
-    return {"lesson":data[concept]}
+        _lesson_put(concept,text)
+    return {"lesson":text}
 
 
 import re as _re
-try:
-    _c = conn.cursor()
-    _c.execute("ALTER TABLE students ADD COLUMN level TEXT")
-    conn.commit()
-except Exception:
-    pass  # kolom sudah ada
-
 _LEVELS = {"middle": "middle school", "high": "high school", "university": "university"}
 
 

@@ -2,16 +2,11 @@ import json, uuid
 from fastapi import APIRouter, Request
 from pydantic import BaseModel
 from app import navigator as N
-from app.baseline import conn
+from app.db import conn
 from app.ratelimit import guard
 
 router = APIRouter(prefix="/api")
 MAX_CHATS, MAX_MSGS = 3, 60
-
-_c = conn.cursor()
-_c.execute("CREATE TABLE IF NOT EXISTS nav_chats (chat_id TEXT PRIMARY KEY, student_id TEXT, title TEXT, "
-           "messages TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)")
-conn.commit()
 
 
 class Ref(BaseModel):
