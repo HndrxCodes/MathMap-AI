@@ -133,12 +133,13 @@ function profileSheet(first,keep){
   first=S.pf.first;
   const pills=LVS.map(l=>`<button class="pill ${S.pf.level===l[0]?'on':''}" data-pl="${l[0]}">${l[1]}</button>`).join('');
   ov.innerHTML=`<div class="pov" id="pbk"><div class="pcard"><div class="row"><b style="font-size:1.1rem">${first?'Welcome to MathMap':'Your profile'}</b><button class="x" id="tclose">✕</button></div>
+  ${first&&!ME.logged_in&&ME.google_client_id?'<div class="mut" style="margin-top:12px">Sign in to keep your progress and use MathMap on any device.</div><div id="gbtn" style="margin-top:10px;display:flex;justify-content:center;min-height:44px"></div><div class="mut" style="text-align:center;margin:10px 0 0;font-size:.8rem">or continue as a guest</div>':''}
   <div class="mut" style="margin-top:12px">${first?'What should we call you? A nickname is fine.':'Nickname'}</div>
   <div class="cust"><input id="pfn" type="text" maxlength="24" placeholder="Nickname" value="${esc(S.pf.name)}" style="width:100%;text-align:left;padding:0 14px"></div>
   <div class="mut" style="margin-top:14px">Your level (optional)</div><div class="pills">${pills}</div>
   <button class="btn" style="width:100%;margin-top:18px" id="pfsave">${first?'Continue':'Save'}</button>
   ${first?'<button class="btn ghost" style="width:100%;margin-top:8px" id="pfskip">Skip for now</button>':acctBox()}</div></div>`;
-  if(!first&&!ME.logged_in)gsiButton();
+  if(!ME.logged_in)gsiButton();
 }
 function acctBox(){
   if(ME.logged_in)return `<div class="mut" style="margin-top:16px;font-size:.78rem">Signed in as <b>${esc(ME.email||'your Google account')}</b>. Your progress is saved to your account and follows you to any device.</div><div class="row" style="gap:8px;margin-top:10px"><button class="btn ghost" style="flex:1" id="pfout">Sign out</button><button class="btn ghost" style="flex:1;color:#f87171" id="pfreset">Reset my data</button></div><button class="btn ghost" style="width:100%;margin-top:8px;color:#f87171" id="pfdel">Delete my account</button>`;
@@ -148,8 +149,8 @@ function gsiButton(t){
   const el=document.getElementById('gbtn');if(!el||!ME.google_client_id)return;
   if(!window.google||!google.accounts){return void((t||0)<40&&setTimeout(()=>gsiButton((t||0)+1),250))}
   google.accounts.id.initialize({client_id:ME.google_client_id,callback:async r=>{
-    try{await api('/auth/google',{credential:r.credential});location.reload()}catch(e){alert('Sign-in failed ('+e.message+'). Please try again.')}}});
-  google.accounts.id.renderButton(el,{theme:'filled_black',size:'large',text:'continue_with',shape:'pill',width:260});
+    try{await api('/auth/google',{credential:r.credential});localStorage.mm_asked='1';location.reload()}catch(e){alert('Sign-in failed ('+e.message+'). Please try again.')}}});
+  google.accounts.id.renderButton(el,{theme:'filled_black',size:'large',text:'continue_with',shape:'pill',width:280});
 }
 
 ov.addEventListener('click',async e=>{

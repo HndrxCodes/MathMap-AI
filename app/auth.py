@@ -17,6 +17,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import secrets
 import time
 import uuid
@@ -185,6 +186,11 @@ def verify_google(credential):
     return claims
 
 
+def _nickname(full_name):
+    """Nama Google -> nama panggilan (maks 24 huruf, tanpa karakter aneh). Email tidak pernah dipakai."""
+    return re.sub(r"[^\w .'\-]", "", str(full_name or ""), flags=re.U).strip()[:24]
+
+
 _USER_TABLES = ("mastery_records", "attempt_log", "goals", "nav_chats")
 
 
@@ -225,6 +231,11 @@ def login_google(req: GoogleReq, request: Request, response: Response):
     conn.commit()
     sid = "u_" + aid
     adopt(student_of(request), sid)
+    nick = _nickname(claims.get("name"))
+    if nick:  # isi nama panggilan dari nama Google, hanya jika belum ada
+        cur.execute("INSERT OR IGNORE INTO students (student_id) VALUES (?)", (sid,))
+        cur.execute("UPDATE students SET name=? WHERE student_id=? AND (name IS NULL OR name='')", (nick, sid))
+        conn.commit()
     _issue(response, request, sid, aid)
     return _me_payload(request, sid)
 

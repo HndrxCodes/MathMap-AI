@@ -197,3 +197,31 @@ def test_kuota_dihitung_dari_cookie_bukan_dari_student_id_kiriman(monkeypatch):
     assert c.post("/api/tutor", json={"message": "x", "student_id": s}).json()["reply"] == "ok"
     assert c.post("/api/tutor", json={"message": "x", "student_id": s}).json()["reply"] == "ok"
     assert c.post("/api/tutor", json={"message": "x", "student_id": s}).json()["error"] == "rate_limited"
+
+
+def test_nickname_diisi_dari_nama_google_bukan_email():
+    c = fresh()
+    c.get("/api/me")
+    me = c.post("/api/auth/google", json={"credential": idtoken(sub="sub-N", email="rahasia@x.com", name="Budi Santoso")}).json()
+    prof = c.get(f"/api/profile/{me['student_id']}").json()
+    assert prof["name"] == "Budi Santoso" and "@" not in prof["name"]
+
+
+def test_nickname_yang_sudah_ada_tidak_ditimpa():
+    c = fresh()
+    g = c.get("/api/me").json()["student_id"]
+    c.post("/api/profile", json={"student_id": g, "name": "Bud", "level": "high"})
+    me = c.post("/api/auth/google", json={"credential": idtoken(sub="sub-M", name="Budi Santoso")}).json()
+    assert c.get(f"/api/profile/{me['student_id']}").json() == {"name": "Bud", "level": "high"}  # nama tamu ikut pindah
+    c2 = fresh()
+    c2.get("/api/me")
+    c2.post("/api/auth/google", json={"credential": idtoken(sub="sub-M", name="Nama Lain")})
+    assert c2.get(f"/api/profile/{me['student_id']}").json()["name"] == "Bud"
+
+
+def test_nama_google_dibersihkan_dan_dipotong():
+    c = fresh()
+    c.get("/api/me")
+    me = c.post("/api/auth/google", json={"credential": idtoken(sub="sub-X", name="<b>Andi</b> " + "x" * 40)}).json()
+    n = c.get(f"/api/profile/{me['student_id']}").json()["name"]
+    assert "<" not in n and len(n) <= 24
