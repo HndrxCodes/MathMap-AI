@@ -5,7 +5,7 @@
 <title>MathMap AI</title>
 <script>
 window.onerror=function(m,u,l){var d=document.createElement('pre');d.style.cssText='color:#f87171;white-space:pre-wrap;padding:12px';d.textContent='JS error: '+m+' (line '+l+')';document.body.prepend(d)};
-setTimeout(function(){var a=document.getElementById('app');if(a&&!a.innerHTML.trim()){var d=document.createElement('pre');d.style.cssText='color:#fbbf24;white-space:pre-wrap;padding:12px';d.textContent='Page loaded (build 6) but nothing rendered yet.';document.body.prepend(d)}},3000);
+setTimeout(function(){var a=document.getElementById('app');if(!a||a.innerHTML.trim())return;var d=document.createElement('pre');d.style.cssText='color:#fbbf24;white-space:pre-wrap;padding:12px';d.textContent='Still loading... the server is waking up. Please wait a few seconds.';document.body.prepend(d);var o=new MutationObserver(function(){if(a.innerHTML.trim()){d.remove();o.disconnect()}});o.observe(a,{childList:true,subtree:true})},8000);
 </script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" onload="window.flush&&flush()"></script>
