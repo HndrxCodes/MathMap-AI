@@ -43,6 +43,43 @@ GAPS_PLAN = {  # pemindaian luas: 10 soal
 }
 LEVEL_ORDER = {"easy": 0, "medium": 1, "hard": 2}
 
+# --- Taxonomy v3 + bank v3 (menambah, tidak menghapus bank lama) ---------------------------------
+# taxonomy_v3.json: graf prasyarat, nama konsep dan kode miskonsepsi. baseline_bank_v3.json: soal baru
+# (5 opsi, tiap opsi salah berkode, tingkat kesulitan easy/medium/hard, prior IRT). Kunci konsep tetap
+# memakai nama lama (mis. "Operasi Bilangan Bulat") sehingga data siswa yang ada tidak perlu dimigrasi.
+V3_IDS = set()
+try:
+    _TAX3 = _load("taxonomy_v3.json")
+    _BANK3 = _load("baseline_bank_v3.json")["questions"]
+except Exception:
+    _TAX3, _BANK3 = None, []
+if _TAX3 and _BANK3:
+    _KEY = {code: c["key"] for code, c in _TAX3["concepts"].items()}
+    for _c in _TAX3["concepts"].values():
+        CONCEPTS.setdefault(_c["key"], {"display": _c["display"], "plain": _c["plain"]})
+    for _m in _TAX3["misconceptions"]:
+        MISC.setdefault(_m["code"], {"label": _m["label"], "description": _m["label"],
+                                     "root_concept": _KEY[_m["root_concept"]]})
+    for _q in _BANK3:
+        BANK.setdefault(_q["concept"], []).append(_q)
+        QBY[_q["id"]] = _q
+        V3_IDS.add(_q["id"])
+    # hanya konsep yang sudah punya soal yang ditampilkan; urutan mengikuti graf prasyarat
+    ORDER = [_KEY[c] for c in _TAX3["concept_order"] if BANK.get(_KEY[c])]
+    PREREQ = {_KEY[c]: [_KEY[p] for p in v["prereqs"] if BANK.get(_KEY[p])]
+              for c, v in _TAX3["concepts"].items() if BANK.get(_KEY[c])}
+    _G = {"Operasi Bilangan Bulat": ["easy", "medium"], "Pecahan dan Desimal": ["medium"],
+          "Aljabar Dasar": ["medium", "hard"], "Eksponen dan Akar": ["medium"],
+          "Faktorisasi": ["medium", "hard"], "Fungsi": ["medium", "hard"]}
+    if all(k in ORDER for k in _G):
+        GAPS_PLAN = _G
+
+
+def _tpool(concept):
+    """Soal untuk 'Master a topic': bank topik khusus ditambah soal v3 konsep yang sama (kosong jika tidak ada bank khusus)."""
+    t = TOPIC.get(concept)
+    return (list(t) + [q for q in BANK.get(concept, []) if q["id"] in V3_IDS]) if t else []
+
 # Fakta ujian dari sumber resmi; "covers" hanya keterampilan dasar yang ada di bank soal MathMap.
 EXAMS = {
     "sat": {"name": "SAT Math", "facts": "Digital SAT · 44 questions · 70 minutes",
@@ -116,7 +153,7 @@ def _pick_topic(topics, seen, n=15):
     per, extra = divmod(n, len(topics))
     out = []
     for i, t in enumerate(topics):
-        part = _draw(TOPIC.get(t, []), per + (1 if i < extra else 0), seen)
+        part = _draw(_tpool(t), per + (1 if i < extra else 0), seen)
         out += sorted(part, key=lambda q: LEVEL_ORDER[q["level"]])
     return out
 
@@ -219,8 +256,8 @@ def exams():
 
 
 @router.get("/topics/ready")
-def topics_ready():  # topik yang sudah punya bank soal sendiri
-    return [c for c, qs in TOPIC.items() if len(qs) >= 10]
+def topics_ready():  # topik yang punya cukup soal (bank topik khusus + bank baseline)
+    return [c for c in ORDER if len(BANK.get(c, [])) + len(TOPIC.get(c, [])) >= 15]
 
 
 @router.get("/goal/{student_id}")
@@ -257,7 +294,7 @@ def baseline_start(req: StartReq):
         if p["mode"] == mode and p["topics"] == topics and (not req.exam or p.get("exam", "") == req.exam):
             return {"session_id": row[0], "questions": _public(p["items"])}
     seen = _seen(req.student_id)
-    if mode in ("topic", "exam") and all(TOPIC.get(t) for t in topics):
+    if mode in ("topic", "exam") and all(_tpool(t) for t in topics):
         picked = _pick_topic(topics, seen)  # bank topik terpisah, urut per topik lalu tingkat kesulitan
     else:
         picked = _pick(_plan(mode, topics), seen)
@@ -592,11 +629,7 @@ def _lesson_put(concept,text):
     cur.execute("INSERT INTO lessons (concept, body) VALUES (?,?) ON CONFLICT(concept) DO UPDATE SET body=?",(concept,text,text))
     conn.commit()
 def _concepts():
-    try:
-        d=_json.load(open(_os.path.join(_HERE,'concepts_v2.json'),encoding='utf-8'))
-        return d if isinstance(d,dict) else {}
-    except Exception:
-        return {}
+    return CONCEPTS
 _LESSON_EXTRA={"Limit":r"""Extra requirements for this topic: write 300-380 words. Core idea must state, each correctly: (1) a 0/0 form means simplify first (factor and cancel), it is not the answer; (2) the standard trig limits $\lim_{x \to 0} \frac{\sin x}{x} = 1$, $\lim_{x \to 0} \frac{\tan x}{x} = 1$, $\lim_{x \to 0} \frac{\sin ax}{bx} = \frac{a}{b}$, and $\lim_{x \to 0} \frac{1-\cos x}{x^2} = \frac{1}{2}$. Worked example: two short problems, one algebraic (factor and cancel) and one trigonometric, for example $\lim_{x \to 0} \frac{\sin 5x}{3x} = \frac{5}{3}$. Common mistakes: exactly three bullets: treating 0/0 as the final answer, assuming $\frac{\sin kx}{x} = 1$ for every k, and forgetting that $\frac{1-\cos x}{x^2}$ tends to $\frac{1}{2}$ (the denominator is squared)."""}
 def _make_lesson(concept,info):
     from app import clients

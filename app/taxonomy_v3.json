@@ -1,0 +1,919 @@
+{
+  "version": 3,
+  "concept_order": [
+    "INT",
+    "FRAC",
+    "ALG",
+    "EXP",
+    "LOG",
+    "FACT",
+    "QUAD",
+    "INEQ",
+    "RATIO",
+    "SYS",
+    "COORD",
+    "FUNC",
+    "GEOM",
+    "PROB",
+    "LIM"
+  ],
+  "concepts": {
+    "INT": {
+      "key": "Operasi Bilangan Bulat",
+      "display": "Integer Operations",
+      "plain": "Adding, subtracting, multiplying and dividing positive and negative numbers",
+      "prereqs": []
+    },
+    "FRAC": {
+      "key": "Pecahan dan Desimal",
+      "display": "Fractions & Decimals",
+      "plain": "Adding, subtracting, multiplying and dividing fractions and decimals, and comparing them",
+      "prereqs": [
+        "INT"
+      ]
+    },
+    "ALG": {
+      "key": "Aljabar Dasar",
+      "display": "Basic Algebra",
+      "plain": "Simplifying expressions and solving simple equations with x",
+      "prereqs": [
+        "INT",
+        "FRAC"
+      ]
+    },
+    "EXP": {
+      "key": "Eksponen dan Akar",
+      "display": "Exponents & Radicals",
+      "plain": "Powers, roots and the rules for combining them, like x^2 * x^3 and the square root of x",
+      "prereqs": [
+        "INT",
+        "FRAC"
+      ]
+    },
+    "LOG": {
+      "key": "Logaritma",
+      "display": "Logarithms",
+      "plain": "Logarithms as the inverse of powers, and the rules for combining them",
+      "prereqs": [
+        "EXP",
+        "ALG"
+      ]
+    },
+    "FACT": {
+      "key": "Faktorisasi",
+      "display": "Factoring",
+      "plain": "Rewriting an expression like x^2 + 5x + 6 as a product such as (x+2)(x+3)",
+      "prereqs": [
+        "ALG"
+      ]
+    },
+    "QUAD": {
+      "key": "Persamaan Kuadrat",
+      "display": "Quadratic Equations",
+      "plain": "Finding x when an equation contains x^2, like x^2 - 5x + 6 = 0",
+      "prereqs": [
+        "FACT",
+        "EXP"
+      ]
+    },
+    "INEQ": {
+      "key": "Pertidaksamaan",
+      "display": "Linear & Quadratic Inequalities",
+      "plain": "Solving inequalities like 3 - 2x > 7 and x^2 - 4 < 0 and writing the answer as an interval",
+      "prereqs": [
+        "ALG",
+        "QUAD"
+      ]
+    },
+    "RATIO": {
+      "key": "Rasio dan Persentase",
+      "display": "Ratios, Percent & Word Problems",
+      "plain": "Ratios, proportions, percentages and turning word problems into math",
+      "prereqs": [
+        "FRAC"
+      ]
+    },
+    "SYS": {
+      "key": "Sistem Persamaan",
+      "display": "Systems of Equations",
+      "plain": "Finding x and y when two equations must hold at the same time",
+      "prereqs": [
+        "ALG",
+        "RATIO"
+      ]
+    },
+    "COORD": {
+      "key": "Geometri Koordinat",
+      "display": "Coordinate Geometry & Graphs",
+      "plain": "Slope, intercepts, distance and reading graphs on the coordinate plane",
+      "prereqs": [
+        "ALG"
+      ]
+    },
+    "FUNC": {
+      "key": "Fungsi",
+      "display": "Functions",
+      "plain": "Plugging numbers into rules like f(x) = 2x + 3 and combining functions",
+      "prereqs": [
+        "ALG",
+        "COORD"
+      ]
+    },
+    "GEOM": {
+      "key": "Geometri Dasar",
+      "display": "Basic Geometry & Right-Triangle Trig",
+      "plain": "Angles, area, perimeter, the Pythagorean theorem and right-triangle trigonometry",
+      "prereqs": [
+        "ALG",
+        "EXP"
+      ]
+    },
+    "PROB": {
+      "key": "Peluang dan Statistika",
+      "display": "Probability & Statistics Basics",
+      "plain": "Chance, mean, median and reading data",
+      "prereqs": [
+        "FRAC",
+        "RATIO"
+      ]
+    },
+    "LIM": {
+      "key": "Limit",
+      "display": "Limits",
+      "plain": "What a value gets close to: algebraic limits like (x^2-9)/(x-3) as x nears 3, and trig limits like sin x / x as x nears 0",
+      "prereqs": [
+        "FACT",
+        "FUNC",
+        "EXP"
+      ]
+    }
+  },
+  "misconceptions": [
+    {
+      "code": "INT-01",
+      "label": "Subtracting a negative treated as subtracting a positive",
+      "concept": "INT",
+      "root_concept": "INT"
+    },
+    {
+      "code": "INT-02",
+      "label": "Sign rule for products wrong (negative x negative = negative)",
+      "concept": "INT",
+      "root_concept": "INT"
+    },
+    {
+      "code": "INT-03",
+      "label": "Order of operations ignored (left to right)",
+      "concept": "INT",
+      "root_concept": "INT"
+    },
+    {
+      "code": "INT-04",
+      "label": "Minus sign not distributed over parentheses",
+      "concept": "INT",
+      "root_concept": "INT"
+    },
+    {
+      "code": "INT-05",
+      "label": "Negative numbers ordered by digit size (-5 > -2)",
+      "concept": "INT",
+      "root_concept": "INT"
+    },
+    {
+      "code": "INT-06",
+      "label": "Absolute value treated as 'drop the sign' inside expressions",
+      "concept": "INT",
+      "root_concept": "INT"
+    },
+    {
+      "code": "INT-07",
+      "label": "Adding integers of different signs: magnitudes added, or sign taken from the wrong addend",
+      "concept": "INT",
+      "root_concept": "INT"
+    },
+    {
+      "code": "INT-08",
+      "label": "Believes multiplication always comes before division (or addition before subtraction)",
+      "concept": "INT",
+      "root_concept": "INT"
+    },
+    {
+      "code": "FRAC-01",
+      "label": "Adds numerators and denominators separately",
+      "concept": "FRAC",
+      "root_concept": "FRAC"
+    },
+    {
+      "code": "FRAC-02",
+      "label": "Cancels terms across addition instead of factors",
+      "concept": "FRAC",
+      "root_concept": "FRAC"
+    },
+    {
+      "code": "FRAC-03",
+      "label": "Fraction division: divisor not inverted, or inversion applied in the wrong operation",
+      "concept": "FRAC",
+      "root_concept": "FRAC"
+    },
+    {
+      "code": "FRAC-04",
+      "label": "Decimal place value slips when multiplying or dividing",
+      "concept": "FRAC",
+      "root_concept": "FRAC"
+    },
+    {
+      "code": "FRAC-05",
+      "label": "Compares fractions by denominator or numerator alone",
+      "concept": "FRAC",
+      "root_concept": "FRAC"
+    },
+    {
+      "code": "FRAC-06",
+      "label": "Common denominator found but numerators not scaled",
+      "concept": "FRAC",
+      "root_concept": "FRAC"
+    },
+    {
+      "code": "FRAC-07",
+      "label": "Mixed number conversion error",
+      "concept": "FRAC",
+      "root_concept": "FRAC"
+    },
+    {
+      "code": "FRAC-08",
+      "label": "Applies the addition procedure (common denominator, keep one denominator) to multiplication",
+      "concept": "FRAC",
+      "root_concept": "FRAC"
+    },
+    {
+      "code": "ALG-01",
+      "label": "Operation applied to one side of the equation only",
+      "concept": "ALG",
+      "root_concept": "ALG"
+    },
+    {
+      "code": "ALG-02",
+      "label": "Combines unlike terms (2x + 3 = 5x)",
+      "concept": "ALG",
+      "root_concept": "ALG"
+    },
+    {
+      "code": "ALG-03",
+      "label": "Distributes to the first term only",
+      "concept": "ALG",
+      "root_concept": "ALG"
+    },
+    {
+      "code": "ALG-04",
+      "label": "Sign not flipped when moving a term across the equals sign",
+      "concept": "ALG",
+      "root_concept": "ALG"
+    },
+    {
+      "code": "ALG-05",
+      "label": "Substitution error with negative values (-x^2 at x = -3)",
+      "concept": "ALG",
+      "root_concept": "INT"
+    },
+    {
+      "code": "ALG-06",
+      "label": "Treats a bare variable as having no coefficient or the wrong one",
+      "concept": "ALG",
+      "root_concept": "ALG"
+    },
+    {
+      "code": "ALG-07",
+      "label": "Subtracts an expression without changing every sign",
+      "concept": "ALG",
+      "root_concept": "ALG"
+    },
+    {
+      "code": "EXP-01",
+      "label": "Multiplies exponents when multiplying like bases",
+      "concept": "EXP",
+      "root_concept": "EXP"
+    },
+    {
+      "code": "EXP-02",
+      "label": "(a + b)^2 = a^2 + b^2",
+      "concept": "EXP",
+      "root_concept": "EXP"
+    },
+    {
+      "code": "EXP-03",
+      "label": "Negative exponent mishandled: value made negative, or the base left in the wrong place",
+      "concept": "EXP",
+      "root_concept": "EXP"
+    },
+    {
+      "code": "EXP-04",
+      "label": "sqrt(a^2 + b^2) = a + b",
+      "concept": "EXP",
+      "root_concept": "EXP"
+    },
+    {
+      "code": "EXP-05",
+      "label": "Zero exponent gives 0",
+      "concept": "EXP",
+      "root_concept": "EXP"
+    },
+    {
+      "code": "EXP-06",
+      "label": "Fractional exponent read as division (x^(1/2) = x/2)",
+      "concept": "EXP",
+      "root_concept": "EXP"
+    },
+    {
+      "code": "EXP-07",
+      "label": "Power of a product applied to one factor only",
+      "concept": "EXP",
+      "root_concept": "EXP"
+    },
+    {
+      "code": "EXP-08",
+      "label": "Wrong operation on the exponents: adds when raising a power, subtracts when multiplying, or treats the bases as changing",
+      "concept": "EXP",
+      "root_concept": "EXP"
+    },
+    {
+      "code": "EXP-09",
+      "label": "Reads a power as base times exponent (2^3 = 6)",
+      "concept": "EXP",
+      "root_concept": "EXP"
+    },
+    {
+      "code": "LOG-01",
+      "label": "log(a + b) = log a + log b",
+      "concept": "LOG",
+      "root_concept": "LOG"
+    },
+    {
+      "code": "LOG-02",
+      "label": "log(a^n) read as (log a)^n, or log a / log b = log(a/b)",
+      "concept": "LOG",
+      "root_concept": "LOG"
+    },
+    {
+      "code": "LOG-03",
+      "label": "Log and exponential forms swapped (direction of inverse)",
+      "concept": "LOG",
+      "root_concept": "LOG"
+    },
+    {
+      "code": "LOG-04",
+      "label": "Ignores that log of a non-positive number is undefined",
+      "concept": "LOG",
+      "root_concept": "LOG"
+    },
+    {
+      "code": "LOG-05",
+      "label": "Change of base formula inverted",
+      "concept": "LOG",
+      "root_concept": "LOG"
+    },
+    {
+      "code": "LOG-06",
+      "label": "Extraneous solution not rejected after solving",
+      "concept": "LOG",
+      "root_concept": "LOG"
+    },
+    {
+      "code": "LOG-07",
+      "label": "log_b(1) and log_b(b) swapped",
+      "concept": "LOG",
+      "root_concept": "LOG"
+    },
+    {
+      "code": "LOG-08",
+      "label": "Coefficient of a log handled wrongly: n log a written as log(na) (instead of log(a^n)) or the exponent and base swapped",
+      "concept": "LOG",
+      "root_concept": "LOG"
+    },
+    {
+      "code": "LOG-09",
+      "label": "Reads log_b(a) as an arithmetic operation on b and a (a/b, a-b, a*b, a^b) instead of the exponent",
+      "concept": "LOG",
+      "root_concept": "LOG"
+    },
+    {
+      "code": "LOG-10",
+      "label": "Product or quotient rule scrambled: log a + log b written as (log a)(log b), or sums turned into quotients",
+      "concept": "LOG",
+      "root_concept": "LOG"
+    },
+    {
+      "code": "FACT-01",
+      "label": "Greatest common factor missed or only partly taken out",
+      "concept": "FACT",
+      "root_concept": "FACT"
+    },
+    {
+      "code": "FACT-02",
+      "label": "Binomial signs wrong (x^2 - 5x + 6 as (x+2)(x+3))",
+      "concept": "FACT",
+      "root_concept": "INT"
+    },
+    {
+      "code": "FACT-03",
+      "label": "Sum of squares factored like a difference of squares",
+      "concept": "FACT",
+      "root_concept": "FACT"
+    },
+    {
+      "code": "FACT-04",
+      "label": "Perfect-square middle term dropped ((x+3)^2 = x^2 + 9)",
+      "concept": "FACT",
+      "root_concept": "FACT"
+    },
+    {
+      "code": "FACT-05",
+      "label": "Leading coefficient ignored when a is not 1",
+      "concept": "FACT",
+      "root_concept": "FACT"
+    },
+    {
+      "code": "FACT-06",
+      "label": "Stops before the expression is fully factored",
+      "concept": "FACT",
+      "root_concept": "FACT"
+    },
+    {
+      "code": "FACT-07",
+      "label": "Factoring by grouping: sign flip lost in the second group",
+      "concept": "FACT",
+      "root_concept": "FACT"
+    },
+    {
+      "code": "FACT-08",
+      "label": "Checks the product of the factor pair but not their sum",
+      "concept": "FACT",
+      "root_concept": "FACT"
+    },
+    {
+      "code": "QUAD-01",
+      "label": "Zero-product rule used when the product is not zero",
+      "concept": "QUAD",
+      "root_concept": "QUAD"
+    },
+    {
+      "code": "QUAD-02",
+      "label": "Loses the negative root (x^2 = 9 gives x = 3 only)",
+      "concept": "QUAD",
+      "root_concept": "QUAD"
+    },
+    {
+      "code": "QUAD-03",
+      "label": "Quadratic formula: sign of -b or the 2a denominator wrong",
+      "concept": "QUAD",
+      "root_concept": "QUAD"
+    },
+    {
+      "code": "QUAD-04",
+      "label": "Equation not rearranged to 0 before solving",
+      "concept": "QUAD",
+      "root_concept": "ALG"
+    },
+    {
+      "code": "QUAD-05",
+      "label": "Completing the square: half of b or the balancing step wrong",
+      "concept": "QUAD",
+      "root_concept": "QUAD"
+    },
+    {
+      "code": "QUAD-06",
+      "label": "Discriminant sign misread (number of real roots)",
+      "concept": "QUAD",
+      "root_concept": "QUAD"
+    },
+    {
+      "code": "QUAD-07",
+      "label": "Vertex x-coordinate sign wrong (-b/2a)",
+      "concept": "QUAD",
+      "root_concept": "QUAD"
+    },
+    {
+      "code": "QUAD-08",
+      "label": "Divides both sides by x (a variable factor), losing the solution x = 0",
+      "concept": "QUAD",
+      "root_concept": "ALG"
+    },
+    {
+      "code": "INEQ-01",
+      "label": "Inequality sign not reversed when multiplying or dividing by a negative",
+      "concept": "INEQ",
+      "root_concept": "ALG"
+    },
+    {
+      "code": "INEQ-02",
+      "label": "Quadratic inequality: between the roots vs outside the roots swapped",
+      "concept": "INEQ",
+      "root_concept": "QUAD"
+    },
+    {
+      "code": "INEQ-03",
+      "label": "Open vs closed endpoint (strict vs inclusive) confused",
+      "concept": "INEQ",
+      "root_concept": "INEQ"
+    },
+    {
+      "code": "INEQ-04",
+      "label": "Compound inequality: 'and' vs 'or' confused",
+      "concept": "INEQ",
+      "root_concept": "INEQ"
+    },
+    {
+      "code": "INEQ-05",
+      "label": "Absolute value inequality solved as one case only",
+      "concept": "INEQ",
+      "root_concept": "INEQ"
+    },
+    {
+      "code": "INEQ-06",
+      "label": "Interval notation or union written incorrectly",
+      "concept": "INEQ",
+      "root_concept": "INEQ"
+    },
+    {
+      "code": "INEQ-07",
+      "label": "Divides both sides by a variable (x^2 > 3x gives x > 3), losing the region where the variable is negative or zero",
+      "concept": "INEQ",
+      "root_concept": "ALG"
+    },
+    {
+      "code": "INEQ-08",
+      "label": "Reads the sign of a quadratic as if the parabola opened upward, ignoring a negative leading coefficient",
+      "concept": "INEQ",
+      "root_concept": "QUAD"
+    },
+    {
+      "code": "RATIO-01",
+      "label": "Additive reasoning used for a proportional situation",
+      "concept": "RATIO",
+      "root_concept": "RATIO"
+    },
+    {
+      "code": "RATIO-02",
+      "label": "Wrong base used for percent or percent change",
+      "concept": "RATIO",
+      "root_concept": "RATIO"
+    },
+    {
+      "code": "RATIO-03",
+      "label": "Successive percent changes added instead of compounded",
+      "concept": "RATIO",
+      "root_concept": "RATIO"
+    },
+    {
+      "code": "RATIO-04",
+      "label": "Part-to-part ratio read as part-to-whole",
+      "concept": "RATIO",
+      "root_concept": "RATIO"
+    },
+    {
+      "code": "RATIO-05",
+      "label": "Unit rate or unit conversion inverted",
+      "concept": "RATIO",
+      "root_concept": "FRAC"
+    },
+    {
+      "code": "RATIO-06",
+      "label": "Words ('is', 'of', 'more than') translated into the wrong operation",
+      "concept": "RATIO",
+      "root_concept": "RATIO"
+    },
+    {
+      "code": "RATIO-07",
+      "label": "Direct and inverse proportion mixed up",
+      "concept": "RATIO",
+      "root_concept": "RATIO"
+    },
+    {
+      "code": "SYS-01",
+      "label": "Stops after finding one variable",
+      "concept": "SYS",
+      "root_concept": "SYS"
+    },
+    {
+      "code": "SYS-02",
+      "label": "Elimination: sign error when subtracting equations",
+      "concept": "SYS",
+      "root_concept": "SYS"
+    },
+    {
+      "code": "SYS-03",
+      "label": "Scales only one term of an equation",
+      "concept": "SYS",
+      "root_concept": "SYS"
+    },
+    {
+      "code": "SYS-04",
+      "label": "No-solution or infinitely-many case misread",
+      "concept": "SYS",
+      "root_concept": "SYS"
+    },
+    {
+      "code": "SYS-05",
+      "label": "Answers with the wrong variable or swaps x and y",
+      "concept": "SYS",
+      "root_concept": "SYS"
+    },
+    {
+      "code": "SYS-06",
+      "label": "System set up wrongly from a word problem",
+      "concept": "SYS",
+      "root_concept": "RATIO"
+    },
+    {
+      "code": "SYS-07",
+      "label": "Gives a pair that satisfies only one of the two equations (second equation never checked)",
+      "concept": "SYS",
+      "root_concept": "SYS"
+    },
+    {
+      "code": "COORD-01",
+      "label": "Slope computed as run over rise",
+      "concept": "COORD",
+      "root_concept": "COORD"
+    },
+    {
+      "code": "COORD-02",
+      "label": "Slope sign wrong from inconsistent point order",
+      "concept": "COORD",
+      "root_concept": "INT"
+    },
+    {
+      "code": "COORD-03",
+      "label": "x-intercept and y-intercept swapped",
+      "concept": "COORD",
+      "root_concept": "COORD"
+    },
+    {
+      "code": "COORD-04",
+      "label": "Horizontal shift direction reversed (f(x-2) moves left)",
+      "concept": "COORD",
+      "root_concept": "COORD"
+    },
+    {
+      "code": "COORD-05",
+      "label": "Axis scale misread (steps not equal to 1)",
+      "concept": "COORD",
+      "root_concept": "COORD"
+    },
+    {
+      "code": "COORD-06",
+      "label": "Midpoint or distance formula error",
+      "concept": "COORD",
+      "root_concept": "COORD"
+    },
+    {
+      "code": "COORD-07",
+      "label": "Perpendicular slope taken as the same or only negated",
+      "concept": "COORD",
+      "root_concept": "COORD"
+    },
+    {
+      "code": "COORD-08",
+      "label": "Gives only the rise, only the run, or a final value instead of the ratio of changes",
+      "concept": "COORD",
+      "root_concept": "COORD"
+    },
+    {
+      "code": "COORD-09",
+      "label": "Confuses slope and y-intercept (reads one as the other)",
+      "concept": "COORD",
+      "root_concept": "COORD"
+    },
+    {
+      "code": "COORD-10",
+      "label": "Vertical and horizontal shifts mixed up (direction reversed, or applied to the wrong axis)",
+      "concept": "COORD",
+      "root_concept": "COORD"
+    },
+    {
+      "code": "FUNC-01",
+      "label": "Assumes f(a + b) = f(a) + f(b)",
+      "concept": "FUNC",
+      "root_concept": "FUNC"
+    },
+    {
+      "code": "FUNC-02",
+      "label": "Composition order reversed",
+      "concept": "FUNC",
+      "root_concept": "FUNC"
+    },
+    {
+      "code": "FUNC-03",
+      "label": "Domain restriction ignored (zero denominator, negative root)",
+      "concept": "FUNC",
+      "root_concept": "FUNC"
+    },
+    {
+      "code": "FUNC-04",
+      "label": "f(x) read as f multiplied by x",
+      "concept": "FUNC",
+      "root_concept": "FUNC"
+    },
+    {
+      "code": "FUNC-05",
+      "label": "Inverse function confused with the reciprocal",
+      "concept": "FUNC",
+      "root_concept": "FUNC"
+    },
+    {
+      "code": "FUNC-06",
+      "label": "Function vs relation (vertical line test) confused",
+      "concept": "FUNC",
+      "root_concept": "FUNC"
+    },
+    {
+      "code": "FUNC-07",
+      "label": "Negative input substituted without parentheses",
+      "concept": "FUNC",
+      "root_concept": "INT"
+    },
+    {
+      "code": "GEOM-01",
+      "label": "Area and perimeter confused",
+      "concept": "GEOM",
+      "root_concept": "GEOM"
+    },
+    {
+      "code": "GEOM-02",
+      "label": "Pythagorean theorem: hypotenuse misidentified or legs added",
+      "concept": "GEOM",
+      "root_concept": "GEOM"
+    },
+    {
+      "code": "GEOM-03",
+      "label": "Sine, cosine and tangent sides mismatched",
+      "concept": "GEOM",
+      "root_concept": "GEOM"
+    },
+    {
+      "code": "GEOM-04",
+      "label": "Diameter used as radius",
+      "concept": "GEOM",
+      "root_concept": "GEOM"
+    },
+    {
+      "code": "GEOM-05",
+      "label": "Supplementary and complementary angles swapped",
+      "concept": "GEOM",
+      "root_concept": "GEOM"
+    },
+    {
+      "code": "GEOM-06",
+      "label": "Ratio of areas taken equal to ratio of sides",
+      "concept": "GEOM",
+      "root_concept": "GEOM"
+    },
+    {
+      "code": "GEOM-07",
+      "label": "Degrees and radians mixed",
+      "concept": "GEOM",
+      "root_concept": "GEOM"
+    },
+    {
+      "code": "GEOM-08",
+      "label": "Triangle area computed without the factor one-half (or halved the wrong quantity)",
+      "concept": "GEOM",
+      "root_concept": "GEOM"
+    },
+    {
+      "code": "GEOM-09",
+      "label": "Wrong angle total used (triangle, straight line or exterior angle treated as 360 or mis-added)",
+      "concept": "GEOM",
+      "root_concept": "GEOM"
+    },
+    {
+      "code": "PROB-01",
+      "label": "Probabilities added for independent 'and' events",
+      "concept": "PROB",
+      "root_concept": "PROB"
+    },
+    {
+      "code": "PROB-02",
+      "label": "Median taken from an unsorted list, or mean and median confused",
+      "concept": "PROB",
+      "root_concept": "PROB"
+    },
+    {
+      "code": "PROB-03",
+      "label": "Change in sample space ignored when drawing without replacement",
+      "concept": "PROB",
+      "root_concept": "PROB"
+    },
+    {
+      "code": "PROB-04",
+      "label": "Probability given as favorable-to-unfavorable instead of favorable-to-total",
+      "concept": "PROB",
+      "root_concept": "FRAC"
+    },
+    {
+      "code": "PROB-05",
+      "label": "Permutations and combinations confused",
+      "concept": "PROB",
+      "root_concept": "PROB"
+    },
+    {
+      "code": "PROB-06",
+      "label": "Spread measures confused (range vs standard deviation)",
+      "concept": "PROB",
+      "root_concept": "PROB"
+    },
+    {
+      "code": "PROB-07",
+      "label": "Effect of an outlier on mean vs median misjudged",
+      "concept": "PROB",
+      "root_concept": "PROB"
+    },
+    {
+      "code": "PROB-08",
+      "label": "Mean computed with the wrong divisor or weights (sum not divided, wrong count, or group means averaged without weights)",
+      "concept": "PROB",
+      "root_concept": "PROB"
+    },
+    {
+      "code": "LIM-01",
+      "label": "Gives up or says 'undefined' at a 0/0 form instead of simplifying",
+      "concept": "LIM",
+      "root_concept": "LIM"
+    },
+    {
+      "code": "LIM-02",
+      "label": "Factors or cancels incorrectly while simplifying",
+      "concept": "LIM",
+      "root_concept": "FACT"
+    },
+    {
+      "code": "LIM-03",
+      "label": "Limit confused with the function value at a hole",
+      "concept": "LIM",
+      "root_concept": "LIM"
+    },
+    {
+      "code": "LIM-04",
+      "label": "One-sided limits ignored",
+      "concept": "LIM",
+      "root_concept": "LIM"
+    },
+    {
+      "code": "LIM-05",
+      "label": "Limit at infinity: leading terms or the infinity/infinity form mishandled",
+      "concept": "LIM",
+      "root_concept": "LIM"
+    },
+    {
+      "code": "LIM-06",
+      "label": "Special trig limit misapplied (sin x / x tends to 0)",
+      "concept": "LIM",
+      "root_concept": "LIM"
+    },
+    {
+      "code": "LIM-07",
+      "label": "Conjugate or rationalizing step done wrongly",
+      "concept": "LIM",
+      "root_concept": "EXP"
+    }
+  ],
+  "difficulty_prior": {
+    "easy": {
+      "a": 1.0,
+      "b": -1.0,
+      "c": 0.2,
+      "status": "prior"
+    },
+    "medium": {
+      "a": 1.0,
+      "b": 0.0,
+      "c": 0.2,
+      "status": "prior"
+    },
+    "hard": {
+      "a": 1.0,
+      "b": 1.0,
+      "c": 0.2,
+      "status": "prior"
+    }
+  },
+  "idk_policy": {
+    "recorded_as": "idk",
+    "scoring": "Counts as incorrect. It is an omission, not a guess, so the guessing parameter c is not applied.",
+    "misconception_code": null,
+    "cause_followup": {
+      "when": "Right after an idk answer, one optional tap (can be skipped).",
+      "choices": {
+        "NOT_LEARNED": "Never learned this topic",
+        "FORGOT": "Learned it but forgot",
+        "TOO_HARD": "The question is too hard"
+      },
+      "routing": {
+        "NOT_LEARNED": "Mark concept as unseen; probe the direct prerequisite; lesson starts from scratch.",
+        "FORGOT": "Mark concept as needs-review; probe the direct prerequisite; lesson is a short refresher.",
+        "TOO_HARD": "Keep concept undecided; serve an easier item of the same concept before descending."
+      },
+      "prior_likelihood": "NOT_LEARNED and FORGOT are the common causes. TOO_HARD is the least likely on easy and medium items and only plausible on hard items.",
+      "note": "The cause is self-reported and only steers routing and lesson style. The mastery decision still comes from the graph rules."
+    }
+  }
+}

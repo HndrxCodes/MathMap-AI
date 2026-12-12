@@ -168,6 +168,8 @@ app/
   database.py       SQLite schema
   question_bank_v2.json   Baseline bank (about 12 questions per concept, 6 concepts)
   topic_bank_v2.json      Dedicated topic bank (Limits and Basic Algebra: 15 questions)
+  baseline_bank_v3.json   Added bank: 430 questions, all 15 concepts (Integers through Limits), every wrong option tagged with a misconception code and a reason, easy/medium/hard with IRT priors
+  taxonomy_v3.json        15-concept prerequisite graph, misconception taxonomy, "I don't know" policy
   misconceptions_v2.json  Misconception codes, labels and root concepts
   concepts_v2.json        Display names and plain-language descriptions
   lessons_v1.json         Pre-generated lessons
@@ -182,7 +184,7 @@ generate_bank_v2.py, generate_topic_bank.py, review_v2.py   Question tooling
 
 ## Known limitations
 
-- **Limits** and **Basic Algebra** have dedicated topic banks. Practice for the other concepts draws on the baseline bank (about 12 questions per concept), so questions repeat if you take the same test several times.
+- **Limits** and **Basic Algebra** have dedicated topic banks. Practice for every concept draws on the baseline bank plus the v3 bank (20+ questions per concept, added on top of the older ones), so repeats are much rarer. Dedicated banks also receive the v3 questions of their concept.
 - A small number of misconception explanations (22 answer options) were cleaned up after generation and now show a generic description of the mistake type instead of the exact worked slip. All other explanations are specific to the question.
 - A new test overwrites the stored mastery score for the concepts it covers, while Practice accumulates across all attempts. Older results keep showing the snapshot from when that test was taken.
 - Lessons are LLM-generated. The Limits lesson was reviewed by hand; the others have not been reviewed yet.
