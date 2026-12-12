@@ -1,4 +1,5 @@
 import json, os, random, uuid
+from typing import Optional
 from datetime import date
 from collections import Counter
 from app.auth import owner, must_own
@@ -308,6 +309,152 @@ def baseline_start(req: StartReq):
                 (sid, req.student_id, json.dumps({"mode": mode, "topics": topics, "items": items, "exam": req.exam})))
     conn.commit()
     return {"session_id": sid, "questions": _public(items)}
+
+
+# --- Baseline adaptif: graf prasyarat (bukan LLM) yang menentukan soal berikutnya --------------------
+# Tiap konsep diperiksa dengan 2-3 soal (medium, lalu hard bila benar atau easy bila salah). Lulus bila
+# benar 2 dari 2-3, gagal sebaliknya. Konsep yang gagal membuka pemeriksaan prasyaratnya (turun), dengan
+# prioritas prasyarat yang menjadi akar miskonsepsi yang baru muncul. Konsep yang lulus membuka konsep
+# berikutnya yang prasyaratnya sudah lulus (naik). Konsep yang prasyaratnya gagal tidak diuji.
+ADAPT_MAX = 24
+ADAPT_START = "Aljabar Dasar"
+
+
+def _adapt_state(items, answers):
+    res = {}
+    for it in items:
+        q = QBY[it["id"]]
+        ans = answers.get(it["id"], "pending")
+        if ans == "pending":
+            continue
+        ok, code = False, None
+        if isinstance(ans, int) and 0 <= ans < len(it["order"]):
+            o = q["options"][it["order"][ans]]
+            ok, code = o["correct"], o["misconception"]
+        res.setdefault(q["concept"], []).append((q["level"], ok, code))
+    return res
+
+
+def _verdict(r):
+    if len(r) >= 3:
+        return "pass" if sum(x[1] for x in r) >= 2 else "fail"
+    if len(r) == 2 and r[0][1] == r[1][1]:
+        return "pass" if r[0][1] else "fail"
+    return None
+
+
+def _adapt_next(items, answers, seen, target=None):
+    """Kembalikan (konsep, level) berikutnya, atau None bila selesai."""
+    if len(items) >= ADAPT_MAX:
+        return None
+    res = _adapt_state(items, answers)
+    verdict = {c: _verdict(r) for c, r in res.items()}
+    for c, r in res.items():  # konsep yang sedang diperiksa dilanjutkan dulu
+        if verdict[c] is None:
+            n = len(r)
+            lv = "medium" if n == 0 else (("hard" if r[0][1] else "easy") if n == 1 else "medium")
+            return c, lv
+    first = target if target in PREREQ else (ADAPT_START if ADAPT_START in PREREQ else ORDER[0])
+    if not res:
+        return first, "medium"
+    root = Counter(MISC.get(code, {}).get("root_concept") for r in res.values() for _, ok, code in r if code)
+    descent = []
+    for c, v in verdict.items():
+        if v == "fail":
+            descent += [p for p in PREREQ.get(c, []) if p not in res]
+    if descent:
+        return sorted(set(descent), key=lambda p: (-root[p], ORDER.index(p)))[0], "medium"
+    if target:
+        return None
+    for c in ORDER:  # naik: belum diuji, semua prasyarat lulus
+        if c not in res and all(verdict.get(p) == "pass" for p in PREREQ.get(c, [])):
+            return c, "medium"
+    return None
+
+
+def _adapt_pick(concept, level, items, seen):
+    used = {i["id"] for i in items}
+    pool = [q for q in BANK.get(concept, []) if q["id"] not in used]
+    pool = [q for q in pool if q["level"] == level] or pool
+    pool = [q for q in pool if q["id"] not in seen] or pool
+    return random.choice(pool) if pool else None
+
+
+def _adapt_step(sess_row, request):
+    """Tentukan soal berikutnya untuk sesi adaptif; selesai -> hasil lengkap."""
+    sid_, student_id, plan = sess_row
+    sess = _unpack(plan)
+    items, answers = sess["items"], sess.get("answers", {})
+    cur = conn.cursor()
+    while True:
+        pend = [i for i in items if i["id"] not in answers]
+        if pend:
+            return {"done": False, "session_id": sid_, "question": _public(pend[:1])[0],
+                    "progress": {"asked": len(items), "max": ADAPT_MAX}}
+        nxt = _adapt_next(items, answers, _seen(student_id), (sess["topics"] or [None])[0])
+        q = _adapt_pick(*nxt, items, _seen(student_id)) if nxt else None
+        if not q:
+            break
+        order = list(range(len(q["options"])))
+        random.shuffle(order)
+        items.append({"id": q["id"], "order": order})
+        sess["items"] = items
+        cur.execute("UPDATE baseline_sessions SET plan=? WHERE session_id=?", (json.dumps(sess), sid_))
+        conn.commit()
+    sess["items"] = items
+    cur.execute("UPDATE baseline_sessions SET plan=? WHERE session_id=?", (json.dumps(sess), sid_))
+    conn.commit()
+    res = baseline_submit(SubmitReq(session_id=sid_, answers={k: v for k, v in answers.items()}), request)
+    return {"done": True, "result": res}
+
+
+class AdaptStartReq(BaseModel):
+    student_id: str
+    topics: list = []
+
+
+class AdaptAnswerReq(BaseModel):
+    session_id: str
+    question_id: str
+    answer: Optional[int] = None  # None = "I don't know"
+
+
+@router.post("/baseline/adaptive/start")
+def adaptive_start(req: AdaptStartReq, request: Request):
+    must_own(request, req.student_id)
+    topics = [t for t in req.topics if t in PREREQ][:1]
+    cur = conn.cursor()
+    cur.execute("SELECT session_id, student_id, plan FROM baseline_sessions WHERE student_id=? AND submitted_at IS NULL "
+                "ORDER BY created_at DESC, rowid DESC LIMIT 1", (req.student_id,))
+    row = cur.fetchone()
+    if row and _unpack(row[2])["mode"] == "adaptive" and _unpack(row[2])["topics"] == topics:
+        return _adapt_step(row, request)
+    sid = uuid.uuid4().hex
+    plan = {"mode": "adaptive", "topics": topics, "items": [], "answers": {}, "exam": ""}
+    cur.execute("INSERT INTO baseline_sessions (session_id, student_id, plan) VALUES (?,?,?)", (sid, req.student_id, json.dumps(plan)))
+    conn.commit()
+    return _adapt_step((sid, req.student_id, json.dumps(plan)), request)
+
+
+@router.post("/baseline/adaptive/answer")
+def adaptive_answer(req: AdaptAnswerReq, request: Request):
+    cur = conn.cursor()
+    cur.execute("SELECT session_id, student_id, plan, submitted_at FROM baseline_sessions WHERE session_id=?", (req.session_id,))
+    row = cur.fetchone()
+    if not row:
+        raise HTTPException(404, "Session not found")
+    must_own(request, row[1])
+    sess, submitted = _unpack(row[2]), row[3] is not None
+    if sess["mode"] != "adaptive":
+        raise HTTPException(400, "Not an adaptive session")
+    if not submitted and req.question_id in {i["id"] for i in sess["items"]} and req.question_id not in sess["answers"]:
+        sess["answers"][req.question_id] = req.answer
+        cur.execute("UPDATE baseline_sessions SET plan=? WHERE session_id=?", (json.dumps(sess), req.session_id))
+        conn.commit()
+        row = (row[0], row[1], json.dumps(sess))
+    if submitted:
+        return {"done": True, "result": baseline_submit(SubmitReq(session_id=req.session_id, answers=sess["answers"]), request)}
+    return _adapt_step(row[:3], request)
 
 
 class AbandonReq(BaseModel):
