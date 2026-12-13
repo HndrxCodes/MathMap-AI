@@ -1,0 +1,119 @@
+"""Bank SAT (bahasa Inggris, 4 opsi, gambar SVG) dan API latihan ujian: konfigurasi, pemilihan soal menurut jumlah dan
+tingkat kesulitan, timer, penilaian, estimasi IRT."""
+import re
+from collections import Counter
+from fastapi.testclient import TestClient
+from app import baseline as B
+from app import examprep as E
+from app.main import app
+
+c = TestClient(app)
+QS = E.BANKS["sat"]
+
+
+def sid():
+    c.cookies.clear()
+    return c.get("/api/me").json()["student_id"]
+
+
+def test_bank_shape():
+    assert len(QS) >= 100 and len({q["id"] for q in QS}) == len(QS)
+    lv = Counter(q["difficulty"] for q in QS)
+    assert min(lv.values()) >= 25
+    for q in QS:
+        assert len(q["options"]) == 4 and sum(bool(o.get("correct")) for o in q["options"]) == 1
+        assert q["irt"]["c"] == 0.25 and q["irt"]["status"] == "prior"
+        assert q["exam"] == "SAT" and q["lang"] == "en" and q["domain"]
+        assert not re.search(r"[À-ɏ]|\b(yang|dengan|adalah)\b", q["stem"])  # bahasa Inggris
+        for o in q["options"]:
+            if not o.get("correct"):
+                assert o["why"] and E._misc(o["misconception"]), (q["id"], o["misconception"])
+        f = q.get("figure")
+        if f:
+            assert f["svg"].startswith("<svg") and "viewBox" in f["svg"] and "<script" not in f["svg"].lower()
+            assert len(f["alt"]) >= 20
+
+
+def test_figures_are_present_and_domain_balanced():
+    assert sum("figure" in q for q in QS) >= 12
+    assert {q["domain"] for q in QS} == {"Algebra", "Advanced Math", "Problem-Solving and Data Analysis", "Geometry and Trigonometry"}
+
+
+def test_config():
+    r = c.get("/api/exam-bank/sat/config").json()
+    assert r["max_per_session"] == 30 and r["options_per_question"] == 4
+    assert {x["level"]: x["flag"] for x in r["levels"]} == {"easy": "green", "medium": "blue", "hard": "red"}
+    assert c.get("/api/exam-bank/snbt/config").status_code == 404
+
+
+def test_start_respects_count_levels_and_timer():
+    s = sid()
+    r = c.post("/api/exam-bank/start", json={"student_id": s, "n": 12, "levels": ["hard"]}).json()
+    assert len(r["questions"]) == 12 and {q["level"] for q in r["questions"]} == {"hard"}
+    assert r["time_limit"] == 12 * 120 and all(q["flag"] == "red" for q in r["questions"])
+    r = c.post("/api/exam-bank/start", json={"student_id": s, "n": 999}).json()
+    assert len(r["questions"]) == 30 and set(r["mix"]) == {"easy", "medium", "hard"}
+    r = c.post("/api/exam-bank/start", json={"student_id": s, "n": 20, "levels": ["easy", "hard"], "order": "easy_first"}).json()
+    lv = [q["level"] for q in r["questions"]]
+    assert lv == sorted(lv, key=["easy", "medium", "hard"].index) and "medium" not in lv
+    assert all("options" in q and len(q["options"]) == 4 and "correct" not in q for q in r["questions"])
+
+
+def test_domain_filter_and_empty():
+    s = sid()
+    r = c.post("/api/exam-bank/start", json={"student_id": s, "n": 10, "domains": ["Geometry and Trigonometry"]}).json()
+    assert {q["domain"] for q in r["questions"]} == {"Geometry and Trigonometry"}
+    assert c.post("/api/exam-bank/start", json={"student_id": s, "domains": ["Nope"]}).status_code == 400
+
+
+def test_start_requires_own_student():
+    s = sid()
+    c.cookies.clear()
+    c.get("/api/me")
+    assert c.post("/api/exam-bank/start", json={"student_id": s}).status_code in (401, 404)
+
+
+def _answer(qs, ok):
+    ans = {}
+    for q in qs:
+        real = E.QBY[q["id"]]
+        for i, t in enumerate(q["options"]):
+            o = next(x for x in real["options"] if x["text"] == t)
+            if bool(o.get("correct")) == ok:
+                ans[q["id"]] = i
+                break
+    return ans
+
+
+def test_submit_scores_theta_and_misconceptions():
+    s = sid()
+    st = c.post("/api/exam-bank/start", json={"student_id": s, "n": 20}).json()
+    good = c.post("/api/exam-bank/submit", json={"session_id": st["session_id"], "answers": _answer(st["questions"], True)}).json()
+    assert good["correct"] == good["total"] == 20 and good["ability"]["status"] == "provisional"
+    st2 = c.post("/api/exam-bank/start", json={"student_id": s, "n": 20}).json()
+    bad = c.post("/api/exam-bank/submit", json={"session_id": st2["session_id"], "answers": _answer(st2["questions"], False),
+                                                "seconds": {st2["questions"][0]["id"]: 33}}).json()
+    assert bad["correct"] == 0 and bad["misconceptions"] and all(m["label"] for m in bad["misconceptions"])
+    assert good["ability"]["theta"] > bad["ability"]["theta"]
+    assert bad["review"][0]["seconds_used"] == 33 and bad["review"][0]["seconds_target"] > 0
+    again = c.post("/api/exam-bank/submit", json={"session_id": st2["session_id"], "answers": {}}).json()
+    assert again["correct"] == 0 and again["total"] == 20  # idempoten
+
+
+def test_idk_and_hard_correct_raise_theta_more_than_easy_correct():
+    hard = [q for q in QS if q["difficulty"] == "hard"][:5]
+    easy = [q for q in QS if q["difficulty"] == "easy"][:5]
+    assert E.estimate_theta([(q, True) for q in hard])["theta"] > E.estimate_theta([(q, True) for q in easy])["theta"]
+    assert E.estimate_theta([(q, False) for q in easy])["theta"] < 0
+
+
+def test_sessions_do_not_break_history_or_baseline():
+    s = sid()
+    c.post("/api/exam-bank/start", json={"student_id": s, "n": 5})
+    assert c.get(f"/api/history/{s}").status_code == 200
+    assert c.post("/api/baseline/start", json={"student_id": s, "mode": "gaps"}).status_code == 200
+
+
+def test_allocate_redistributes_when_stock_is_short():
+    got = E._allocate(10, ["easy", "hard"], {"easy": 2, "hard": 50})
+    assert got == {"easy": 2, "hard": 8}

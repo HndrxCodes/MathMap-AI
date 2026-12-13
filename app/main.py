@@ -43,10 +43,12 @@ def mastery(student_id: str):
 from fastapi.staticfiles import StaticFiles
 
 from app.baseline import router as baseline_router
+from app.examprep import router as examprep_router
 from app.navigator import router as navigator_router
 from app.navchats import router as navchats_router
 app.include_router(auth_router)
 app.include_router(baseline_router)
+app.include_router(examprep_router)
 app.include_router(navigator_router)
 app.include_router(navchats_router)
 # Di Vercel, isi folder public/ disajikan langsung oleh CDN (jangan di-mount).
