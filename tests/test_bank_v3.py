@@ -174,3 +174,22 @@ def test_new_concept_has_lesson_route(monkeypatch):
     monkeypatch.setattr(B, "_make_lesson", lambda concept, info: "L" * 100)
     monkeypatch.setattr(B, "_SEED", {})
     assert c.get("/api/lesson/Eksponen dan Akar").json()["lesson"] == "L" * 100
+
+
+def test_multiple_solutions_are_written_as_separate_equations():
+    import re
+    for q in Q3:
+        for o in q["options"]:
+            m = re.match(r"^\s*([A-Za-z])\s*=\s*(.+)$", o["text"])
+            if m and "," in o["text"] and "=" not in m.group(2):
+                raise AssertionError(f"{q['id']}: write each solution as its own equation: {o['text']}")
+
+
+def test_frontend_wiring_for_adaptive_quit_and_tutor_history():
+    root = os.path.join(os.path.dirname(_DIR), "public")
+    html = open(os.path.join(root, "index.html"), encoding="utf-8").read()
+    assert html.index("app13.js") < html.index("app14.js")
+    a13 = open(os.path.join(root, "app13.js"), encoding="utf-8").read()
+    assert 'id="quit"' in a13 and "qyes" in a13  # tombol keluar memakai dialog konfirmasi yang sama dengan tes lain
+    a14 = open(os.path.join(root, "app14.js"), encoding="utf-8").read()
+    assert "localStorage" in a14 and "window.tutorSheet" in a14 and "window.ask" in a14
