@@ -43,7 +43,7 @@ def test_config():
     r = c.get("/api/exam-bank/sat/config").json()
     assert r["max_per_session"] == 30 and r["options_per_question"] == 4
     assert {x["level"]: x["flag"] for x in r["levels"]} == {"easy": "green", "medium": "blue", "hard": "red"}
-    assert c.get("/api/exam-bank/snbt/config").status_code == 404
+    assert c.get("/api/exam-bank/toefl/config").status_code == 404
 
 
 def test_start_respects_count_levels_and_timer():
@@ -117,3 +117,42 @@ def test_sessions_do_not_break_history_or_baseline():
 def test_allocate_redistributes_when_stock_is_short():
     got = E._allocate(10, ["easy", "hard"], {"easy": 2, "hard": 50})
     assert got == {"easy": 2, "hard": 8}
+
+
+SN = E.BANKS.get("snbt", [])
+
+
+def test_snbt_bank_shape_and_grounding():
+    assert len(SN) >= 100 and len({q["id"] for q in SN}) == len(SN)
+    assert {q["subtest"] for q in SN} == {"PK", "PM"} and Counter(q["subtest"] for q in SN)["PK"] >= 50
+    lv = Counter(q["difficulty"] for q in SN)
+    assert min(lv.values()) >= 25
+    for q in SN:
+        assert q["lang"] == "id" and q["exam"] == "SNBT" and len(q["options"]) == 5
+        assert q["irt"]["c"] == 0.2 and q["irt"]["status"] == "prior"
+        assert len(q["reference"]) >= 10  # indikator kisi-kisi resmi yang diuji
+        assert sum(bool(o.get("correct")) for o in q["options"]) == 1
+        for o in q["options"]:
+            if not o.get("correct"):
+                assert o["why"] and E._misc(o["misconception"]), (q["id"], o["misconception"])
+        if q.get("figure"):
+            assert "<script" not in q["figure"]["svg"].lower() and "viewBox" in q["figure"]["svg"]
+    assert sum("figure" in q for q in SN) >= 10
+    assert any(q["process"] for q in SN if q["subtest"] == "PM")
+    assert not any(re.search(r"\b(the|which|what|of the)\b", q["stem"]) for q in SN)  # Bahasa Indonesia
+
+
+def test_snbt_config_start_subtest_filter_timer_and_submit():
+    r = c.get("/api/exam-bank/snbt/config").json()
+    assert r["options_per_question"] == 5 and r["language"] == "id" and {x["subtest"] for x in r["subtests"]} == {"PK", "PM"}
+    s = sid()
+    st = c.post("/api/exam-bank/start", json={"student_id": s, "exam": "snbt", "n": 20, "subtests": ["PM"], "levels": ["medium", "hard"]}).json()
+    assert len(st["questions"]) == 20 and {q["subtest"] for q in st["questions"]} == {"PM"} and st["language"] == "id"
+    assert all(len(q["options"]) == 5 for q in st["questions"])
+    secs = {q["level"]: q["seconds"] for q in st["questions"]}
+    assert secs["medium"] == 90 and secs["hard"] > 90
+    pk = c.post("/api/exam-bank/start", json={"student_id": s, "exam": "snbt", "n": 5, "subtests": ["PK"], "levels": ["medium"]}).json()
+    assert {q["seconds"] for q in pk["questions"]} == {60}
+    res = c.post("/api/exam-bank/submit", json={"session_id": pk["session_id"], "answers": _answer(pk["questions"], False)}).json()
+    assert res["correct"] == 0 and res["misconceptions"] and res["ability"]["status"] == "provisional"
+    assert all(m["label"] for m in res["misconceptions"])

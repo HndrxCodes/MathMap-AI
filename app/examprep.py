@@ -14,7 +14,17 @@ router = APIRouter(prefix="/api/exam-bank")
 _DIR = os.path.dirname(__file__)
 
 MAX_Q = 30
-SECONDS = {"easy": 60, "medium": 90, "hard": 120}  # perkiraan waktu per soal; dipakai timer di UI
+SECONDS = {"easy": 60, "medium": 90, "hard": 120}  # SAT: perkiraan waktu per soal; dipakai timer di UI
+# SNBT: waktu resmi per soal (PK 20 soal/20 menit = 60 dtk; PM 20 soal/30 menit = 90 dtk), dikali faktor tingkat kesulitan
+SNBT_BASE = {"PK": 60, "PM": 90}
+LEVEL_FACTOR = {"easy": 0.75, "medium": 1.0, "hard": 1.25}
+
+
+def seconds_for(q):
+    if q.get("exam") == "SNBT":
+        return int(round(SNBT_BASE[q["subtest"]] * LEVEL_FACTOR[q["difficulty"]] / 5) * 5)
+    return SECONDS[q["difficulty"]]
+
 FLAGS = {"easy": "green", "medium": "blue", "hard": "red"}
 MIX = {"easy": 0.3, "medium": 0.4, "hard": 0.3}
 LEVELS = ("easy", "medium", "hard")
@@ -102,8 +112,8 @@ def _seen(student_id):
 
 
 def _public(q, order):
-    out = {"id": q["id"], "level": q["difficulty"], "flag": FLAGS[q["difficulty"]], "domain": q["domain"],
-           "seconds": SECONDS[q["difficulty"]], "stem": q["stem"], "math": q["math"],
+    out = {"id": q["id"], "subtest": q.get("subtest"), "level": q["difficulty"], "flag": FLAGS[q["difficulty"]], "domain": q["domain"],
+           "seconds": seconds_for(q), "stem": q["stem"], "math": q["math"],
            "options": [q["options"][i]["text"] for i in order]}
     if q.get("figure"):
         out["figure"] = q["figure"]
@@ -117,6 +127,8 @@ def config(exam: str):
     by_domain = Counter(q["domain"] for q in qs)
     return {"exam": exam, "total": len(qs), "max_per_session": min(MAX_Q, len(qs)),
             "levels": [{"level": lv, "count": by_level[lv], "flag": FLAGS[lv], "seconds": SECONDS[lv]} for lv in LEVELS],
+            "subtests": [{"subtest": k, "count": n} for k, n in sorted(Counter(q["subtest"] for q in qs if q.get("subtest")).items())],
+            "language": qs[0].get("lang", "en"),
             "domains": [{"domain": d, "count": n} for d, n in sorted(by_domain.items())],
             "options_per_question": len(qs[0]["options"])}
 
@@ -127,6 +139,7 @@ class ExamStartReq(BaseModel):
     n: int = 20
     levels: list = []     # [] atau semua tingkat = campuran; atau subset, mis. ["hard"]
     domains: list = []    # [] = semua domain
+    subtests: list = []   # SNBT: ["PK"], ["PM"] atau [] = keduanya
     order: str = "mixed"  # mixed | easy_first
 
 
@@ -140,7 +153,8 @@ def start(req: ExamStartReq, request: Request):
         raise HTTPException(404, "Session not found")
     qs = _bank(req.exam)
     levels = [lv for lv in LEVELS if lv in req.levels] or list(LEVELS)
-    pool = [q for q in qs if q["difficulty"] in levels and (not req.domains or q["domain"] in req.domains)]
+    pool = [q for q in qs if q["difficulty"] in levels and (not req.domains or q["domain"] in req.domains)
+            and (not req.subtests or q.get("subtest") in req.subtests)]
     if not pool:
         raise HTTPException(400, "No questions match these settings")
     n = max(1, min(int(req.n), MAX_Q, len(pool)))
@@ -169,7 +183,7 @@ def start(req: ExamStartReq, request: Request):
     conn.commit()
     qs_out = [_public(QBY[i["id"]], i["order"]) for i in items]
     return {"session_id": sid, "exam": req.exam, "questions": qs_out,
-            "time_limit": sum(q["seconds"] for q in qs_out), "mix": dict(Counter(q["level"] for q in qs_out))}
+            "language": QBY[items[0]["id"]].get("lang", "en"), "time_limit": sum(q["seconds"] for q in qs_out), "mix": dict(Counter(q["level"] for q in qs_out))}
 
 
 class ExamSubmitReq(BaseModel):
@@ -219,7 +233,7 @@ def submit(req: ExamSubmitReq, request: Request):
                        "options": [q["options"][i]["text"] for i in it["order"]], "chosen": chosen,
                        "correct_index": next(k for k, i in enumerate(it["order"]) if q["options"][i].get("correct")),
                        "is_correct": ok, "reason": reason, "solution": q.get("solution", ""),
-                       "seconds_used": sec if isinstance(sec, (int, float)) else None, "seconds_target": SECONDS[q["difficulty"]]})
+                       "seconds_used": sec if isinstance(sec, (int, float)) else None, "seconds_target": seconds_for(q)})
     cur.execute("INSERT OR IGNORE INTO students (student_id) VALUES (?)", (student,))
     for concept, ok, code, qid in logs:
         cur.execute("INSERT INTO attempt_log (student_id, concept, is_correct, misconception_code, score_before, "
