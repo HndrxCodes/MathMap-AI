@@ -17,7 +17,7 @@ def sid():
 
 
 def test_bank_shape():
-    assert len(QS) >= 100 and len({q["id"] for q in QS}) == len(QS)
+    assert len(QS) >= 150 and len({q["id"] for q in QS}) == len(QS)
     lv = Counter(q["difficulty"] for q in QS)
     assert min(lv.values()) >= 25
     for q in QS:
@@ -184,3 +184,16 @@ def test_exam_ui_wiring():
     for needle in ("/exam-bank/start", "/exam-bank/submit", "data-xs", "data-xl", "Pengetahuan Kuantitatif", "Penalaran Matematika",
                    "figure", "qyes", "FL=", "easy:'#34d399'", "medium:'#60a5fa'", "hard:'#f87171'"):
         assert needle in js, needle
+
+
+def test_sat_questions_are_mapped_to_official_skills_and_domain_shares_are_close_to_spec():
+    skills = {"Algebra": 5, "Advanced Math": 3, "Problem-Solving and Data Analysis": 7, "Geometry and Trigonometry": 4}
+    by = {}
+    for q in QS:
+        by.setdefault(q["domain"], set()).add(q["skill"])
+        assert q["skill"] and q["reference"].startswith("College Board Digital SAT Math")
+    assert {d: len(v) for d, v in by.items()} == skills  # setiap elemen resmi punya soal
+    share = {d: sum(q["domain"] == d for q in QS) / len(QS) for d in skills}
+    assert 0.27 <= share["Algebra"] <= 0.40 and 0.27 <= share["Advanced Math"] <= 0.40
+    assert 0.10 <= share["Geometry and Trigonometry"] <= 0.25 and 0.10 <= share["Problem-Solving and Data Analysis"] <= 0.25
+    assert all("scale" in q["stem"] for q in QS if q["id"] in ("SAT-GEOM-08", "SAT-GEOM-10", "SAT-GEOM-23"))

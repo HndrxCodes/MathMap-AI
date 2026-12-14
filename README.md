@@ -169,7 +169,7 @@ app/
   question_bank_v2.json   Baseline bank (about 12 questions per concept, 6 concepts)
   topic_bank_v2.json      Dedicated topic bank (Limits and Basic Algebra: 15 questions)
   baseline_bank_v3.json   Added bank: 430 questions, all 15 concepts (Integers through Limits), every wrong option tagged with a misconception code and a reason, easy/medium/hard with IRT priors
-  sat_bank_v1.json        SAT Math bank: 124 original questions in English, 4 options, easy/medium/hard, IRT priors, 21 vector (SVG) figures
+  sat_bank_v1.json        SAT Math bank: 157 original questions in English, 4 options, each mapped to an official College Board skill element (see docs/SAT_reference.md), easy/medium/hard, IRT priors, 19 vector (SVG) figures
   snbt_bank_v1.json       SNBT bank: 100 original questions in Indonesian (50 Pengetahuan Kuantitatif, 50 Penalaran Matematika), 5 options, each mapped to an official 2026 syllabus indicator, 18 SVG figures
   examprep.py             Exam practice API (/api/exam-bank): choose question count (max 30) and difficulty mix, per-question timer, IRT ability estimate (provisional)
   taxonomy_v3.json        15-concept prerequisite graph, misconception taxonomy, "I don't know" policy

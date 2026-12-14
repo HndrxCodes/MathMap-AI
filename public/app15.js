@@ -19,6 +19,9 @@ css.textContent=`.xchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .xbar{height:8px;border-radius:6px;background:#2a3050;overflow:hidden;margin:6px 0}.xbar i{display:block;height:100%}
 input.xr{width:100%}`;
 document.head.appendChild(css);
+// opsi berupa kalimat panjang dalam \text{...} tidak dibungkus baris oleh KaTeX: tampilkan sebagai teks biasa
+const plainOpt=t=>{const m=/^\\text\{([^{}]*)\}$/.exec(t);return m&&m[1].length>28?m[1]:null};
+const putOpt=(el,t)=>{const pl=plainOpt(t);if(pl!==null)el.textContent=pl;else tex(el,t)};
 const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const cfg=async e=>CFG[e]||(CFG[e]=await api('/exam-bank/'+e+'/config'));
 
@@ -67,7 +70,7 @@ function exScreen(){
   q.options.map((o,k)=>`<button class="card pick opt ${a===k?'on':''}" data-xa="${k}"><b>${letters[k]}</b><span class="t" id="o${k}"></span></button>`).join('')+
   `<button class="card pick opt idk ${a===null?'on':''}" data-xa="-1"><b>?</b><span>I don't know</span></button>
   <div class="bar"><button class="btn ghost" id="xprev" ${EX.i?'':'disabled'}>Back</button><button class="btn" id="xnext">${EX.i===n-1?'Review':'Next'}</button></div>`);
-  if(q.math)texLines(document.getElementById('m'),q.math);q.options.forEach((o,k)=>tex(document.getElementById('o'+k),o));
+  if(q.math)texLines(document.getElementById('m'),q.math);q.options.forEach((o,k)=>putOpt(document.getElementById('o'+k),o));
 }
 function exReview(){
   leave();const un=EX.qs.filter(q=>EX.ans[q.id]===undefined).length;
@@ -107,7 +110,7 @@ function exResult(r){
   <div class="card"><b>Estimated ability</b><div class="mut" style="margin-top:4px">θ = ${r.ability.theta} ± ${r.ability.se} (${esc(r.ability.status)}). ${esc(r.ability.note)}</div></div>
   <h2>Mistake patterns</h2>${mis}<h2>Review</h2>${rev}
   <div class="bar"><button class="btn ghost" id="exmenu">Back to Menu</button><button class="btn" id="exagain">Practice again</button></div>`);
-  r.review.forEach((q,i)=>{if(q.math)texLines(document.getElementById('xm'+i),q.math);if(q.chosen!=null)tex(document.getElementById('xa'+i),q.options[q.chosen]);tex(document.getElementById('xc'+i),q.options[q.correct_index])});
+  r.review.forEach((q,i)=>{if(q.math)texLines(document.getElementById('xm'+i),q.math);if(q.chosen!=null)putOpt(document.getElementById('xa'+i),q.options[q.chosen]);putOpt(document.getElementById('xc'+i),q.options[q.correct_index])});
 }
 const _r=window.resultScreen;
 window.resultScreen=function(){if(S.res&&S.res.mode==='examprep'){try{return exResult(S.res)}catch(e){}}return _r.apply(this,arguments)};
