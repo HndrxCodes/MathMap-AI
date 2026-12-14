@@ -84,12 +84,12 @@ def _tpool(concept):
 # Fakta ujian dari sumber resmi; "covers" hanya keterampilan dasar yang ada di bank soal MathMap.
 EXAMS = {
     "sat": {"name": "SAT Math", "facts": "Digital SAT · 44 questions · 70 minutes",
-            "covers": ["Algebra", "Advanced Math (quadratics, functions)"],
-            "gaps": ["Problem-solving & data analysis", "Geometry & trigonometry"],
+            "covers": ["Algebra", "Advanced Math", "Problem-solving & data analysis", "Geometry & trigonometry"],
+            "gaps": ["Student-produced response (grid-in) questions"],
             "topics": ["Aljabar Dasar", "Faktorisasi", "Persamaan Kuadrat", "Fungsi"]},
-    "csca": {"name": "CSCA Math", "facts": "China Scholastic Competency Assessment · 48 multiple-choice · 60 minutes",
-             "covers": ["Algebra & factoring (basis for inequalities)", "Quadratic equations", "Functions (evaluation, composition)"],
-             "gaps": ["Sets", "Geometry", "Probability & statistics"],
+    "snbt": {"name": "SNBT Math (UTBK)", "facts": "UTBK-SNBT 2026 · Pengetahuan Kuantitatif 20 questions + Penalaran Matematika 20 questions · questions are in Indonesian",
+             "covers": ["Pengetahuan Kuantitatif (PK)", "Penalaran Matematika (PM)"],
+             "gaps": ["Complex multiple-choice and short-answer formats"],
              "topics": ["Aljabar Dasar", "Faktorisasi", "Persamaan Kuadrat", "Fungsi"]},
     "school": {"name": "School exam or other test", "facts": "You choose the topics your test includes",
                "covers": [], "gaps": [], "topics": []},
@@ -709,6 +709,8 @@ def history(student_id: str):
     out, open_seen = [], set()
     for sid, owner, plan, result, created, submitted in cur.fetchall():
         p = _unpack(plan)
+        if p["mode"] == "examprep" and not result:
+            continue  # sesi latihan ujian yang belum selesai tidak ditampilkan di riwayat
         item = {"session_id": sid, "kind": p["mode"], "topics": p["topics"], "total": len(p["items"]),
                 "done": bool(result), "when": _ts(submitted or created)}
         if result:
@@ -724,7 +726,7 @@ def history(student_id: str):
     return out
 
 
-TUTOR_SYS = ("You are MathMap's math tutor for a high-school student. Reply in English, warm and concise "
+TUTOR_SYS = ("You are MathMap's math tutor for a high-school student. Reply in the language of the question (English or Indonesian), warm and concise "
              "(under 140 words unless asked for more). Write ALL math in LaTeX inside $...$. Treat the CONTEXT as "
              "authoritative: the marked correct answer and the stated mistake behind the student's choice are ground "
              "truth, so never recompute a different answer. Explain the specific mistake the chosen option represents, "

@@ -156,3 +156,31 @@ def test_snbt_config_start_subtest_filter_timer_and_submit():
     res = c.post("/api/exam-bank/submit", json={"session_id": pk["session_id"], "answers": _answer(pk["questions"], False)}).json()
     assert res["correct"] == 0 and res["misconceptions"] and res["ability"]["status"] == "provisional"
     assert all(m["label"] for m in res["misconceptions"])
+
+
+def test_csca_replaced_by_snbt_in_exam_list():
+    ex = c.get("/api/exams").json()
+    assert "csca" not in ex and ex["snbt"]["name"].startswith("SNBT") and ex["snbt"]["topics"]
+    assert "Geometry & trigonometry" in ex["sat"]["covers"] and not any("Not covered" in g for g in ex["sat"]["gaps"])
+
+
+def test_examprep_sessions_stay_out_of_history_until_finished():
+    s = sid()
+    st = c.post("/api/exam-bank/start", json={"student_id": s, "n": 5}).json()
+    assert c.get(f"/api/history/{s}").json() == []
+    c.post("/api/exam-bank/submit", json={"session_id": st["session_id"], "answers": {}})
+    h = c.get(f"/api/history/{s}").json()
+    assert len(h) == 1 and h[0]["kind"] == "examprep" and h[0]["done"] and h[0]["total"] == 5
+    r = c.get(f"/api/history/session/{st['session_id']}").json()
+    assert r["mode"] == "examprep" and r["review"]
+
+
+def test_exam_ui_wiring():
+    import os
+    root = os.path.join(os.path.dirname(os.path.dirname(__file__)), "public")
+    html = open(os.path.join(root, "index.html"), encoding="utf-8").read()
+    assert html.index("app14.js") < html.index("app15.js")
+    js = open(os.path.join(root, "app15.js"), encoding="utf-8").read()
+    for needle in ("/exam-bank/start", "/exam-bank/submit", "data-xs", "data-xl", "Pengetahuan Kuantitatif", "Penalaran Matematika",
+                   "figure", "qyes", "FL=", "easy:'#34d399'", "medium:'#60a5fa'", "hard:'#f87171'"):
+        assert needle in js, needle

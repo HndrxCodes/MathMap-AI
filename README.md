@@ -33,14 +33,14 @@ A wrong answer tells a student very little. MathMap traces it back to a *specifi
 5. **Practice and re-measure.** *Practice* serves five unseen questions weighted toward the student's own misconceptions, then shows the mastery change (for example *Needs work → Developing*). *History* keeps every test and practice session.
 6. **Plan.** *Navigator* (below) turns the student's data and daily study plan into a concrete next step.
 
-Other features: a study plan (minutes per day, number of days, a "Day N" flame), a lightweight profile (nickname only, no password), exam-prep modes for SAT, CSCA and school tests (no official exam questions are used; the app states what it covers and what it doesn't), and LaTeX rendering with KaTeX.
+Other features: a study plan (minutes per day, number of days, a "Day N" flame), a lightweight profile (nickname only, no password), exam-prep modes for SAT, SNBT and school tests (no official exam questions are used; the app states what it covers and what it doesn't), and LaTeX rendering with KaTeX.
 
 ---
 
 ### Two ways to practice
 
 - **Master a topic** goes deep on **one** topic. The test traces your mistakes back through the topic's prerequisites, and the result shows a path to that topic. Use it when you know what you need to learn.
-- **Prepare for a test** mixes **several** topics, split evenly across the ones you keep selected. For **SAT** and **CSCA**, the topics MathMap covers are preselected and you can remove any of them. For a **school exam**, you choose the topics yourself. While you practice, an exam timer runs, and the result adds an **Exam pace** card that compares your seconds per question with the real test's format. Questions are original MathMap questions, not official exam items, and the topic mapping is our own approximation, not an official syllabus.
+- **Prepare for a test** mixes **several** topics, split evenly across the ones you keep selected. For **SAT** and **SNBT**, you choose the parts (SNBT: Pengetahuan Kuantitatif and/or Penalaran Matematika; SAT: the four content areas), the number of questions (up to 30) and the difficulty (mixed or any of easy, medium, hard); each question shows a green, blue or red difficulty flag and a timer. For a **school exam**, you choose the topics yourself. While you practice, an exam timer runs, and the result adds an **Exam pace** card that compares your seconds per question with the real test's format. Questions are original MathMap questions, not official exam items, and the topic mapping is our own approximation, not an official syllabus.
 
 ---
 
