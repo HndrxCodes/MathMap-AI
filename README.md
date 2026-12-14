@@ -6,6 +6,8 @@ Built for the **Nebius x NVIDIA Global AI Hackathon** (track: Best Apps and Agen
 
 - **Live Demo:**
 https://mathmap-ai.onrender.com
+- **Further Improvement:**
+https://mathmap-ten.vercel.app/
 - **Video Demo:**
 https://youtu.be/s2OKHyAU2FI?si=X29NlwPf-ZWgyt2U
 - **​Explore the Landing Page:**
