@@ -47,27 +47,24 @@ const topicList=()=>{
 .card.pick.on{box-shadow:0 0 0 1px rgba(96,165,250,.45),0 0 18px rgba(96,165,250,.28)}`;document.head.appendChild(s)})();
 const avl=()=>{if(ME.picture)return `<img src="${esc(ME.picture)}" alt="" referrerpolicy="no-referrer" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block" onerror="this.remove()">`;const n=((S.prof&&S.prof.name)||'').trim();return n?esc(n[0].toUpperCase()):'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>'};
 const hdr=anim=>`<div class="hdr"><div class="brand"><div class="bico"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgc" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d946ef"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient><filter id="lgg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.5" result="blur"/><feComposite in="SourceGraphic" in2="blur" operator="over"/></filter></defs><path d="M 23 8 C 18 8, 17 12, 17 17 L 17 23 C 17 28, 16 32, 11 32" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="2 2"/><path d="M 23 8 C 18 8, 17 12, 17 17 L 17 23 C 17 28, 16 32, 11 32" fill="none" stroke="url(#lgc)" stroke-width="3.5" stroke-linecap="round" filter="url(#lgg)"/><circle class="node" cx="23" cy="8" r="3" fill="#06b6d4"/><circle class="node n2" cx="11" cy="32" r="3" fill="#a855f7"/></svg></div><div><div class="bname">Math<span>Map</span></div><div class="bsub">DIAGNOSE<i>•</i>AI</div></div></div><div class="hact">${S.plan?`<button class="hbtn hfl ${anim?'pop':''}" id="flame" aria-label="Study plan"><svg class="fl" width="18" height="22" viewBox="0 0 24 24"><defs><linearGradient id="hfg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e879f9"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path fill="url(#hfg2)" d="M12 2c.8 3.2 5.5 5.2 5.5 10.2A5.5 5.5 0 0 1 6.5 14c0-2.2 1.2-3.8 2.4-5 .1 1.6.9 2.6 1.9 2.8C10.4 8 11 5 12 2z"/><path class="in" fill="#f5d0fe" fill-opacity=".9" d="M12 11.6c.4 1.4 2.4 2.2 2.4 4.1a2.4 2.4 0 0 1-4.8 0c0-.9.5-1.6 1.1-2.2 0 .7.4 1.1.8 1.2.1-.9.2-1.9.5-3.1z"/></svg><b>${S.plan.day}</b></button>`:''}<button class="hbtn" id="histbtn" aria-label="History"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></button><button class="hbtn av" id="pbtn" aria-label="Profile">${avl()}</button></div></div>`;
-const AGENT_STEPS={find_gaps:['Quick scan','Diagnostic map','Practice'],mastery:['Topic test','Root-cause map','Practice'],test_prep:['Exam practice','Root-cause map','Practice']};
+const AGENT_STEPS={find_gaps:[['Quick scan','About 10 questions across the foundations'],['Diagnostic map','Each mistake traced to its source skill'],['Practice','Short sets on what needs work']],mastery:[['Topic test','A focused set on one topic'],['Root-cause map','Mistakes traced back to prerequisites'],['Practice','Short sets on what needs work']],test_prep:[['Exam practice','Questions in the exam style'],['Root-cause map','Mistakes traced back to prerequisites'],['Practice','Short sets on what needs work']]};
 const agentMsg=()=>{
   if(S.goal==='find_gaps')return 'Will check 4 foundations in 10 questions, then map the root causes';
   if(S.goal==='mastery')return S.topics.length?`Will run a focused test on ${(S.concepts[S.topics[0]]||{display:S.topics[0]}).display}, then trace mistakes back`:'Pick a topic to continue';
   if(S.goal==='test_prep')return 'Will practice the skills your test covers, then trace mistakes back';
-  return 'Ready. Choose what you need and I will build your map';
+  return '';
 };
-const agentBlock=()=>{const st=AGENT_STEPS[S.goal]||AGENT_STEPS.find_gaps;
-  return `<div class="agent"><span class="adot"></span><span><b>MathMap</b> · ${agentMsg()}</span></div><div class="steps">${st.map((x,i)=>`<div class="stp"><span class="sn">${i+1}</span>${x}</div>`).join('<i class="sar">›</i>')}</div>`};
+const agentBlock=()=>{const st=AGENT_STEPS[S.goal]||AGENT_STEPS.find_gaps,m=agentMsg();
+  return `<div class="agent">${m?`<div class="amsg"><span class="adot"></span><span><b>MathMap</b> · ${m}</span></div>`:''}<div class="steps">${st.map((x,i)=>`<div class="stp"><span class="sn">${i+1}</span><span class="st"><b>${x[0]}</b><span class="sd">${x[1]}</span></span></div>`).join('<i class="sar">›</i>')}</div></div>`};
 function goalScreen(anim){
-  const G=[['test_prep','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".12"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>','Prepare for a test','Practice for SAT, SNBT or your own exam'],['mastery','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z" fill="currentColor" fill-opacity=".12"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>','Master a topic','Take a focused test on one topic'],['find_gaps','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="12" r="2.2" fill="currentColor" fill-opacity=".25"/><circle cx="7" cy="18" r="2.2"/><path d="M8 7l8 4M16 13l-7 4"/></svg>','Find my root cause','Not just right or wrong: we trace each mistake back to the skill it comes from. No need to know topic names.']];
-  const fl=S.plan?`<div class="slot ${anim?'':'on'}" id="slot"><div class="flrow"><button class="flame" id="flame"><svg width="18" height="22" viewBox="0 0 24 24"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><path fill="url(#fg)" d="M12 2c.8 3.2 5.5 5.2 5.5 10.2A5.5 5.5 0 0 1 6.5 14c0-2.2 1.2-3.8 2.4-5 .1 1.6.9 2.6 1.9 2.8C10.4 8 11 5 12 2z"/></svg><b>${S.plan.day}</b></button></div></div>`:'';
-  let h=(S.prof&&S.prof.name?'<p class="mut" style="margin:0 0 4px">Hi, '+esc(S.prof.name)+'</p>':'')+'<h1>What brings you here?</h1><div style="height:6px"></div>'+
-    G.map(g=>`<button class="card pick ${S.goal===g[0]?'on':''}" data-g="${g[0]}"><span class="gi">${g[1]}</span><span class="gcc"><span class="gtt">${g[2]}</span><span class="gd">${g[3]}</span></span></button>`).join('');
-  if(S.goal==='test_prep'){
-    h+='<h2>Which test?</h2>'+Object.entries(S.exams).map(([k,e])=>`<button class="card pick ${S.exam===k?'on':''}" data-e="${k}"><b>${esc(e.name)}</b><div class="mut">${esc(e.facts)}</div>${e.covers.length?`<div class="mut" style="margin-top:6px">Covered here: ${esc(e.covers.join(', '))}</div><div class="mut">Not covered yet: ${esc(e.gaps.join(', '))}</div>`:''}</button>`).join('');
-    if(S.exam==='school')h+='<h2>Which topics are on it?</h2><p class="mut">Select all that apply.</p>'+topicList();else if(S.exam)h+='<h2>Which topics do you want to practice?</h2><p class="mut">Everything this test covers here is selected. Tap to remove any you do not need.</p>'+topicList();
-  }
-  if(S.goal==='mastery')h+='<h2>Which topic?</h2>'+topicList();
-  show(hdr(anim)+h+agentBlock()+`<div class="bar"><button class="btn" id="go" ${ready()?'':'disabled'}>${S.goal?(S.goal==='find_gaps'?'Diagnose my root cause':S.goal==='mastery'?'Start topic test':'Start exam practice'):'Choose what you need'}</button></div>`);
-  if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>{const e=document.getElementById('slot');if(e)e.classList.add('on')}));
+  const G=[['test_prep','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".12"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>','Prepare for a test','SAT, SNBT or your own exam'],['mastery','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z" fill="currentColor" fill-opacity=".12"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>','Master a topic','Take a focused test on one topic'],['find_gaps','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="12" r="2.2" fill="currentColor" fill-opacity=".25"/><circle cx="7" cy="18" r="2.2"/><path d="M8 7l8 4M16 13l-7 4"/></svg>','Find my root cause','Trace each mistake back to the skill it comes from. No topic names needed.']];
+  const first=((S.prof&&S.prof.name)||'').trim().split(/\s+/)[0];
+  const lvl=S.prof&&S.prof.level?({middle:'Middle school',high:'High school',university:'University'})[S.prof.level]:'';
+  const hi=first?`<div class="greet"><span>Hi, ${esc(first)}</span>${lvl?`<span class="tag">${lvl}</span>`:''}</div>`:'';
+  const chev='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+  const cards=G.map(g=>`<button class="card pick ${S.goal===g[0]?'on':''}" data-g="${g[0]}"><span class="gi">${g[1]}</span><span class="gcc"><span class="gtt">${g[2]}${g[0]==='find_gaps'?'<span class="rec">Recommended</span>':''}</span><span class="gd">${g[3]}</span></span><span class="gch">${chev}</span></button>`).join('');
+  const bar=S.goal?`<div class="bar"><button class="btn" id="go" ${ready()?'':'disabled'}>${S.goal==='find_gaps'?'Diagnose my root cause':S.goal==='mastery'?'Start topic test':'Start exam practice'}</button></div>`:'';
+  show(hdr(anim)+`<div class="menu"><section class="mleft">${hi}<h1>What brings you here?</h1>${cards}</section><aside class="mright">${agentBlock()}${bar}</aside></div>`);
 }
 
 async function startTest(){
@@ -76,17 +73,17 @@ async function startTest(){
   S.ans=JSON.parse(localStorage['mm_ans_'+S.sess]||'{}');
   testScreen();
 }
-// Kepala layar soal: nomor dalam lingkaran, bendera tingkat kesulitan, lalu info tambahan; tombol keluar di kanan.
-const qhead=(n,of,lv,right)=>`<div class="top row"><span class="num">${n}</span>${lv?`<span class="flag">${esc(String(lv).toLowerCase())}</span>`:''}<span class="of mut">${esc(of)}</span><span class="sp"></span>${right||''}<button class="x" id="quit" aria-label="Quit test">✕</button></div>`;
-// Navigasi nomor soal di bilah bawah (hanya tampil di desktop).
-const jumpBar=(n,i,attr,done)=>n>1&&n<=40?`<div class="jump">${Array.from({length:n},(_,k)=>`<button class="jb ${k===i?'c':done(k)?'d':''}" ${attr}="${k}" aria-label="Question ${k+1}">${k+1}</button>`).join('')}</div>`:'';
+// Kepala layar soal: nomor dalam lingkaran, bendera tingkat kesulitan (hanya latihan ujian), tombol keluar di kanan.
+const qhead=(n,of,lv,right)=>`<div class="top row"><span class="num">${n}</span>${lv?`<span class="flag ${esc(String(lv).toLowerCase())}">${esc(String(lv).toLowerCase())}</span>`:''}<span class="of mut">${esc(of)}</span><span class="sp"></span>${right||''}<button class="x" id="quit" aria-label="Quit test">✕</button></div>`;
+// Navigasi nomor soal di atas: loncat langsung ke soal yang dilewati tanpa menekan Next berulang kali.
+const qstrip=(n,i,attr,done)=>n>1&&n<=40?`<div class="qstrip" role="navigation" aria-label="Jump to question">${Array.from({length:n},(_,k)=>`<button class="jb ${k===i?'c':done(k)?'d':''}" ${attr}="${k}" aria-label="Question ${k+1}, ${done(k)?'answered':'not answered'}"${k===i?' aria-current="true"':''}>${k+1}</button>`).join('')}</div>`:'';
 function testScreen(){
   const q=S.qs[S.i],n=S.qs.length,a=S.ans[q.id];
-  show(qhead(S.i+1,'of '+n,q.level)+`<div class="prog"><i style="width:${(S.i+1)/n*100}%"></i></div>
+  show(qhead(S.i+1,'of '+n)+qstrip(n,S.i,'data-j',k=>S.ans[S.qs[k].id]!==undefined)+`
   <div class="qa"><section class="qpane"><div class="stem">${esc(q.stem)}</div><div class="math" id="m"></div></section><section class="opts">`+
   q.options.map((o,k)=>`<button class="opt ${a===k?'on':''}" data-o="${k}"><b>${'ABCDE'[k]}</b><span class="t" id="o${k}"></span></button>`).join('')+
   `<button class="opt idk ${a===null?'on':''}" data-o="-1"><b>?</b><span>I don't know</span></button></section></div>
-  <div class="bar"><button class="btn ghost" id="prev" ${S.i?'':'disabled'}>Back</button>${jumpBar(n,S.i,'data-j',k=>S.ans[S.qs[k].id]!==undefined)}<button class="btn" id="next">${S.i===n-1?'Review':'Next'}</button></div>`);
+  <div class="bar"><button class="btn ghost" id="prev" ${S.i?'':'disabled'}>Back</button><button class="btn" id="next">${S.i===n-1?'Review':'Next'}</button></div>`);
   texLines($('#m'),q.math);q.options.forEach((o,k)=>tex($('#o'+k),o));
 }
 function reviewScreen(){
@@ -116,10 +113,10 @@ function resultScreen(){
     <div class="mut" style="margin-top:6px">Correct answer</div><div id="rc${i}"></div>
     ${q.reason&&!q.is_correct?`<p>${esc(q.reason)}</p>`:''}<p class="mut">${esc(q.solution)}</p><button class="btn ghost" data-ask="${i}">Ask the tutor about this</button></details>`).join('');
   show(`<h1>Your diagnostic</h1>
-  <div class="rgrid"><div class="rl"><div class="card hero">${donut(r.correct,wrong,r.unsure,r.total)}<div class="leg"><div><i style="background:${DC.ok}"></i>${r.correct} correct</div><div><i style="background:${DC.bad}"></i>${wrong} not quite</div><div><i style="background:${DC.un}"></i>${r.unsure} unsure</div></div></div>
-  <p class="mut">A short check is a starting point. Practice sharpens the picture.</p></div>
-  <div class="rr"><h2>${title}</h2><p>${next}</p><p class="mut">Tap a topic to open a short lesson.</p><div class="path">${path}</div>${scan}</div></div>
-  <h2>Where mistakes come from</h2>${mis}<h2>Review your answers</h2>${rev}
+  <div class="rgrid"><aside class="rl"><div class="card hero">${donut(r.correct,wrong,r.unsure,r.total)}<div class="leg"><div><i style="background:${DC.ok}"></i>${r.correct} correct</div><div><i style="background:${DC.bad}"></i>${wrong} not quite</div><div><i style="background:${DC.un}"></i>${r.unsure} unsure</div></div></div>
+  <div class="card nextc"><div class="mut">Next step</div><p class="nxt">${next}</p></div>${scan}<p class="mut fine2">A short check is a starting point. Practice sharpens the picture.</p></aside>
+  <div class="rr"><h2>${title}</h2><p class="mut">Tap a topic to open a short lesson.</p><div class="path">${path}</div>
+  <h2>Where mistakes come from</h2>${mis}<h2>Review your answers</h2>${rev}</div></div>
   <div class="bar"><button class="btn ghost" id="menu">${S.fromHist?'Back to History':'Back to Menu'}</button>${r.start_concept?`<button class="btn" id="learn" data-pr="${esc(r.start_concept)}">Start practice</button>`:''}</div>`);
   r.review.forEach((q,i)=>{texLines($('#rm'+i),q.math);if(q.chosen!=null)tex($('#ra'+i),q.options[q.chosen]);tex($('#rc'+i),q.options[q.correct_index])});
   rich(app);

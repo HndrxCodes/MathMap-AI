@@ -207,7 +207,7 @@ const nvfab=document.createElement('button');
 nvfab.id='nvfab';nvfab.setAttribute('aria-label','Open Navigator');
 nvfab.innerHTML='<span class="nvfi">'+NAVI+'</span><span>Navigator</span>';
 document.body.appendChild(nvfab);
-const nvFabSync=()=>{const hide=!app.children.length||app.querySelector('.prog,#submit,#nvlog,#pgo')||ov.children.length;nvfab.classList.toggle('off',!!hide)};
+const nvFabSync=()=>{const hide=!app.children.length||app.querySelector('.prog,.qstrip,.login,#submit,#nvlog,#pgo')||ov.children.length;nvfab.classList.toggle('off',!!hide)};
 new MutationObserver(nvFabSync).observe(app,{childList:true});
 new MutationObserver(nvFabSync).observe(ov,{childList:true});
 nvfab.onclick=()=>navScreen();

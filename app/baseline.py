@@ -160,7 +160,7 @@ def _pick_topic(topics, seen, n=15):
 
 
 def _public(items):
-    return [{"id": QBY[i["id"]]["id"], "stem": QBY[i["id"]]["stem"], "math": QBY[i["id"]]["math"], "level": QBY[i["id"]]["level"],
+    return [{"id": QBY[i["id"]]["id"], "stem": QBY[i["id"]]["stem"], "math": QBY[i["id"]]["math"],
              "options": [QBY[i["id"]]["options"][k]["text"] for k in i["order"]]} for i in items]
 
 

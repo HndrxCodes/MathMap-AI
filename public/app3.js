@@ -40,9 +40,9 @@ function practiceScreen(){
     <div class="mut" style="margin-top:6px">Correct answer</div><div id="pc${i}"></div>
     ${q.reason&&!q.is_correct?`<p>${esc(q.reason)}</p>`:''}<p class="mut">${esc(q.solution)}</p><button class="btn ghost" data-pask="${i}">Ask the tutor about this</button></details>`).join('');
   show(`<h1>Practice: ${esc(r.display)}</h1>
-  <div class="card hero">${donut(r.correct,wrong,r.unsure,r.total)}<div class="leg"><div><i style="background:${DC.ok}"></i>${r.correct} correct</div><div><i style="background:${DC.bad}"></i>${wrong} not quite</div><div><i style="background:${DC.un}"></i>${r.unsure} unsure</div></div></div>
+  <div class="rgrid"><aside class="rl"><div class="card hero">${donut(r.correct,wrong,r.unsure,r.total)}<div class="leg"><div><i style="background:${DC.ok}"></i>${r.correct} correct</div><div><i style="background:${DC.bad}"></i>${wrong} not quite</div><div><i style="background:${DC.un}"></i>${r.unsure} unsure</div></div></div>
   <div class="card"><div class="mut">Mastery</div><div style="margin-top:6px"><span style="color:${cl(r.before)}">${lvl(r.before)}</span> → <b style="color:${cl(r.after)}">${lvl(r.after)}</b></div><div class="mut" style="margin-top:6px">This session: ${r.correct} of ${r.total}. Across your diagnostic and all practice in this topic: ${r.cum.correct} of ${r.cum.total}. Mastery uses the combined total.</div></div>
-  ${nxt}<h2>Where mistakes come from</h2>${mis}<h2>Review your answers</h2>${rev}
+  ${nxt}</aside><div class="rr"><h2>Where mistakes come from</h2>${mis}<h2>Review your answers</h2>${rev}</div></div>
   <div class="bar"><button class="btn ghost" id="menu">${S.fromHist?'Back to History':'Back to Menu'}</button><button class="btn" data-pr="${esc(r.concept)}">Practice again</button></div>`);
   r.review.forEach((q,i)=>{texLines($('#pm'+i),q.math);if(q.chosen!=null)tex($('#pa'+i),q.options[q.chosen]);tex($('#pc'+i),q.options[q.correct_index])});
   rich(app);

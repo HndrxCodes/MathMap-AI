@@ -1,7 +1,7 @@
 (()=>{
 // Latihan ujian SAT / SNBT: kartu bagian (PK/PM atau 4 domain), jumlah soal, tingkat kesulitan, timer, gambar SVG, hasil.
 const BANK=['sat','snbt'];
-const FL={easy:'#34d399',medium:'#60a5fa',hard:'#f87171'};
+const FL={easy:'#2de2b4',medium:'#7b8cff',hard:'#ff4f8b'};
 const LBL={easy:'Easy',medium:'Medium',hard:'Hard'};
 const SUB={PK:['Quantitative Knowledge (PK)','Calculation and problem solving. About 60 s per question. Questions are in Indonesian.'],
            PM:['Mathematical Reasoning (PM)','Real-life context problems. About 90 s per question. Questions are in Indonesian.']};
@@ -64,12 +64,12 @@ function startTimer(){stopTimer();TM=setInterval(()=>{if(!EX){stopTimer();return
 function exScreen(){
   const q=EX.qs[EX.i],n=EX.qs.length,a=EX.ans[q.id];EX.q=Date.now();
   const letters='ABCDE';
-  show(qhead(EX.i+1,'of '+n,q.level,`<span class="xtm" id="tm">${fmt((EX.deadline-Date.now())/1000)}</span>`)+`<div class="prog"><i style="width:${(EX.i+1)/n*100}%"></i></div>
+  show(qhead(EX.i+1,'of '+n,q.level,`<span class="xtm" id="tm">${fmt((EX.deadline-Date.now())/1000)}</span>`)+qstrip(n,EX.i,'data-xj',k=>EX.ans[EX.qs[k].id]!==undefined)+`
   <div class="meta mut">About ${q.seconds} s${q.subtest?' · '+q.subtest:''} · ${esc(q.domain)}</div>
   <div class="qa"><section class="qpane"><div class="stem">${esc(q.stem)}</div>${q.math?'<div class="math" id="m"></div>':''}${q.figure?`<div class="xfig" role="img" aria-label="${esc(q.figure.alt)}">${q.figure.svg}</div>`:''}</section><section class="opts">`+
   q.options.map((o,k)=>`<button class="opt ${a===k?'on':''}" data-xa="${k}"><b>${letters[k]}</b><span class="t" id="o${k}"></span></button>`).join('')+
   `<button class="opt idk ${a===null?'on':''}" data-xa="-1"><b>?</b><span>I don't know</span></button></section></div>
-  <div class="bar"><button class="btn ghost" id="xprev" ${EX.i?'':'disabled'}>Back</button>${jumpBar(n,EX.i,'data-xj',k=>EX.ans[EX.qs[k].id]!==undefined)}<button class="btn" id="xnext">${EX.i===n-1?'Review':'Next'}</button></div>`);
+  <div class="bar"><button class="btn ghost" id="xprev" ${EX.i?'':'disabled'}>Back</button><button class="btn" id="xnext">${EX.i===n-1?'Review':'Next'}</button></div>`);
   if(q.math)texLines(document.getElementById('m'),q.math);q.options.forEach((o,k)=>putOpt(document.getElementById('o'+k),o));
 }
 function exReview(){
@@ -97,18 +97,23 @@ async function begin(){
 const dn=k=>k;
 function exResult(r){
   const pct=r.total?Math.round(r.correct/r.total*100):0,wrong=r.total-r.correct-r.unsure;
-  const lv=['easy','medium','hard'].filter(l=>r.by_level[l].total).map(l=>{const v=r.by_level[l];return `<div style="margin:8px 0"><div class="row"><span><span class="xdot" style="background:${FL[l]}"></span>${LBL[l]}</span><b>${v.correct}/${v.total}</b></div><div class="xbar"><i style="width:${v.correct/v.total*100}%;background:${FL[l]}"></i></div></div>`}).join('');
-  const dom=r.by_domain.map(v=>`<div style="margin:8px 0"><div class="row"><span>${esc(v.domain)}</span><b>${v.correct}/${v.total}</b></div><div class="xbar"><i style="width:${v.correct/v.total*100}%;background:var(--g)"></i></div></div>`).join('');
+  const grp=key=>{const m={};r.review.forEach(q=>{const k=q[key],g=m[k]||(m[k]={c:0,w:0,u:0});if(q.is_correct)g.c++;else if(q.chosen==null)g.u++;else g.w++});return m};
+  const byL=grp('level'),byD=grp('domain');
+  const sbar=(lab,g,dot)=>{const t=g.c+g.w+g.u,seg=(n,k)=>n?`<i class="${k}" style="flex:${n}"></i>`:'';
+    return `<div class="sb"><div class="row sbh"><span>${dot||''}${lab}</span><b>${g.c}/${t}</b></div><div class="sbar" role="img" aria-label="${g.c} correct, ${g.w} not quite, ${g.u} unsure">${seg(g.c,'c')}${seg(g.w,'w')}${seg(g.u,'u')}</div></div>`};
+  const lv=['easy','medium','hard'].filter(l=>byL[l]).map(l=>sbar(LBL[l],byL[l],`<span class="xdot" style="background:${FL[l]}"></span>`)).join('');
+  const dom=(r.by_domain||[]).filter(v=>byD[v.domain]).map(v=>sbar(esc(v.domain),byD[v.domain])).join('');
   const mis=r.misconceptions.length?r.misconceptions.map(m=>`<div class="card"><div class="row"><b>${esc(m.label)}</b><span class="mut">×${m.count}</span></div><div style="margin-top:6px">Root cause to revisit: <span class="hl">${esc(m.root_display||m.root_concept)}</span></div></div>`).join(''):'<div class="card mut">No specific misconception pattern detected.</div>';
-  const rev=r.review.map((q,i)=>{const ok=q.is_correct,L='ABCDE';return `<details class="card"><summary><span class="xdot" style="background:${FL[q.level]}"></span><b>Q${i+1}</b> ${ok?'Correct':q.chosen==null?"I don't know":'Not quite'}${q.seconds_used!=null?` · ${q.seconds_used}s / ${q.seconds_target}s`:''}</summary>
+  const rev=r.review.map((q,i)=>{const ok=q.is_correct;return `<details class="card"><summary><span class="xdot" style="background:${FL[q.level]}"></span><b>Q${i+1}</b> ${ok?'Correct':q.chosen==null?"I don't know":'Not quite'}${q.seconds_used!=null?` · ${q.seconds_used}s / ${q.seconds_target}s`:''}</summary>
     <div style="margin-top:8px">${esc(q.stem)}</div><div class="math" id="xm${i}"></div>${q.figure?`<div class="xfig" role="img" aria-label="${esc(q.figure.alt)}">${q.figure.svg}</div>`:''}
     <div class="mut">Your answer</div><div class="t" id="xa${i}">${q.chosen==null?"<i>I don't know</i>":''}</div><div class="mut">Correct answer</div><div class="t" id="xc${i}"></div>
     ${q.reason&&!ok?`<p>${esc(q.reason)}</p>`:''}${q.solution?`<p class="mut">${esc(q.solution)}</p>`:''}<button class="btn ghost" data-exask="${i}">Ask the tutor about this</button></details>`}).join('');
-  show(`<div class="row"><span></span><span></span></div><h1>${String(r.exam).toLowerCase()==='snbt'?'SNBT':'SAT'} practice</h1>
-  <div class="card"><div class="row"><b style="font-size:28px">${r.correct}/${r.total}</b><span class="mut">${pct}% · ${wrong} wrong · ${r.unsure} unsure</span></div></div>
-  <h2>By difficulty</h2><div class="card">${lv}</div><h2>By area</h2><div class="card">${dom}</div>
-  <div class="card"><b>Estimated ability</b><div class="mut" style="margin-top:4px">θ = ${r.ability.theta} ± ${r.ability.se} (${esc(r.ability.status)}). ${esc(r.ability.note)}</div></div>
-  <h2>Mistake patterns</h2>${mis}<h2>Review</h2>${rev}
+  show(`<h1>${String(r.exam).toLowerCase()==='snbt'?'SNBT':'SAT'} practice</h1>
+  <div class="rgrid"><aside class="rl"><div class="card hero">${donut(r.correct,wrong,r.unsure,r.total)}<div class="leg"><div><i style="background:${DC.ok}"></i>${r.correct} correct</div><div><i style="background:${DC.bad}"></i>${wrong} not quite</div><div><i style="background:${DC.un}"></i>${r.unsure} unsure</div></div></div>
+  <p class="mut fine2">${pct}% correct</p>
+  <div class="card"><b>Estimated ability</b><div class="mut" style="margin-top:4px">θ = ${r.ability.theta} ± ${r.ability.se} (${esc(r.ability.status)}). ${esc(r.ability.note)}</div></div></aside>
+  <div class="rr"><h2>By difficulty</h2><div class="card">${lv}</div><h2>By area</h2><div class="card">${dom}</div>
+  <h2>Mistake patterns</h2>${mis}<h2>Review</h2>${rev}</div></div>
   <div class="bar"><button class="btn ghost" id="exmenu">Back to Menu</button><button class="btn" id="exagain">Practice again</button></div>`);
   r.review.forEach((q,i)=>{if(q.math)texLines(document.getElementById('xm'+i),q.math);if(q.chosen!=null)putOpt(document.getElementById('xa'+i),q.options[q.chosen]);putOpt(document.getElementById('xc'+i),q.options[q.correct_index])});
 }
@@ -132,7 +137,7 @@ app.addEventListener('click',async e=>{
     if(d.xa!==undefined&&EX){stop();EX.ans[EX.qs[EX.i].id]=d.xa==='-1'?null:+d.xa;return exScreen()}
     if(t.id==='xprev'&&EX){stop();leave();EX.i--;return exScreen()}
     if(t.id==='xnext'&&EX){stop();leave();if(EX.i===EX.qs.length-1)return exReview();EX.i++;return exScreen()}
-    if(d.xj!==undefined&&EX){stop();EX.i=+d.xj;return exScreen()}
+    if(d.xj!==undefined&&EX){stop();leave();EX.i=+d.xj;return exScreen()}
     if(t.id==='xback'&&EX){stop();EX.i=EX.qs.length-1;return exScreen()}
     if(t.id==='xsubmit'&&EX){stop();t.disabled=true;return submit()}
     if(d.exask!==undefined&&S.res&&S.res.mode==='examprep'){stop();return tutorSheet('question',S.res.review[+d.exask])}
