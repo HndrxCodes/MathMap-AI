@@ -2,8 +2,8 @@
    supaya SID sudah ada sebelum kode lain berjalan. */
 const ME=(()=>{try{const x=new XMLHttpRequest();x.open('GET','/api/me',false);x.send();if(x.status===200)return JSON.parse(x.responseText)}catch(e){}return{student_id:'offline',logged_in:false,google_client_id:''}})();
 const SID=ME.student_id;
-const COL={strong:'#22d3ee',developing:'#8b5cf6',needs_work:'#d14bff',untested:'#4a4a66'};
-const DC={ok:'#22d3ee',bad:'#d14bff',un:'#6b6b8a'};
+const COL={strong:'#22d3ee',developing:'#fbbf24',needs_work:'#ff5c5c',untested:'#4a4a66'};
+const DC={ok:'#22d3ee',bad:'#ff5c5c',un:'#6b6b8a'};
 const LBL={strong:'Strong',developing:'Developing',needs_work:'Needs work'};
 const app=document.getElementById('app');
 const $=s=>document.querySelector(s);
@@ -57,12 +57,12 @@ const agentMsg=()=>{
 const agentBlock=()=>{const st=AGENT_STEPS[S.goal]||AGENT_STEPS.find_gaps,m=agentMsg();
   return `<div class="agent">${m?`<div class="amsg"><span class="adot"></span><span><b>MathMap</b> · ${m}</span></div>`:''}<div class="steps">${st.map((x,i)=>`<div class="stp"><span class="sn">${i+1}</span><span class="st"><b>${x[0]}</b><span class="sd">${x[1]}</span></span></div>`).join('<i class="sar">›</i>')}</div></div>`};
 function goalScreen(anim){
-  const G=[['test_prep','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".12"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>','Prepare for a test','SAT, SNBT or your own exam'],['mastery','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z" fill="currentColor" fill-opacity=".12"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>','Master a topic','Take a focused test on one topic'],['find_gaps','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="12" r="2.2" fill="currentColor" fill-opacity=".25"/><circle cx="7" cy="18" r="2.2"/><path d="M8 7l8 4M16 13l-7 4"/></svg>','Find my root cause','Trace each mistake back to the skill it comes from. No topic names needed.']];
+  const G=[['test_prep','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".12"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>','Prepare for a test','SAT, SNBT or your own exam'],['mastery','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z" fill="currentColor" fill-opacity=".12"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>','Master a topic','Take a focused test on one topic'],['find_gaps','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="12" r="2.2" fill="currentColor" fill-opacity=".25"/><circle cx="7" cy="18" r="2.2"/><path d="M8 7l8 4M16 13l-7 4"/></svg>','Find my root cause','Trace each mistake back to the skill it comes from']];
   const first=((S.prof&&S.prof.name)||'').trim().split(/\s+/)[0];
   const lvl=S.prof&&S.prof.level?({middle:'Middle school',high:'High school',university:'University'})[S.prof.level]:'';
   const hi=first?`<div class="greet"><span>Hi, ${esc(first)}</span>${lvl?`<span class="tag">${lvl}</span>`:''}</div>`:'';
   const chev='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
-  const cards=G.map(g=>`<button class="card pick ${S.goal===g[0]?'on':''}" data-g="${g[0]}"><span class="gi">${g[1]}</span><span class="gcc"><span class="gtt">${g[2]}${g[0]==='find_gaps'?'<span class="rec">Recommended</span>':''}</span><span class="gd">${g[3]}</span></span><span class="gch">${chev}</span></button>`).join('');
+  const cards=G.map(g=>`<button class="card pick ${S.goal===g[0]?'on':''}" data-g="${g[0]}"><span class="gi">${g[1]}</span><span class="gcc"><span class="gtt">${g[2]}</span><span class="gd">${g[3]}</span></span><span class="gch">${chev}</span>${g[0]==='find_gaps'?'<span class="rec">Recommended</span>':''}</button>`).join('');
   const bar=S.goal?`<div class="bar"><button class="btn" id="go" ${ready()?'':'disabled'}>${S.goal==='find_gaps'?'Diagnose my root cause':S.goal==='mastery'?'Start topic test':'Start exam practice'}</button></div>`:'';
   show(hdr(anim)+`<div class="menu"><section class="mleft">${hi}<h1>What brings you here?</h1>${cards}</section><aside class="mright">${agentBlock()}${bar}</aside></div>`);
 }
@@ -74,9 +74,9 @@ async function startTest(){
   testScreen();
 }
 // Kepala layar soal: nomor dalam lingkaran, bendera tingkat kesulitan (hanya latihan ujian), tombol keluar di kanan.
-const qhead=(n,of,lv,right)=>`<div class="top row"><span class="num">${n}</span>${lv?`<span class="flag ${esc(String(lv).toLowerCase())}">${esc(String(lv).toLowerCase())}</span>`:''}<span class="of mut">${esc(of)}</span><span class="sp"></span>${right||''}<button class="x" id="quit" aria-label="Quit test">✕</button></div>`;
+const qhead=(n,of,lv,right)=>`<div class="top row">${/^of \d/.test(of)?`<button class="num" id="qnum" aria-haspopup="dialog" aria-label="Question ${n}. Open the list of questions">${n}</button>`:`<span class="num">${n}</span>`}${lv?`<span class="flag ${esc(String(lv).toLowerCase())}">${esc(String(lv).toLowerCase())}</span>`:''}<span class="of mut">${esc(of)}</span><span class="sp"></span>${right||''}<button class="x" id="quit" aria-label="Quit test">✕</button></div>`;
 // Navigasi nomor soal di atas: loncat langsung ke soal yang dilewati tanpa menekan Next berulang kali.
-const qstrip=(n,i,attr,done)=>n>1&&n<=40?`<div class="qstrip" role="navigation" aria-label="Jump to question">${Array.from({length:n},(_,k)=>`<button class="jb ${k===i?'c':done(k)?'d':''}" ${attr}="${k}" aria-label="Question ${k+1}, ${done(k)?'answered':'not answered'}"${k===i?' aria-current="true"':''}>${k+1}</button>`).join('')}</div>`:'';
+const qstrip=(n,i,attr,done)=>0?`<div class="qstrip" role="navigation" aria-label="Jump to question">${Array.from({length:n},(_,k)=>`<button class="jb ${k===i?'c':done(k)?'d':''}" ${attr}="${k}" aria-label="Question ${k+1}, ${done(k)?'answered':'not answered'}"${k===i?' aria-current="true"':''}>${k+1}</button>`).join('')}</div>`:'';
 function testScreen(){
   const q=S.qs[S.i],n=S.qs.length,a=S.ans[q.id];
   show(qhead(S.i+1,'of '+n)+qstrip(n,S.i,'data-j',k=>S.ans[S.qs[k].id]!==undefined)+`
@@ -96,7 +96,7 @@ function reviewScreen(){
 function donut(c,w,u,t){
   const R=46,C=2*Math.PI*R,g=(c===t||w===t||u===t)?0:5;let off=0;
   const seg=(n,col)=>{if(!n)return'';const l=n/t*C,x=`<circle r="${R}" cx="60" cy="60" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${Math.max(l-g,.1)} ${C}" stroke-dashoffset="${-off-g/2}" transform="rotate(-90 60 60)"/>`;off+=l;return x};
-  return `<svg class="donut" viewBox="0 0 120 120" role="img" aria-label="${c} correct, ${w} not quite, ${u} unsure, out of ${t}"><defs><linearGradient id="dgc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#3d6bff"/></linearGradient></defs><circle r="${R}" cx="60" cy="60" fill="none" stroke="#14141f" stroke-width="11"/>${seg(c,'url(#dgc)')}${seg(w,DC.bad)}${seg(u,DC.un)}<text x="60" y="63" text-anchor="middle" fill="#eeeef8" font-size="24" font-weight="800">${c}/${t}</text><text x="60" y="79" text-anchor="middle" fill="#a2a2bd" font-size="9">correct</text></svg>`;
+  return `<svg class="donut" viewBox="0 0 120 120" role="img" aria-label="${c} correct, ${w} not quite, ${u} unsure, out of ${t}"><circle r="${R}" cx="60" cy="60" fill="none" stroke="#14141f" stroke-width="11"/>${seg(c,DC.ok)}${seg(w,DC.bad)}${seg(u,DC.un)}<text x="60" y="63" text-anchor="middle" fill="#eeeef8" font-size="24" font-weight="800">${c}/${t}</text><text x="60" y="79" text-anchor="middle" fill="#a2a2bd" font-size="9">correct</text></svg>`;
 }
 
 function resultScreen(){

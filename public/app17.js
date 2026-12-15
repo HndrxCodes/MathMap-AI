@@ -3,7 +3,7 @@
 // profil, dan halaman login terpisah. Dimuat paling akhir supaya gayanya menang atas gaya file sebelumnya.
 const css=document.createElement('style');
 css.textContent=`
-:root{--sf:#0c0b13;--ln:#20202f;--bl:#3d6bff;--vi:#8b5cf6;--mg:#d14bff;--cy:#22d3ee;--lv-e:#2de2b4;--lv-m:#7b8cff;--lv-h:#ff4f8b;--gl:linear-gradient(135deg,rgba(76,110,255,.96),rgba(139,92,246,.93) 52%,rgba(209,75,255,.93))}
+:root{--sf:#0c0b13;--ln:#20202f;--bl:#3d6bff;--vi:#8b5cf6;--mg:#d14bff;--cy:#22d3ee;--lv-e:#2de2b4;--lv-m:#3b9cff;--lv-h:#ff4f8b;--gl:linear-gradient(135deg,rgba(76,110,255,.96),rgba(139,92,246,.93) 52%,rgba(209,75,255,.93))}
 html{background:#000}
 body{background:#000;color:var(--tx);padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(620px 420px at 10% -6%,rgba(61,107,255,.15),transparent 70%),radial-gradient(560px 420px at 96% 104%,rgba(209,75,255,.12),transparent 70%)}
@@ -140,7 +140,7 @@ body:not(:has(.bar)) #nvfab{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 .sbh{align-items:baseline}
 .sbar{display:flex;gap:3px;height:12px;border-radius:99px;overflow:hidden;background:#14141f;margin-top:8px}
 .sbar i{display:block;height:100%;border-radius:99px;min-width:8px}
-.sbar i.c{background:linear-gradient(90deg,#22d3ee,#3d6bff)}.sbar i.w{background:#d14bff}.sbar i.u{background:#5b5b78}
+.sbar i.c{background:#22d3ee}.sbar i.w{background:#ff5c5c}.sbar i.u{background:#5b5b78}
 .xbar{background:#14141f}
 .msg.bot{background:#12121c}.msg.me{background:rgba(139,92,246,.14);color:#d8b4fe}
 .sheet,.pcard{background:#0a0a12;border-color:#26263a}
@@ -218,6 +218,23 @@ body:has(.login) #nvfab{display:none}
  .lform{padding:0 0 0 56px;max-width:480px;margin:0}
 }
 @media(max-width:899px){.card.hero{flex-wrap:wrap}}
+
+/* 0017: nomor soal sebagai tombol, ikon centang/silang, warna status, menu lebih lega */
+button.num{border:0;background:linear-gradient(135deg,var(--bl),var(--mg));color:#fff;cursor:pointer;padding:0;box-shadow:0 0 18px rgba(139,92,246,.4),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s}
+button.num:hover{transform:scale(1.06)}button.num:active{transform:scale(.95)}
+.nsheet{max-width:560px}
+.nl{display:flex;gap:16px;font-size:12.5px;color:var(--mut);margin-top:10px}
+.nsd{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:10px;margin:16px 0 8px}
+.nb{aspect-ratio:1;border-radius:50%;border:1.4px dashed #3a3a55;background:none;color:var(--mut);font:600 13px 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;padding:0;display:grid;place-items:center}
+.nb.d{border:0;background:linear-gradient(135deg,var(--bl),var(--mg));color:#fff}
+.nb.c{box-shadow:0 0 0 2px #0a0a12,0 0 0 4px var(--cy)}
+.card.pick[data-g]{position:relative}
+.card.pick[data-g] .rec{position:absolute;top:10px;right:12px}
+.amsg{font-size:.7rem}
+.stp{font-size:.64rem}
+details>summary{gap:8px}details>summary .mut{white-space:nowrap;font-size:.78rem;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.flag.rv{margin-left:auto;font-size:11px;padding:2px 9px}.flag.rv+.qc{margin-left:10px}
+.qb.ok{background:rgba(34,211,238,.14);color:#22d3ee}.qb.no{background:rgba(255,92,92,.15);color:#ff5c5c}
 @media(prefers-reduced-motion:reduce){.prog i,.btn,.opt,.jb{transition:none}}
 `;
 document.head.appendChild(css);
@@ -225,6 +242,21 @@ document.head.appendChild(css);
 // ---- Nomor soal aktif selalu terlihat di strip ----
 let ctr=0;
 new MutationObserver(()=>{if(ctr)return;ctr=requestAnimationFrame(()=>{ctr=0;const c=app.querySelector('.qstrip .jb.c');if(!c)return;const s=c.parentElement;s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.clientWidth/2})}).observe(app,{childList:true,subtree:true});
+
+// ---- Nomor soal = tombol daftar nomor ----
+const isEx=()=>!!document.getElementById('xnext')&&!!(window.__exam&&window.__exam.cur());
+app.addEventListener('click',e=>{
+  if(!e.target.closest('#qnum'))return;e.stopImmediatePropagation();
+  const ex=isEx(),E=ex?window.__exam.cur():null,qs=ex?E.qs:S.qs,ans=ex?E.ans:S.ans,cur=ex?E.i:S.i;
+  const done=qs.filter(q=>ans[q.id]!==undefined).length;
+  ov.innerHTML=`<div class="ov" id="nsbk"><div class="sheet nsheet" role="dialog" aria-label="Question list"><div class="row"><b style="font-size:1.1rem">Questions</b><button class="x" id="nsx" aria-label="Close">✕</button></div><div class="nl"><span>${done} answered</span><span>${qs.length-done} left</span></div><div class="nsd">${qs.map((q,k)=>`<button class="nb ${ans[q.id]!==undefined?'d':''} ${k===cur?'c':''}" data-nj="${k}" aria-label="Question ${k+1}, ${ans[q.id]!==undefined?'answered':'not answered'}">${k+1}</button>`).join('')}</div></div></div>`;
+},true);
+ov.addEventListener('click',e=>{
+  if(e.target.id==='nsbk'||e.target.closest('#nsx')){ov.innerHTML='';return}
+  const b=e.target.closest('.nb');if(!b)return;
+  const j=+b.dataset.nj,ex=isEx();ov.innerHTML='';
+  if(ex){window.__exam.jump(j)}else{S.review=false;S.i=j;testScreen()}
+});
 
 // ---- Tombol Google: putih, selebar dan setinggi tombol tamu, di semua browser ----
 window.gsiButton=function(t){

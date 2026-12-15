@@ -182,7 +182,7 @@ def test_exam_ui_wiring():
     assert html.index("app14.js") < html.index("app15.js")
     js = open(os.path.join(root, "app15.js"), encoding="utf-8").read()
     for needle in ("/exam-bank/start", "/exam-bank/submit", "data-xs", "data-xl", "Quantitative Knowledge", "Mathematical Reasoning",
-                   "figure", "qyes", "FL=", "easy:'#2de2b4'", "medium:'#7b8cff'", "hard:'#ff4f8b'"):
+                   "figure", "qyes", "FL=", "easy:'#2de2b4'", "medium:'#3b9cff'", "hard:'#ff4f8b'"):
         assert needle in js, needle
 
 
