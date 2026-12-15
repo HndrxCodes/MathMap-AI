@@ -14,10 +14,10 @@ async function step(r){
 }
 function adScreen(){
   const q=AD.q,a=AD.sel,n=AD.p.asked;
-  show(`<div class="row"><button class="x" id="quit">✕</button><div class="mut">Question ${n} · adaptive</div><span style="width:34px"></span></div><div class="prog"><i style="width:${Math.min(100,n/AD.p.max*100)}%"></i></div>
-  <div class="card"><div>${esc(q.stem)}</div><div class="math" id="m"></div></div>`+
-  q.options.map((o,k)=>`<button class="card pick opt ${a===k?'on':''}" data-ad="${k}"><b>${'ABCDE'[k]}</b><span class="t" id="o${k}"></span></button>`).join('')+
-  `<button class="card pick opt idk ${a===null?'on':''}" data-ad="-1"><b>?</b><span>I don't know</span></button>
+  show(qhead(n,'adaptive',q.level)+`<div class="prog"><i style="width:${Math.min(100,n/AD.p.max*100)}%"></i></div>
+  <div class="qa"><section class="qpane"><div class="stem">${esc(q.stem)}</div><div class="math" id="m"></div></section><section class="opts">`+
+  q.options.map((o,k)=>`<button class="opt ${a===k?'on':''}" data-ad="${k}"><b>${'ABCDE'[k]}</b><span class="t" id="o${k}"></span></button>`).join('')+
+  `<button class="opt idk ${a===null?'on':''}" data-ad="-1"><b>?</b><span>I don't know</span></button></section></div>
   <div class="bar"><button class="btn" id="adnext" ${a===undefined?'disabled':''}>Next</button></div>`);
   texLines($('#m'),q.math);q.options.forEach((o,k)=>tex($('#o'+k),o));
 }

@@ -87,8 +87,8 @@ EXAMS = {
             "covers": ["Algebra", "Advanced Math", "Problem-solving & data analysis", "Geometry & trigonometry"],
             "gaps": ["Student-produced response (grid-in) questions"],
             "topics": ["Aljabar Dasar", "Faktorisasi", "Persamaan Kuadrat", "Fungsi"]},
-    "snbt": {"name": "SNBT Math (UTBK)", "facts": "UTBK-SNBT 2026 · Pengetahuan Kuantitatif 20 questions + Penalaran Matematika 20 questions · questions are in Indonesian",
-             "covers": ["Pengetahuan Kuantitatif (PK)", "Penalaran Matematika (PM)"],
+    "snbt": {"name": "SNBT Math (UTBK)", "facts": "UTBK-SNBT 2026 · Quantitative Knowledge 20 questions + Mathematical Reasoning 20 questions · questions are in Indonesian",
+             "covers": ["Quantitative Knowledge (PK)", "Mathematical Reasoning (PM)"],
              "gaps": ["Complex multiple-choice and short-answer formats"],
              "topics": ["Aljabar Dasar", "Faktorisasi", "Persamaan Kuadrat", "Fungsi"]},
     "school": {"name": "School exam or other test", "facts": "You choose the topics your test includes",
@@ -160,7 +160,7 @@ def _pick_topic(topics, seen, n=15):
 
 
 def _public(items):
-    return [{"id": QBY[i["id"]]["id"], "stem": QBY[i["id"]]["stem"], "math": QBY[i["id"]]["math"],
+    return [{"id": QBY[i["id"]]["id"], "stem": QBY[i["id"]]["stem"], "math": QBY[i["id"]]["math"], "level": QBY[i["id"]]["level"],
              "options": [QBY[i["id"]]["options"][k]["text"] for k in i["order"]]} for i in items]
 
 

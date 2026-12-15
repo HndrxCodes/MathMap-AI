@@ -190,6 +190,8 @@ def test_frontend_wiring_for_adaptive_quit_and_tutor_history():
     html = open(os.path.join(root, "index.html"), encoding="utf-8").read()
     assert html.index("app13.js") < html.index("app14.js")
     a13 = open(os.path.join(root, "app13.js"), encoding="utf-8").read()
-    assert 'id="quit"' in a13 and "qyes" in a13  # tombol keluar memakai dialog konfirmasi yang sama dengan tes lain
+    a0 = open(os.path.join(root, "app.js"), encoding="utf-8").read()
+    # tombol keluar dibuat oleh qhead() di app.js dan dipakai layar adaptif; dialog konfirmasinya sama dengan tes lain
+    assert 'id="quit"' in a0 and "qhead(" in a13 and "qyes" in a13
     a14 = open(os.path.join(root, "app14.js"), encoding="utf-8").read()
     assert "localStorage" in a14 and "window.tutorSheet" in a14 and "window.ask" in a14

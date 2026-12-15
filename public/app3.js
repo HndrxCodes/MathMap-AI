@@ -12,7 +12,7 @@ function histCard(h,i){
   if(!h.done)body='<div class="mut" style="margin-top:6px">In progress · tap to resume</div>';
   else if(h.kind==='practice')body=`<div class="mut" style="margin-top:6px">${lvl(h.before)} → <b style="color:${COL[h.after.level]}">${lvl(h.after)}</b> · ${h.correct}/${h.total} correct</div>`;
   else{const w=h.total-h.correct-h.unsure,p=x=>(x/h.total*100).toFixed(1)+'%';
-    body=`<div style="display:flex;height:6px;border-radius:3px;overflow:hidden;background:#2a3050;margin:10px 0 6px"><i style="width:${p(h.correct)};background:#60a5fa"></i><i style="width:${p(w)};background:#f87171"></i><i style="width:${p(h.unsure)};background:#6b7394"></i></div><div class="mut">${h.correct}/${h.total} correct${delta(h,i)}</div>`}
+    body=`<div style="display:flex;height:6px;border-radius:3px;overflow:hidden;background:#14141f;margin:10px 0 6px"><i style="width:${p(h.correct)};background:${DC.ok}"></i><i style="width:${p(w)};background:${DC.bad}"></i><i style="width:${p(h.unsure)};background:${DC.un}"></i></div><div class="mut">${h.correct}/${h.total} correct${delta(h,i)}</div>`}
   return `<button class="card pick" data-h="${i}"><div class="row"><b>${esc(hTitle(h))}</b>${i===0?'<span class="tag go">Latest</span>':''}</div><div class="mut" style="font-size:.78rem">${s.t}</div>${body}</button>`;
 }
 async function historyScreen(){
@@ -40,7 +40,7 @@ function practiceScreen(){
     <div class="mut" style="margin-top:6px">Correct answer</div><div id="pc${i}"></div>
     ${q.reason&&!q.is_correct?`<p>${esc(q.reason)}</p>`:''}<p class="mut">${esc(q.solution)}</p><button class="btn ghost" data-pask="${i}">Ask the tutor about this</button></details>`).join('');
   show(`<h1>Practice: ${esc(r.display)}</h1>
-  <div class="card hero">${donut(r.correct,wrong,r.unsure,r.total)}<div class="leg"><div><i style="background:#60a5fa"></i>${r.correct} correct</div><div><i style="background:#f87171"></i>${wrong} not quite</div><div><i style="background:#6b7394"></i>${r.unsure} unsure</div></div></div>
+  <div class="card hero">${donut(r.correct,wrong,r.unsure,r.total)}<div class="leg"><div><i style="background:${DC.ok}"></i>${r.correct} correct</div><div><i style="background:${DC.bad}"></i>${wrong} not quite</div><div><i style="background:${DC.un}"></i>${r.unsure} unsure</div></div></div>
   <div class="card"><div class="mut">Mastery</div><div style="margin-top:6px"><span style="color:${cl(r.before)}">${lvl(r.before)}</span> → <b style="color:${cl(r.after)}">${lvl(r.after)}</b></div><div class="mut" style="margin-top:6px">This session: ${r.correct} of ${r.total}. Across your diagnostic and all practice in this topic: ${r.cum.correct} of ${r.cum.total}. Mastery uses the combined total.</div></div>
   ${nxt}<h2>Where mistakes come from</h2>${mis}<h2>Review your answers</h2>${rev}
   <div class="bar"><button class="btn ghost" id="menu">${S.fromHist?'Back to History':'Back to Menu'}</button><button class="btn" data-pr="${esc(r.concept)}">Practice again</button></div>`);
@@ -133,7 +133,6 @@ function profileSheet(first,keep){
   first=S.pf.first;
   const pills=LVS.map(l=>`<button class="pill ${S.pf.level===l[0]?'on':''}" data-pl="${l[0]}">${l[1]}</button>`).join('');
   ov.innerHTML=`<div class="pov" id="pbk"><div class="pcard"><div class="row"><b style="font-size:1.1rem">${first?'Welcome to MathMap':'Your profile'}</b><button class="x" id="tclose">✕</button></div>
-  ${first&&!ME.logged_in&&ME.google_client_id?'<div class="mut" style="margin-top:12px">Sign in to keep your progress and use MathMap on any device.</div><div id="gbtn" style="margin-top:10px;display:flex;justify-content:center;min-height:44px"></div><div class="mut" style="text-align:center;margin:10px 0 0;font-size:.8rem">or continue as a guest</div>':''}
   <div class="mut" style="margin-top:12px">${first?'What should we call you? A nickname is fine.':'Nickname'}</div>
   <div class="cust"><input id="pfn" type="text" maxlength="24" placeholder="Nickname" value="${esc(S.pf.name)}" style="width:100%;text-align:left;padding:0 14px"></div>
   <div class="mut" style="margin-top:14px">Your level (optional)</div><div class="pills">${pills}</div>

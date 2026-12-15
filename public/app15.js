@@ -3,8 +3,8 @@
 const BANK=['sat','snbt'];
 const FL={easy:'#34d399',medium:'#60a5fa',hard:'#f87171'};
 const LBL={easy:'Easy',medium:'Medium',hard:'Hard'};
-const SUB={PK:['Pengetahuan Kuantitatif (PK)','Quantitative knowledge: calculation and problem solving. About 60 s per question.'],
-           PM:['Penalaran Matematika (PM)','Mathematical reasoning: real-life context problems. About 90 s per question.']};
+const SUB={PK:['Quantitative Knowledge (PK)','Calculation and problem solving. About 60 s per question. Questions are in Indonesian.'],
+           PM:['Mathematical Reasoning (PM)','Real-life context problems. About 90 s per question. Questions are in Indonesian.']};
 const MAXQ=30;
 let CFG={},X=null,EX=null,TM=null;
 const isBank=()=>S.goal==='test_prep'&&BANK.includes(S.exam);
@@ -64,12 +64,12 @@ function startTimer(){stopTimer();TM=setInterval(()=>{if(!EX){stopTimer();return
 function exScreen(){
   const q=EX.qs[EX.i],n=EX.qs.length,a=EX.ans[q.id];EX.q=Date.now();
   const letters='ABCDE';
-  show(`<div class="row"><button class="x" id="quit">✕</button><div class="mut">Question ${EX.i+1} of ${n}</div><span class="xtm" id="tm">${fmt((EX.deadline-Date.now())/1000)}</span></div><div class="prog"><i style="width:${(EX.i+1)/n*100}%"></i></div>
-  <div class="mut" style="margin:8px 0"><span class="xdot" style="background:${FL[q.level]}"></span>${LBL[q.level]} · about ${q.seconds} s${q.subtest?' · '+q.subtest:''} · ${esc(q.domain)}</div>
-  <div class="card"><div>${esc(q.stem)}</div>${q.math?'<div class="math" id="m"></div>':''}${q.figure?`<div class="xfig" role="img" aria-label="${esc(q.figure.alt)}">${q.figure.svg}</div>`:''}</div>`+
-  q.options.map((o,k)=>`<button class="card pick opt ${a===k?'on':''}" data-xa="${k}"><b>${letters[k]}</b><span class="t" id="o${k}"></span></button>`).join('')+
-  `<button class="card pick opt idk ${a===null?'on':''}" data-xa="-1"><b>?</b><span>I don't know</span></button>
-  <div class="bar"><button class="btn ghost" id="xprev" ${EX.i?'':'disabled'}>Back</button><button class="btn" id="xnext">${EX.i===n-1?'Review':'Next'}</button></div>`);
+  show(qhead(EX.i+1,'of '+n,q.level,`<span class="xtm" id="tm">${fmt((EX.deadline-Date.now())/1000)}</span>`)+`<div class="prog"><i style="width:${(EX.i+1)/n*100}%"></i></div>
+  <div class="meta mut">About ${q.seconds} s${q.subtest?' · '+q.subtest:''} · ${esc(q.domain)}</div>
+  <div class="qa"><section class="qpane"><div class="stem">${esc(q.stem)}</div>${q.math?'<div class="math" id="m"></div>':''}${q.figure?`<div class="xfig" role="img" aria-label="${esc(q.figure.alt)}">${q.figure.svg}</div>`:''}</section><section class="opts">`+
+  q.options.map((o,k)=>`<button class="opt ${a===k?'on':''}" data-xa="${k}"><b>${letters[k]}</b><span class="t" id="o${k}"></span></button>`).join('')+
+  `<button class="opt idk ${a===null?'on':''}" data-xa="-1"><b>?</b><span>I don't know</span></button></section></div>
+  <div class="bar"><button class="btn ghost" id="xprev" ${EX.i?'':'disabled'}>Back</button>${jumpBar(n,EX.i,'data-xj',k=>EX.ans[EX.qs[k].id]!==undefined)}<button class="btn" id="xnext">${EX.i===n-1?'Review':'Next'}</button></div>`);
   if(q.math)texLines(document.getElementById('m'),q.math);q.options.forEach((o,k)=>putOpt(document.getElementById('o'+k),o));
 }
 function exReview(){
@@ -98,7 +98,7 @@ const dn=k=>k;
 function exResult(r){
   const pct=r.total?Math.round(r.correct/r.total*100):0,wrong=r.total-r.correct-r.unsure;
   const lv=['easy','medium','hard'].filter(l=>r.by_level[l].total).map(l=>{const v=r.by_level[l];return `<div style="margin:8px 0"><div class="row"><span><span class="xdot" style="background:${FL[l]}"></span>${LBL[l]}</span><b>${v.correct}/${v.total}</b></div><div class="xbar"><i style="width:${v.correct/v.total*100}%;background:${FL[l]}"></i></div></div>`}).join('');
-  const dom=r.by_domain.map(v=>`<div style="margin:8px 0"><div class="row"><span>${esc(v.domain)}</span><b>${v.correct}/${v.total}</b></div><div class="xbar"><i style="width:${v.correct/v.total*100}%;background:#60a5fa"></i></div></div>`).join('');
+  const dom=r.by_domain.map(v=>`<div style="margin:8px 0"><div class="row"><span>${esc(v.domain)}</span><b>${v.correct}/${v.total}</b></div><div class="xbar"><i style="width:${v.correct/v.total*100}%;background:var(--g)"></i></div></div>`).join('');
   const mis=r.misconceptions.length?r.misconceptions.map(m=>`<div class="card"><div class="row"><b>${esc(m.label)}</b><span class="mut">×${m.count}</span></div><div style="margin-top:6px">Root cause to revisit: <span class="hl">${esc(m.root_display||m.root_concept)}</span></div></div>`).join(''):'<div class="card mut">No specific misconception pattern detected.</div>';
   const rev=r.review.map((q,i)=>{const ok=q.is_correct,L='ABCDE';return `<details class="card"><summary><span class="xdot" style="background:${FL[q.level]}"></span><b>Q${i+1}</b> ${ok?'Correct':q.chosen==null?"I don't know":'Not quite'}${q.seconds_used!=null?` · ${q.seconds_used}s / ${q.seconds_target}s`:''}</summary>
     <div style="margin-top:8px">${esc(q.stem)}</div><div class="math" id="xm${i}"></div>${q.figure?`<div class="xfig" role="img" aria-label="${esc(q.figure.alt)}">${q.figure.svg}</div>`:''}
