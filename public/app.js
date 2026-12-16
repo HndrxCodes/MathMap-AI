@@ -2,8 +2,8 @@
    supaya SID sudah ada sebelum kode lain berjalan. */
 const ME=(()=>{try{const x=new XMLHttpRequest();x.open('GET','/api/me',false);x.send();if(x.status===200)return JSON.parse(x.responseText)}catch(e){}return{student_id:'offline',logged_in:false,google_client_id:''}})();
 const SID=ME.student_id;
-const COL={strong:'#22d3ee',developing:'#fbbf24',needs_work:'#ff5c5c',untested:'#4a4a66'};
-const DC={ok:'#22d3ee',bad:'#ff5c5c',un:'#6b6b8a'};
+const COL={strong:'#1fc9b2',developing:'#fbbf24',needs_work:'#f33a6a',untested:'#4a4a66'};
+const DC={ok:'#1fc9b2',bad:'#f33a6a',un:'#6b6b8a'};
 const LBL={strong:'Strong',developing:'Developing',needs_work:'Needs work'};
 const app=document.getElementById('app');
 const $=s=>document.querySelector(s);
@@ -93,9 +93,10 @@ function reviewScreen(){
   `</div><div class="bar"><button class="btn ghost" id="prev">Back</button><button class="btn" id="submit">Submit</button></div>`);
 }
 
+const acc=(t,n,body,open)=>`<details class="card acc"${open?' open':''}><summary><span class="acct">${t}</span><span class="mut accn">${n}</span><svg class="qc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></summary><div class="accb">${body}</div></details>`;
 function donut(c,w,u,t){
   const R=46,C=2*Math.PI*R,g=(c===t||w===t||u===t)?0:5;let off=0;
-  const seg=(n,col)=>{if(!n)return'';const l=n/t*C,x=`<circle r="${R}" cx="60" cy="60" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${Math.max(l-g,.1)} ${C}" stroke-dashoffset="${-off-g/2}" transform="rotate(-90 60 60)"/>`;off+=l;return x};
+  const seg=(n,col)=>{if(!n)return'';const l=n/t*C,x=`<circle r="${R}" cx="60" cy="60" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${Math.max(l-g,.1)} ${C}" stroke-dashoffset="${-off-g/2}" transform="rotate(-90 60 60)" style="filter:drop-shadow(0 0 3px ${col}88)"/><circle r="${R+4.6}" cx="60" cy="60" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8" stroke-linecap="round" stroke-dasharray="${Math.max(l-g,.1)} ${C}" stroke-dashoffset="${-off-g/2}" transform="rotate(-90 60 60)"/>`;off+=l;return x};
   return `<svg class="donut" viewBox="0 0 120 120" role="img" aria-label="${c} correct, ${w} not quite, ${u} unsure, out of ${t}"><circle r="${R}" cx="60" cy="60" fill="none" stroke="#14141f" stroke-width="11"/>${seg(c,DC.ok)}${seg(w,DC.bad)}${seg(u,DC.un)}<text x="60" y="63" text-anchor="middle" fill="#eeeef8" font-size="24" font-weight="800">${c}/${t}</text><text x="60" y="79" text-anchor="middle" fill="#a2a2bd" font-size="9">correct</text></svg>`;
 }
 
@@ -115,8 +116,8 @@ function resultScreen(){
   show(`<h1>Your diagnostic</h1>
   <div class="rgrid"><aside class="rl"><div class="card hero">${donut(r.correct,wrong,r.unsure,r.total)}<div class="leg"><div><i style="background:${DC.ok}"></i>${r.correct} correct</div><div><i style="background:${DC.bad}"></i>${wrong} not quite</div><div><i style="background:${DC.un}"></i>${r.unsure} unsure</div></div></div>
   <div class="card nextc"><div class="mut">Next step</div><p class="nxt">${next}</p></div>${scan}<p class="mut fine2">A short check is a starting point. Practice sharpens the picture.</p></aside>
-  <div class="rr"><h2>${title}</h2><p class="mut">Tap a topic to open a short lesson.</p><div class="path">${path}</div>
-  <h2>Where mistakes come from</h2>${mis}<h2>Review your answers</h2>${rev}</div></div>
+  <div class="rr">${acc(title,`${r.path.length} topics`,`<p class="mut" style="margin:0 0 6px">Tap a topic to open a short lesson.</p><div class="path">${path}</div>`,true)}
+  ${acc('Where mistakes come from',r.misconceptions.length?`${r.misconceptions.length} patterns`:'None found',mis)}<h2>Review your answers</h2>${rev}</div></div>
   <div class="bar"><button class="btn ghost" id="menu">${S.fromHist?'Back to History':'Back to Menu'}</button>${r.start_concept?`<button class="btn" id="learn" data-pr="${esc(r.start_concept)}">Start practice</button>`:''}</div>`);
   r.review.forEach((q,i)=>{texLines($('#rm'+i),q.math);if(q.chosen!=null)tex($('#ra'+i),q.options[q.chosen]);tex($('#rc'+i),q.options[q.correct_index])});
   rich(app);
