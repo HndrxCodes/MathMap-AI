@@ -251,6 +251,41 @@ details.card .accb,details.card>summary~*{transform-origin:top}
 .radar .rl1{font-size:11.5px;fill:#cfcfe6;font-family:inherit}.radar .rl2{font-size:11px;fill:#3b9cff;font-weight:700;font-family:'JetBrains Mono',ui-monospace,monospace}
 @keyframes rdin{from{transform:scale(.05);opacity:0}to{transform:none;opacity:1}}@keyframes rdfade{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.radar .rsh,.radar .rdot{animation:none}.qc{transition:none}}
+
+/* 0020: zoom halus di halaman non-menu, font konten, Navigator, daftar topik */
+:root{--fc:'IBM Plex Sans','Plus Jakarta Sans',system-ui,sans-serif}
+.mut,.gd,.sd,.amsg,.nxt,.stem,.opt,.nvm.bot,p,.t,.tsearch input,.tempty p{font-family:var(--fc)}
+.katex .text,.katex .mathrm{font-family:var(--fc)}
+.nvm.bot{line-height:1.65}
+body{overflow-x:clip}
+.stem,.t,details.card p{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-block:2px;scrollbar-width:none}
+.stem::-webkit-scrollbar,.t::-webkit-scrollbar,details.card p::-webkit-scrollbar{display:none}
+details.card{min-width:0}
+.radar{overflow:visible}
+@media(max-width:700px){main:not(:has(.menu)):not(:has(.login))>:not(.bar){zoom:.92}}
+#nvfab{border:1.5px solid transparent;background:linear-gradient(#0e0c1c,#0e0c1c) padding-box,linear-gradient(135deg,var(--bl),var(--vi) 55%,var(--mg)) border-box;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 22px rgba(139,92,246,.22);transition:transform .18s cubic-bezier(.22,1,.36,1),opacity .18s ease}
+#nvfab .nvfi{background:linear-gradient(135deg,#4a74f5,#9a5be8);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+#nvfab.idle{transform:translateX(calc(100% + 14px - 26px));transition-duration:.34s}
+#nvfab.idle:active{transform:translateX(calc(100% + 14px - 26px)) scale(.97)}
+.tsearch{position:relative;display:flex;align-items:center;margin:4px 0 12px}
+.tsearch input{width:100%;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:var(--sf);color:var(--tx);padding:0 44px 0 42px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.tsearch input:focus{border-color:var(--bl);box-shadow:0 0 0 3px rgba(61,107,255,.25)}
+.tsearch input::-webkit-search-cancel-button{display:none}
+.tmag{position:absolute;left:14px;width:18px;height:18px;color:var(--mut);pointer-events:none}
+.tclr{position:absolute;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--mut);font-size:12px;opacity:0;pointer-events:none;transition:opacity .15s;cursor:pointer}.tclr.on{opacity:1;pointer-events:auto}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tgrid .tc{min-height:88px;padding:13px 14px;display:flex;flex-direction:column;gap:4px;text-align:left;margin:0}
+.tc b{font-size:.92rem;line-height:1.25}
+.tc .mut{font-size:.76rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+@media(max-width:699px){.tgrid .tc:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:700px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tgrid.empty{display:block}
+.tempty{padding:28px 8px;text-align:center;display:grid;gap:10px;justify-items:center}.tempty b{font-size:1.05rem}.tempty p{margin:0;max-width:36ch;font-size:.9rem}
+.tact{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px;margin-top:6px}
+.bar.tbar{transform:translateY(115%);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+.bar.tbar.on{transform:none;opacity:1;pointer-events:auto}
+.tnote{margin-top:14px}
+@media(prefers-reduced-motion:reduce){#nvfab,.bar.tbar{transition:none}}
 @media(prefers-reduced-motion:reduce){.prog i,.btn,.opt,.jb{transition:none}}
 `;
 document.head.appendChild(css);
@@ -296,6 +331,15 @@ document.addEventListener('click',e=>{
   an.onfinish=()=>{d._an=null;d.style.overflow='';d.style.boxSizing='';d.classList.remove('is-closing');if(!opening)d.open=false;kids.forEach(k=>k.getAnimations().forEach(x=>x.cancel()))};
   an.oncancel=()=>{d.style.overflow='';d.style.boxSizing=''};
 },true);
+
+// ---- Navigator: bersembunyi ke samping saat tidak ada scroll ----
+(()=>{let t;
+  const wake=()=>{const f=document.getElementById('nvfab');if(!f)return;f.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>{const g=document.getElementById('nvfab');if(g&&!g.matches(':hover,:focus-visible'))g.classList.add('idle')},1600)};
+  ['scroll','wheel','touchmove','keydown'].forEach(ev=>window.addEventListener(ev,wake,{passive:true,capture:true}));
+  document.addEventListener('pointerover',e=>{if(e.target.closest&&e.target.closest('#nvfab'))wake()},true);
+  document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#nvfab'))wake()},true);
+  setTimeout(wake,2500);
+})();
 
 // ---- Tombol Google: putih, selebar dan setinggi tombol tamu, di semua browser ----
 window.gsiButton=function(t){

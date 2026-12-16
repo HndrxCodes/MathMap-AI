@@ -25,7 +25,7 @@ const topicList=()=>{
   return list.map(([k,v])=>`<button class="card pick ${S.topics.includes(k)?'on':''}" data-t="${esc(k)}"><b>${esc(v.display)}</b><div class="mut">${esc(v.plain.replace(/\^2/g,'²'))}</div></button>`).join('')+(only?'<p class="mut">More topics are coming soon.</p>':'');
 };
 
-(()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap';document.head.appendChild(l);const s=document.createElement('style');s.textContent=`.hdr{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px;min-height:44px}
+(()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap';document.head.appendChild(l);const s=document.createElement('style');s.textContent=`.hdr{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px;min-height:44px}
 .brand{display:flex;align-items:center;gap:10px;user-select:none}
 .bico{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .bico svg{width:27px;height:27px;overflow:visible}
@@ -117,7 +117,7 @@ function resultScreen(){
   <div class="rgrid"><aside class="rl"><div class="card hero">${donut(r.correct,wrong,r.unsure,r.total)}<div class="leg"><div><i style="background:${DC.ok}"></i>${r.correct} correct</div><div><i style="background:${DC.bad}"></i>${wrong} not quite</div><div><i style="background:${DC.un}"></i>${r.unsure} unsure</div></div></div>
   <div class="card nextc"><div class="mut">Next step</div><p class="nxt">${next}</p></div>${scan}<p class="mut fine2">A short check is a starting point. Practice sharpens the picture.</p></aside>
   <div class="rr">${acc(title,`${r.path.length} topics`,`<p class="mut" style="margin:0 0 6px">Tap a topic to open a short lesson.</p><div class="path">${path}</div>`,true)}
-  ${acc('Where mistakes come from',r.misconceptions.length?`${r.misconceptions.length} patterns`:'None found',mis)}<h2>Review your answers</h2>${rev}</div></div>
+  ${acc('Where mistakes come from',r.misconceptions.length?`${r.misconceptions.length} pattern${r.misconceptions.length>1?'s':''}`:'None found',mis)}<h2>Review your answers</h2>${rev}</div></div>
   <div class="bar"><button class="btn ghost" id="menu">${S.fromHist?'Back to History':'Back to Menu'}</button>${r.start_concept?`<button class="btn" id="learn" data-pr="${esc(r.start_concept)}">Start practice</button>`:''}</div>`);
   r.review.forEach((q,i)=>{texLines($('#rm'+i),q.math);if(q.chosen!=null)tex($('#ra'+i),q.options[q.chosen]);tex($('#rc'+i),q.options[q.correct_index])});
   rich(app);

@@ -83,11 +83,11 @@ def _tpool(concept):
 
 # Fakta ujian dari sumber resmi; "covers" hanya keterampilan dasar yang ada di bank soal MathMap.
 EXAMS = {
-    "sat": {"name": "SAT Math", "facts": "Digital SAT · 44 questions · 70 minutes",
+    "sat": {"name": "SAT Math", "facts": "Question style follows the College Board Digital SAT.",
             "covers": ["Algebra", "Advanced Math", "Problem-solving & data analysis", "Geometry & trigonometry"],
             "gaps": ["Student-produced response (grid-in) questions"],
             "topics": ["Aljabar Dasar", "Faktorisasi", "Persamaan Kuadrat", "Fungsi"]},
-    "snbt": {"name": "SNBT Math (UTBK)", "facts": "UTBK-SNBT 2026 · Quantitative Knowledge 20 questions + Mathematical Reasoning 20 questions · questions are in Indonesian",
+    "snbt": {"name": "SNBT Math (UTBK)", "facts": "Question style follows published SNBT sample questions. Questions are in Indonesian.",
              "covers": ["Quantitative Knowledge (PK)", "Mathematical Reasoning (PM)"],
              "gaps": ["Complex multiple-choice and short-answer formats"],
              "topics": ["Aljabar Dasar", "Faktorisasi", "Persamaan Kuadrat", "Fungsi"]},

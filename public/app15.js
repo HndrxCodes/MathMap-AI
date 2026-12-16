@@ -107,12 +107,12 @@ function exResult(r){
     const poly=f=>doms.map((_,i)=>pt(i,f).map(n=>n.toFixed(1)).join(',')).join(' ');
     const vals=doms.map(v=>{const g=byD[v.domain],t=g.c+g.w+g.u;return {n:v.domain,c:g.c,t,f:t?g.c/t:0}});
     const lab=vals.map((v,i)=>{const [x,y]=pt(i,1.2),cs=Math.cos(-Math.PI/2+i*2*Math.PI/N),an=cs>.3?'start':cs<-.3?'end':'middle';
-      const w=v.n.split(' '),ls=[];let cur='';w.forEach(s=>{if((cur+' '+s).trim().length>15&&cur){ls.push(cur);cur=s}else cur=(cur+' '+s).trim()});ls.push(cur);
+      const w=v.n.split(' '),ls=[];let cur='';w.forEach(s=>{if((cur+' '+s).trim().length>13&&cur){ls.push(cur);cur=s}else cur=(cur+' '+s).trim()});ls.push(cur);
       const y0=y-(Math.sin(-Math.PI/2+i*2*Math.PI/N)<-.5?(ls.length)*13:Math.sin(-Math.PI/2+i*2*Math.PI/N)>.5?-6:ls.length*6.5)+8;
       return `<text x="${x.toFixed(1)}" y="${y0.toFixed(1)}" text-anchor="${an}" class="rl1">${ls.map((s,k)=>`<tspan x="${x.toFixed(1)}" dy="${k?13:0}">${esc(s)}</tspan>`).join('')}<tspan x="${x.toFixed(1)}" dy="14" class="rl2">${v.c}/${v.t}</tspan></text>`}).join('');
     const shape=vals.map((v,i)=>pt(i,Math.max(v.f,.04)).map(n=>n.toFixed(1)).join(',')).join(' ');
     const dots=vals.map((v,i)=>{const [x,y]=pt(i,Math.max(v.f,.04));return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" class="rdot"/>`}).join('');
-    return `<svg class="radar" viewBox="0 0 360 270" role="img" aria-label="Correct answers by area">${[.25,.5,.75,1].map(f=>`<polygon points="${poly(f)}" class="rg"/>`).join('')}${doms.map((_,i)=>{const [x,y]=pt(i,1);return `<line x1="${CX}" y1="${CY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="rg"/>`}).join('')}<polygon points="${shape}" class="rsh"/>${dots}${lab}</svg>`};
+    return `<svg class="radar" viewBox="-30 0 420 270" role="img" aria-label="Correct answers by area">${[.25,.5,.75,1].map(f=>`<polygon points="${poly(f)}" class="rg"/>`).join('')}${doms.map((_,i)=>{const [x,y]=pt(i,1);return `<line x1="${CX}" y1="${CY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="rg"/>`}).join('')}<polygon points="${shape}" class="rsh"/>${dots}${lab}</svg>`};
   const dom=doms.length>=3?radar():doms.map(v=>sbar(esc(v.domain),byD[v.domain])).join('');
   const isID=r.exam==='snbt';
   const mis0=r.misconceptions.length?r.misconceptions.map(m=>`<div class="card"><div class="row"><b>${esc(m.label)}</b><span class="mut">×${m.count}</span></div><div style="margin-top:6px">${isID?'Akar masalah yang perlu diulang':'Root cause to revisit'}: <span class="hl">${esc(isID?m.root_concept:(m.root_display||m.root_concept))}</span></div></div>`).join(''):`<div class="card mut">${isID?'Belum ada pola kesalahan khusus yang terdeteksi.':'No specific misconception pattern detected.'}</div>`;
@@ -125,7 +125,7 @@ function exResult(r){
   <p class="mut fine2">${pct}% correct</p>
   <div class="card"><b>Estimated ability</b><div class="mut" style="margin-top:4px">θ = ${r.ability.theta} ± ${r.ability.se} (${esc(r.ability.status)}). ${esc(r.ability.note)}</div></div></aside>
   <div class="rr"><h2>By difficulty</h2><div class="card">${lv}</div><h2>By area</h2><div class="card">${dom}</div>
-  ${acc(isID?'Pola kesalahan':'Mistake patterns',r.misconceptions.length?`${r.misconceptions.length} ${isID?'pola':'patterns'}`:(isID?'Belum ada':'None found'),mis0)}<h2>Review</h2>${rev}</div></div>
+  ${acc(isID?'Pola kesalahan':'Mistake patterns',r.misconceptions.length?`${r.misconceptions.length} ${isID?'pola':'pattern'+(r.misconceptions.length>1?'s':'')}`:(isID?'Belum ada':'None found'),mis0)}<h2>Review</h2>${rev}</div></div>
   <div class="bar"><button class="btn ghost" id="exmenu">Back to Menu</button><button class="btn" id="exagain">Practice again</button></div>`);
   r.review.forEach((q,i)=>{if(q.math)texLines(document.getElementById('xm'+i),q.math);if(q.chosen!=null)putOpt(document.getElementById('xa'+i),q.options[q.chosen]);putOpt(document.getElementById('xc'+i),q.options[q.correct_index])});
 }
