@@ -225,6 +225,7 @@ scan();
 const css=document.createElement('style');
 css.textContent=`
 .pov.low{padding:0 20px}
+button,.btn,.card.pick{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hsel .card.pick[data-h],.card.pick[data-h]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .x.hdel{color:#ff7497;border-color:rgba(243,58,106,.45);background:rgba(243,58,106,.08)}
 .x.hdel.on{background:rgba(243,58,106,.22)}
@@ -268,7 +269,7 @@ app.addEventListener('pointerdown',e=>{
   const x=e.clientX,y=e.clientY;lpHit=false;
   lp={x,y,t:setTimeout(()=>{lpHit=true;lp=null;mode(true);const i=+c.dataset.h;H.sel.add(i);c.classList.add('sel');bar();try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}},450)};
 },true);
-const lpEnd=()=>{if(lp){clearTimeout(lp.t);lp=null}};
+const lpEnd=()=>{if(lp){clearTimeout(lp.t);lp=null}if(lpHit)setTimeout(()=>{lpHit=false},350)};
 app.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>10)lpEnd()},true);
 ['pointerup','pointercancel','scroll'].forEach(n=>addEventListener(n,lpEnd,true));
 app.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.card.pick[data-h]'))e.preventDefault()});
