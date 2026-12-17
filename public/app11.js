@@ -40,7 +40,7 @@ app.onclick=function(e){
   const t=e.target&&e.target.closest?e.target.closest('button'):null;
   if(t){
     const d=t.dataset;
-    if(d.g==='test_prep'||d.g==='mastery'){S.goal=d.g;S.exam=null;S.topics=[];S.tq='';goalScreen();if(!S.plan)planModal();return}
+    if(d.g==='test_prep'||d.g==='mastery'){if(S.goal===d.g){S.goal=null;S.exam=null;S.topics=[];S.tq='';return goalScreen()}S.goal=d.g;S.exam=null;S.topics=[];S.tq='';goalScreen();if(!S.plan)planModal();return}
     if(d.e&&S.goal==='test_prep'){const x=S.exams[d.e];S.exam=d.e;S.tq='';S.topics=d.e==='school'?[]:((x&&x.topics)||[]).slice();goalScreen();return}
     if(d.t&&(S.goal==='mastery'||S.goal==='test_prep')&&document.getElementById('sback')){
       S.topics=S.goal==='test_prep'?(S.topics.includes(d.t)?S.topics.filter(x=>x!==d.t):[...S.topics,d.t]):[d.t];

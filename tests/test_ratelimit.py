@@ -231,3 +231,15 @@ def test_banyak_thread_bersamaan_tidak_melewati_batas(monkeypatch):
     with ThreadPoolExecutor(8) as ex:
         res = list(ex.map(one, range(40)))
     assert sum(res) == 7
+
+
+def test_tutor_memisahkan_followup_dan_menyebut_model(monkeypatch):
+    def fake(c, m, msgs, used=None):
+        if used is not None:
+            used.append("deepseek-ai/DeepSeek-V4-Pro")
+        return "Isi jawaban\n>> Contoh lain?\n>> Kenapa begitu?"
+    monkeypatch.setattr(B, "_tutor_call", fake)
+    r = _post_tutor("s9").json()
+    assert r["reply"] == "Isi jawaban"
+    assert r["followups"] == ["Contoh lain?", "Kenapa begitu?"]
+    assert "DeepSeek" in r["model"]

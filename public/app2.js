@@ -29,7 +29,7 @@ ov.onclick=async e=>{
   const d=t.dataset;
   try{
     if(t.id==='qno'||t.id==='tclose')return closeOv();
-    if(t.id==='qyes'){closeOv();return goalScreen()}
+    if(t.id==='qyes'){closeOv();return S.practice?practiceBack():goalScreen()}
     if(d.pm){S.tmp.m=+d.pm;ov.querySelectorAll('[data-pm]').forEach(x=>x.classList.toggle('on',+x.dataset.pm===S.tmp.m));return}
     if(d.pd){S.tmp.d=+d.pd;ov.querySelectorAll('[data-pd]').forEach(x=>x.classList.toggle('on',+x.dataset.pd===S.tmp.d));return}
     if(t.id==='pok'){t.disabled=true;const first=!S.plan;S.plan={minutes:S.tmp.m,days:S.tmp.d,day:first?1:S.plan.day};
@@ -46,7 +46,7 @@ ov.onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='tin'){const v=e.target.value
 app.onclick=async e=>{
   const L=e.target.closest('[data-l]');if(L)return lessonSheet(L.dataset.l);const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   try{
-    if(d.g){S.goal=d.g;S.exam=null;S.topics=[];goalScreen();if(!S.plan)planModal();return}
+    if(d.g){if(S.goal===d.g){S.goal=null;S.exam=null;S.topics=[];return goalScreen()}S.goal=d.g;S.exam=null;S.topics=[];goalScreen();if(!S.plan)planModal();return}
     if(t.id==='flame')return planModal();
     if(t.id==='quit')return quitModal();
     if(d.ask!==undefined)return tutorSheet('question',S.res.review[+d.ask]);
@@ -72,7 +72,7 @@ app.onclick=async e=>{
     if(t.id==='histbtn')return historyScreen();
     if(t.id==='hback')return goalScreen();
     if(t.id==='pgo')return testScreen();
-    if(t.id==='pback'){if(S.fromHist){S.fromHist=false;return historyScreen()}return goalScreen()}
+    if(t.id==='pback')return practiceBack();
     if(d.pr)return startPractice(d.pr);
     if(d.pask!==undefined)return tutorSheet('question',S.pres.review[+d.pask]);
     if(d.h!==undefined){const h=S.hist[+d.h];

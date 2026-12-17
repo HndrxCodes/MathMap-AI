@@ -100,7 +100,7 @@ function nvInline(s){
 const nvCells=l=>l.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim());
 function nvFmt(t){
   let out='',gap=false;
-  const L=fixMath(t).split('\n');
+  const L=fixMath(t).replace(/\$\$\s*([\s\S]+?)\s*\$\$/g,(m,x)=>'$$'+x.replace(/\s*\n\s*/g,' ')+'$$').split('\n');
   for(let i=0;i<L.length;i++){
     const l=L[i].trim();
     if(!l){if(!gap)out+='<div class="nvgap"></div>';gap=true;continue}
@@ -113,7 +113,8 @@ function nvFmt(t){
       i=j-1;continue;
     }
     let m=l.match(/^TL;?DR:?\s*(.*)$/i);
-    if(m){out+=`<div class="nvtl"><span class="nvtlb">TL;DR</span><span>${nvInline(m[1])}</span></div>`;continue}
+    if(m){out+=`<div class="nvtl"><span>${nvInline(m[1])}</span></div>`;continue}
+    if(/^\$\$[\s\S]+\$\$$/.test(l)){out+=`<div class="nvmath">${esc(l)}</div>`;continue}
     m=l.match(/^#{1,6}\s+(.*)$/);
     if(m){out+=`<div class="nvp"><b>${nvInline(m[1])}</b></div>`;continue}
     m=l.match(/^(\d+)[.)]\s+(.*)$/);
@@ -153,7 +154,7 @@ function nvHead(){
   const cur=N.chats.find(c=>c.id===N.cid),sub=cur&&cur.title&&cur.title!=='New chat'?cur.title:'Plans your next step from your own data';
   el.innerHTML=`<div class="nvrow"><button class="hbtn" data-nvback="1" aria-label="Exit Navigator">${ICO.back}</button><button class="hbtn" id="nvlist" aria-label="Chat list">${ICO.list}</button><div class="nvtt"><div class="nvt">${NAV}</div><div class="nvs">${esc(sub)}</div></div><button class="hbtn nvmore" id="nvmore" aria-haspopup="menu" aria-label="Chat options">${MORE}</button></div>`;nvLayout();
 }
-const nvModel=m=>/nemotron/i.test(m||'')?'NVIDIA Nemotron':String(m||'').split('/').pop();
+const nvModel=m=>/nemotron/i.test(m||'')?'NVIDIA Nemotron':/deepseek/i.test(m||'')?'DeepSeek V4 Pro':String(m||'').split('/').pop();
 function nvBot(m,i,last,busy){
   if(m.pending)return `<div class="nvm bot"><span class="mut">Checking your results</span><span class="nvdots"><i></i><i></i><i></i></span></div>`;
   if(m.error){
