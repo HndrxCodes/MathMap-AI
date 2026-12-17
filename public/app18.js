@@ -7,7 +7,7 @@ css.textContent=`
 .nvtl{display:block}
 .sheet.tut .msgs{padding:4px 0 8px}
 .sheet.tut .nvm.bot{margin:14px 0 4px}
-.sheet.tut .msg.me{font-family:var(--fc);font-size:16px;line-height:1.55;letter-spacing:.012em;border-radius:18px 18px 5px 18px;padding:10px 14px;margin:12px 0 6px;max-width:88%}
+.sheet.tut .msg.me{font-family:var(--fc);font-size:16px;line-height:1.55;letter-spacing:.012em;border-radius:18px 18px 5px 18px;padding:10px 14px;margin:12px 0 6px auto;max-width:88%;width:fit-content}
 .tbar{display:flex;align-items:flex-end;gap:10px;padding-top:10px}
 .tbar #tin{flex:1;min-width:0;min-height:44px;border:1px solid #26263a;border-radius:22px;background:#0f0f18;color:#e8ebf7;font:inherit;font-family:var(--fc);font-size:16px;padding:10px 16px;outline:none}
 .tbar #tin::placeholder{color:#7b7b98}
@@ -99,7 +99,6 @@ ov.addEventListener('click',async e=>{
   }
 },true);
 })();
-/* END app18.js */
 (()=>{
 /* Halaman sebelumnya, pulihkan halaman saat refresh */
 const RK='mm_route',SK='mm_sel';
@@ -196,5 +195,26 @@ document.addEventListener('toggle',e=>{
   const b=d.querySelector('.accb');if(!b)return;
   stagger(b.querySelectorAll('.path>*,.card,.lm'),50);
 },true);
+})();
+
+(()=>{
+/* Donut: ring terisi menyapu searah jarum jam, angka naik dari 0 */
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TOTAL=1100;
+function run(d){
+  if(d.dataset.an)return;d.dataset.an='1';if(reduce||!d.animate)return;
+  const C=2*Math.PI*46;
+  d.querySelectorAll('circle[stroke-dasharray]').forEach(c=>{
+    const fin=c.getAttribute('stroke-dasharray'),l=parseFloat(fin),off=-parseFloat(c.getAttribute('stroke-dashoffset')||0);
+    if(!(l>0))return;
+    c.animate([{strokeDasharray:'0.01 '+C,opacity:0},{strokeDasharray:'0.01 '+C,opacity:1,offset:.001},{strokeDasharray:fin,opacity:1}],{duration:Math.max(160,l/C*TOTAL),delay:Math.max(0,off/C*TOTAL),easing:'linear',fill:'backwards'});
+  });
+  const t=d.querySelector('text');
+  if(t){const m=/^(\d+)\/(\d+)$/.exec(t.textContent||'');if(m){const n=+m[1],tot=m[2],t0=performance.now();
+    const tick=now=>{const k=Math.min(1,(now-t0)/TOTAL);t.textContent=Math.round(n*k)+'/'+tot;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
+}
+const scan=()=>document.querySelectorAll('.donut:not([data-an])').forEach(run);
+new MutationObserver(scan).observe(document.getElementById('app'),{childList:true,subtree:true});
+scan();
 })();
 /* END app18.js */

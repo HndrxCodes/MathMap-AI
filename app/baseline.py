@@ -869,7 +869,7 @@ def _who(student_id):
 
 def _tutor_call(clients, model, msgs, used=None):
     fb = getattr(clients, "ORCHESTRATOR_MODEL", None)
-    for m in [model] + ([fb] if fb and fb != model else []):
+    for m in [model, model] + ([fb] if fb and fb != model else []):
         try:
             r = clients.nebius_client.chat.completions.create(model=m, messages=msgs)
             t = _re.sub(r"<think>.*?</think>", "", r.choices[0].message.content or "", flags=_re.S).strip()
