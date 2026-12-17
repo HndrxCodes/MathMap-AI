@@ -200,18 +200,19 @@ document.addEventListener('toggle',e=>{
 (()=>{
 /* Donut: ring terisi menyapu searah jarum jam, angka naik dari 0 */
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-const TOTAL=1100;
+const TOTAL=1200;
 function run(d){
   if(d.dataset.an)return;d.dataset.an='1';if(reduce||!d.animate)return;
-  const C=2*Math.PI*46;
-  d.querySelectorAll('circle[stroke-dasharray]').forEach(c=>{
-    const fin=c.getAttribute('stroke-dasharray'),l=parseFloat(fin),off=-parseFloat(c.getAttribute('stroke-dashoffset')||0);
-    if(!(l>0))return;
-    c.animate([{strokeDasharray:'0.01 '+C,opacity:0},{strokeDasharray:'0.01 '+C,opacity:1,offset:.001},{strokeDasharray:fin,opacity:1}],{duration:Math.max(160,l/C*TOTAL),delay:Math.max(0,off/C*TOTAL),easing:'linear',fill:'backwards'});
+  const C=2*Math.PI*46,cs=[...d.querySelectorAll('circle[stroke-dasharray]')];
+  cs.forEach(c=>{
+    const fin=c.getAttribute('stroke-dasharray'),f=c.style.filter;
+    if(f)c.style.filter='none';
+    const a=c.animate([{strokeDasharray:'0.01 '+C,opacity:0},{opacity:1,offset:.1},{strokeDasharray:fin,opacity:1}],{duration:TOTAL,easing:'cubic-bezier(.25,.1,.25,1)',fill:'backwards'});
+    a.onfinish=()=>{if(f)c.style.filter=f};
   });
   const t=d.querySelector('text');
   if(t){const m=/^(\d+)\/(\d+)$/.exec(t.textContent||'');if(m){const n=+m[1],tot=m[2],t0=performance.now();
-    const tick=now=>{const k=Math.min(1,(now-t0)/TOTAL);t.textContent=Math.round(n*k)+'/'+tot;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
+    const tick=now=>{const k=Math.min(1,(now-t0)/TOTAL),e=1-Math.pow(1-k,3);t.textContent=Math.round(n*e)+'/'+tot;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
 }
 const scan=()=>document.querySelectorAll('.donut:not([data-an])').forEach(run);
 new MutationObserver(scan).observe(document.getElementById('app'),{childList:true,subtree:true});
