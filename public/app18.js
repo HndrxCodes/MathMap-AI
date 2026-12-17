@@ -224,7 +224,7 @@ scan();
 /* Hapus riwayat: ikon trash -> pilih -> konfirmasi */
 const css=document.createElement('style');
 css.textContent=`
-.pov.low{padding:20vh 20px 0}
+.pov.low{padding:0 20px}
 .hsel .card.pick[data-h],.card.pick[data-h]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .x.hdel{color:#ff7497;border-color:rgba(243,58,106,.45);background:rgba(243,58,106,.08)}
 .x.hdel.on{background:rgba(243,58,106,.22)}
