@@ -12,7 +12,7 @@ const pend=[];
 const tex=(el,s,d)=>{if(!el)return;if(window.katex){try{katex.render(s,el,{displayMode:!!d,throwOnError:false})}catch(e){el.textContent=s}}else{el.textContent=s;pend.push([el,s,d])}};
 const rich=el=>window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],throwOnError:false});
 window.flush=()=>{while(pend.length){const p=pend.shift();tex(p[0],p[1],p[2])}rich(app)};
-const show=h=>{app.innerHTML=h;scrollTo(0,0)};
+let _ls=null;const show=h=>{const m=/<div class="stem">([\s\S]*?)<\/div>/.exec(h),k=m?m[1]:null,y=window.scrollY,same=k!==null&&k===_ls;_ls=k;app.innerHTML=h;scrollTo(0,same?y:0)};
 async function api(p,b){const r=await fetch('/api'+p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});if(r.status===401||r.status===403){try{if(!sessionStorage.mm_rl){sessionStorage.mm_rl='1';location.reload()}}catch(e){}}if(!r.ok)throw new Error('HTTP '+r.status);try{sessionStorage.removeItem('mm_rl')}catch(e){}return r.json()}
 let S={goal:null,exam:null,topics:[],plan:null,ready:[],concepts:{},exams:{},review:false};
 

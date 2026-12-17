@@ -224,6 +224,8 @@ scan();
 /* Hapus riwayat: ikon trash -> pilih -> konfirmasi */
 const css=document.createElement('style');
 css.textContent=`
+.pov.low{padding:20vh 20px 0}
+.hsel .card.pick[data-h],.card.pick[data-h]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .x.hdel{color:#ff7497;border-color:rgba(243,58,106,.45);background:rgba(243,58,106,.08)}
 .x.hdel.on{background:rgba(243,58,106,.22)}
 .x.hdel svg{width:18px;height:18px}
@@ -260,7 +262,18 @@ function mode(on){
   app.querySelectorAll('.card.pick[data-h]').forEach(c=>c.classList.remove('sel'));
   bar();
 }
+let lp=null,lpHit=false;
+app.addEventListener('pointerdown',e=>{
+  const c=e.target.closest&&e.target.closest('.card.pick[data-h]');if(!c||H.mode)return;
+  const x=e.clientX,y=e.clientY;lpHit=false;
+  lp={x,y,t:setTimeout(()=>{lpHit=true;lp=null;mode(true);const i=+c.dataset.h;H.sel.add(i);c.classList.add('sel');bar();try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}},450)};
+},true);
+const lpEnd=()=>{if(lp){clearTimeout(lp.t);lp=null}};
+app.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>10)lpEnd()},true);
+['pointerup','pointercancel','scroll'].forEach(n=>addEventListener(n,lpEnd,true));
+app.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.card.pick[data-h]'))e.preventDefault()});
 app.addEventListener('click',e=>{
+  if(lpHit){lpHit=false;e.stopImmediatePropagation();e.preventDefault();return}
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='hdel'){e.stopImmediatePropagation();return mode(!H.mode)}
   if(H.mode&&b.dataset.h!==undefined){
@@ -275,7 +288,7 @@ app.addEventListener('click',e=>{
   if(b.id==='hrm'){
     e.stopImmediatePropagation();const n=H.sel.size;if(!n)return;
     const all=n===S.hist.length;
-    ov.innerHTML=`<div class="pov still" id="pbk"><div class="pcard"><b style="font-size:1.1rem">${all?'Remove all history?':'Remove '+n+(n>1?' tests':' test')+'?'}</b><p class="mut" style="margin:10px 0 18px">They disappear from your history. Your progress and topic levels stay.</p><div class="acts" style="margin:0"><button class="btn ghost" id="hcfno">Cancel</button><button class="btn danger solid" id="hcfyes">Remove</button></div></div></div>`;return;
+    ov.innerHTML=`<div class="pov still low" id="pbk"><div class="pcard"><b style="font-size:1.1rem">${all?'Remove all history?':'Remove '+n+(n>1?' tests':' test')+'?'}</b><p class="mut" style="margin:10px 0 18px">They disappear from your history. Your progress and topic levels stay.</p><div class="acts" style="margin:0"><button class="btn ghost" id="hcfno">Cancel</button><button class="btn danger solid" id="hcfyes">Remove</button></div></div></div>`;return;
   }
 },true);
 ov.addEventListener('click',async e=>{
