@@ -700,6 +700,30 @@ def history_session(session_id: str, request: Request):
     return res
 
 
+class HistDelReq(BaseModel):
+    student_id: str
+    session_ids: list[str] = []
+    all: bool = False
+
+
+@router.post("/history/delete")
+def history_delete(req: HistDelReq, request: Request):
+    """Hapus riwayat (sebagian atau semua). Hanya baris riwayat; skor penguasaan tidak berubah."""
+    must_own(request, req.student_id)
+    sid = req.student_id[:64]
+    cur = conn.cursor()
+    n = 0
+    if req.all:
+        cur.execute("DELETE FROM baseline_sessions WHERE student_id IN (?,?)", (sid, sid + _PS))
+        n = max(cur.rowcount or 0, 0)
+    else:
+        for x in req.session_ids[:100]:
+            cur.execute("DELETE FROM baseline_sessions WHERE session_id=? AND student_id IN (?,?)", (str(x)[:64], sid, sid + _PS))
+            n += max(cur.rowcount or 0, 0)
+    conn.commit()
+    return {"ok": True, "deleted": n}
+
+
 @router.get("/history/{student_id}")
 def history(student_id: str):
     cur = conn.cursor()

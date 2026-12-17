@@ -182,7 +182,8 @@ addEventListener('input',()=>{lastInput=Date.now()},true);
 const app=document.getElementById('app');
 new MutationObserver(()=>{
   const h=app.querySelector('h1,.nvtop,.top');
-  const sig=(h?h.textContent:'')+'|'+(app.firstElementChild?app.firstElementChild.className:'');
+  const st=app.querySelector('.stem');
+  const sig=st?'Q|'+st.textContent:(h?h.textContent:'')+'|'+(app.firstElementChild?app.firstElementChild.className:'');
   if(sig!==lastSig&&!reduce){lastSig=sig;[...app.children].filter(x=>!x.matches('.bar,.nvtop,style,script')).forEach(x=>x.classList.add('pg'))}
   const cards=app.querySelectorAll('.card.pick,.tc');
   const cs=[...cards].map(x=>x.textContent).join('~');
@@ -217,5 +218,79 @@ function run(d){
 const scan=()=>document.querySelectorAll('.donut:not([data-an])').forEach(run);
 new MutationObserver(scan).observe(document.getElementById('app'),{childList:true,subtree:true});
 scan();
+})();
+
+(()=>{
+/* Hapus riwayat: ikon trash -> pilih -> konfirmasi */
+const css=document.createElement('style');
+css.textContent=`
+.x.hdel{color:#ff7497;border-color:rgba(243,58,106,.45);background:rgba(243,58,106,.08)}
+.x.hdel.on{background:rgba(243,58,106,.22)}
+.x.hdel svg{width:18px;height:18px}
+.hsel .card.pick[data-h]{position:relative;padding-left:52px}
+.hsel .card.pick[data-h]::before{content:"";position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:2px solid #4a4a66;box-sizing:border-box;transition:background .15s,border-color .15s}
+.hsel .card.pick[data-h].sel{border-color:rgba(243,58,106,.55)}
+.hsel .card.pick[data-h].sel::before{border-color:#f33a6a;background:#f33a6a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+`;
+document.head.appendChild(css);
+const TR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>';
+const H={mode:false,sel:new Set()};
+const root=()=>document.getElementById('hback')&&document.getElementById('hback').closest('.row').parentElement;
+const _h=window.historyScreen;
+window.historyScreen=async function(){
+  H.mode=false;H.sel=new Set();
+  const r=await _h.apply(this,arguments);
+  const row=document.getElementById('hback');
+  if(row){const sp=row.parentElement.lastElementChild;
+    if(S.hist&&S.hist.length&&sp&&sp.tagName==='SPAN')sp.outerHTML=`<button class="x hdel" id="hdel" aria-label="Delete history">${TR}</button>`}
+  return r;
+};
+function bar(){
+  let b=document.getElementById('hbar');
+  if(!H.mode){if(b)b.remove();return}
+  if(!b){b=document.createElement('div');b.className='bar';b.id='hbar';b.innerHTML='<button class="btn ghost" id="hall"></button><button class="btn danger solid" id="hrm" disabled></button>';app.appendChild(b)}
+  const all=S.hist.length&&H.sel.size===S.hist.length;
+  b.querySelector('#hall').textContent=all?'Clear selection':'Select all';
+  const r=b.querySelector('#hrm');r.disabled=!H.sel.size;r.textContent=H.sel.size?`Delete (${H.sel.size})`:'Delete';
+}
+function mode(on){
+  H.mode=on;H.sel=new Set();
+  const r=root();if(r)r.classList.toggle('hsel',on);
+  const b=document.getElementById('hdel');if(b)b.classList.toggle('on',on);
+  app.querySelectorAll('.card.pick[data-h]').forEach(c=>c.classList.remove('sel'));
+  bar();
+}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='hdel'){e.stopImmediatePropagation();return mode(!H.mode)}
+  if(H.mode&&b.dataset.h!==undefined){
+    e.stopImmediatePropagation();const i=+b.dataset.h;
+    if(H.sel.has(i)){H.sel.delete(i);b.classList.remove('sel')}else{H.sel.add(i);b.classList.add('sel')}
+    return bar();
+  }
+  if(b.id==='hall'){
+    e.stopImmediatePropagation();const all=H.sel.size===S.hist.length;H.sel=new Set(all?[]:S.hist.map((_,i)=>i));
+    app.querySelectorAll('.card.pick[data-h]').forEach(c=>c.classList.toggle('sel',H.sel.has(+c.dataset.h)));return bar();
+  }
+  if(b.id==='hrm'){
+    e.stopImmediatePropagation();const n=H.sel.size;if(!n)return;
+    const all=n===S.hist.length;
+    ov.innerHTML=`<div class="pov still" id="pbk"><div class="pcard"><b style="font-size:1.1rem">${all?'Remove all history?':'Remove '+n+(n>1?' tests':' test')+'?'}</b><p class="mut" style="margin:10px 0 18px">They disappear from your history. Your progress and topic levels stay.</p><div class="acts" style="margin:0"><button class="btn ghost" id="hcfno">Cancel</button><button class="btn danger solid" id="hcfyes">Remove</button></div></div></div>`;return;
+  }
+},true);
+ov.addEventListener('click',async e=>{
+  const b=e.target.closest&&e.target.closest('button');if(!b)return;
+  if(b.id==='hcfno'){e.stopImmediatePropagation();return closeOv()}
+  if(b.id==='hcfyes'){
+    e.stopImmediatePropagation();b.disabled=true;
+    const ids=[...H.sel].map(i=>S.hist[i]&&S.hist[i].session_id).filter(Boolean),all=H.sel.size===S.hist.length;
+    try{
+      await api('/history/delete',all?{student_id:SID,all:true}:{student_id:SID,session_ids:ids});
+      try{ids.forEach(x=>{localStorage.removeItem('mm_ans_'+x);localStorage.removeItem('mm_q_'+x)})}catch(x){}
+      try{const r=await api('/baseline/result/'+SID);S.res=r&&r.total?r:null}catch(x){}
+      closeOv();return window.historyScreen();
+    }catch(err){b.disabled=false;alert('Could not remove. Please try again.')}
+  }
+},true);
 })();
 /* END app18.js */

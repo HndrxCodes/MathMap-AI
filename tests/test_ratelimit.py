@@ -243,3 +243,20 @@ def test_tutor_memisahkan_followup_dan_menyebut_model(monkeypatch):
     assert r["reply"] == "Isi jawaban"
     assert r["followups"] == ["Contoh lain?", "Kenapa begitu?"]
     assert "DeepSeek" in r["model"]
+
+
+def test_history_delete_hanya_milik_sendiri():
+    sid = _as("hd1")
+    other = _as("hd2")
+    cur = B.conn.cursor()
+    for s_, o in (("h-a", sid), ("h-b", sid), ("h-c", other)):
+        cur.execute("INSERT INTO baseline_sessions (session_id, student_id, plan) VALUES (?,?,?)", (s_, o, "{}"))
+    B.conn.commit()
+    _as("hd1")
+    r = client.post("/api/history/delete", json={"student_id": sid, "session_ids": ["h-a", "h-c"]})
+    assert r.status_code == 200 and r.json()["deleted"] == 1
+    cur.execute("SELECT session_id FROM baseline_sessions WHERE session_id LIKE 'h-%' ORDER BY session_id")
+    assert [x[0] for x in cur.fetchall()] == ["h-b", "h-c"]
+    r = client.post("/api/history/delete", json={"student_id": other})
+    assert r.status_code in (401, 403, 404)
+    assert client.post("/api/history/delete", json={"student_id": sid, "all": True}).json()["deleted"] == 1
