@@ -96,11 +96,18 @@ function mistakesHtml(k){
   if(!ms.length)return '';
   return '<div class="mut" style="margin-top:14px">From your test</div>'+ms.map(m=>`<div class="card"><b>${esc(m.label)}</b> <span class="mut">×${m.count}</span><div class="mut">${esc(m.description)}</div></div>`).join('');
 }
+const LI={x:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',v:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
+function lessonView(d){
+  const P=esc,dm=x=>'$$'+x+'$$';
+  const ex=(d.examples||[]).map(e=>`<div class="lex">${e.tag?`<span class="ltag">${P(e.tag)}</span>`:''}<div class="lq">${P(dm(e.q))}</div><ol class="lsteps">${e.steps.map((t,i)=>`<li><span class="ln">${i+1}</span><span class="lt">${P(t)}</span></li>`).join('')}</ol><div class="lans"><span>Answer</span><div>${P(dm(e.ans))}</div></div></div>`).join('');
+  const ms=(d.mistakes||[]).map(m=>`<div class="lm"><div class="lb"><i class="lbi">${LI.x}</i><span>${P(m.bad)}</span></div><div class="lg"><i class="lgi">${LI.v}</i><span>${P(m.good)}</span></div></div>`).join('');
+  return `<div class="les"><h3 class="lh">Core idea</h3><p class="lead">${P(d.idea)}</p><ul class="lrules">${(d.rules||[]).map(r=>`<li><span>${P(r)}</span></li>`).join('')}</ul><h3 class="lh">Worked example</h3>${ex}<h3 class="lh">Common mistakes</h3>${ms}</div>`;
+}
 async function lessonSheet(k){
-  ov.innerHTML=`<div class="ov"><div class="sheet tall"><div class="row"><b>${esc(cdisp(k))}</b><button class="x" id="tclose">✕</button></div><div id="lbody" class="msgs"><div class="mut">Preparing your lesson…</div></div><div id="lfoot"></div></div></div>`;
+  ov.innerHTML=`<div class="ov"><div class="sheet tall"><div class="row"><b>${esc(cdisp(k))}</b><button class="x" id="tclose" aria-label="Close">✕</button></div><div id="lbody" class="msgs"><div class="mut">Preparing your lesson…</div></div><div id="lfoot"></div></div></div>`;
   let r;try{r=await api('/lesson/'+encodeURIComponent(k))}catch(e){r={}}
   const b=document.getElementById('lbody');if(!b)return;
-  b.innerHTML=(r.lesson?md(fixMath(r.lesson)):'<div class="mut">Sorry, this lesson could not be loaded. Please try again.</div>')+mistakesHtml(k);
+  b.innerHTML=(r.data?lessonView(r.data):r.lesson?md(fixMath(r.lesson)):'<div class="mut">Sorry, this lesson could not be loaded. Please try again.</div>')+mistakesHtml(k);
   rich(b);
   const f=document.getElementById('lfoot');
   if(f&&r.lesson)f.innerHTML=`<button class="btn" style="width:100%;margin-top:10px" data-pr="${esc(k)}">Practice this topic</button>`;

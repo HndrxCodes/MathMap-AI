@@ -262,11 +262,8 @@ body{overflow-x:clip}
 .stem::-webkit-scrollbar,.t::-webkit-scrollbar,details.card p::-webkit-scrollbar{display:none}
 details.card{min-width:0}
 .radar{overflow:visible}
-@media(max-width:700px){main:not(:has(.menu)):not(:has(.login))>:not(.bar){zoom:.92}}
 #nvfab{border:1.5px solid transparent;background:linear-gradient(#0e0c1c,#0e0c1c) padding-box,linear-gradient(135deg,var(--bl),var(--vi) 55%,var(--mg)) border-box;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 22px rgba(139,92,246,.22);transition:transform .18s cubic-bezier(.22,1,.36,1),opacity .18s ease}
 #nvfab .nvfi{background:linear-gradient(135deg,#4a74f5,#9a5be8);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
-#nvfab.idle{transform:translateX(calc(100% + 14px - 26px));transition-duration:.34s}
-#nvfab.idle:active{transform:translateX(calc(100% + 14px - 26px)) scale(.97)}
 .tsearch{position:relative;display:flex;align-items:center;margin:4px 0 12px}
 .tsearch input{width:100%;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:var(--sf);color:var(--tx);padding:0 44px 0 42px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
 .tsearch input:focus{border-color:var(--bl);box-shadow:0 0 0 3px rgba(61,107,255,.25)}
@@ -285,6 +282,55 @@ details.card{min-width:0}
 .bar.tbar{transform:translateY(115%);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .25s ease}
 .bar.tbar.on{transform:none;opacity:1;pointer-events:auto}
 .tnote{margin-top:14px}
+
+/* 0021: font dasar IBM Plex, tombol lebih kecil, zoom juga di menu, Navigator, materi */
+:root{--fh:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+body,summary,textarea,input{font-family:var(--fc)}
+h1,h2,h3,button,.btn,.bname,.hbtn,.pill,.chip,.nvt,.gtt,.acct,.card.pick>b,.tc b,.stp,.row>b,.pcard b,.lh{font-family:var(--fh)}
+.opt,.opt .t,.nvfq{font-family:var(--fc)}
+.opt b{font-family:'JetBrains Mono',ui-monospace,monospace}
+@media(max-width:700px){
+ main:not(:has(.login))>:not(.bar){zoom:.92}
+ .btn{min-height:44px;padding:0 18px;font-size:.92rem;border-radius:12px}
+ .bar:not(.nvbar){gap:8px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+ .acts .btn{min-height:42px;font-size:.86rem}
+ .send .btn{min-height:40px}
+ .bsub{font-size:9.5px}
+ .amsg{font-size:.78rem}.stp{font-size:.7rem}
+ .gd{font-size:14px}.rec{font-size:11.5px}.tag{font-size:12px}.flag.rv{font-size:11.5px}
+}
+@media(min-width:900px){main:has(#pgo) .bar .btn:last-child{flex:1 1 auto;margin-left:0;min-width:0}main:has(#pgo) .bar .btn.ghost{flex:0 0 168px}}
+#nvfab{transform:translate3d(var(--nx,0px),0,0);will-change:transform;transition:opacity .2s ease}
+#nvfab:active{transform:translate3d(var(--nx,0px),0,0) scale(.96)}
+#nvfab.off{transform:translate3d(var(--nx,0px),10px,0)}
+body:not(:has(.bar)) #nvfab{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+
+/* materi */
+.les{font-family:var(--fc);font-size:15.5px;line-height:1.65;letter-spacing:.005em;padding-bottom:6px}
+.les .katex{font-size:1.06em}
+.lh{display:flex;align-items:center;gap:9px;margin:26px 0 12px;font-size:1rem;font-weight:700;color:#fff}
+.lh:first-child{margin-top:6px}
+.lh::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--bl),var(--mg))}
+.lead{margin:0 0 16px;font-size:1.06rem;line-height:1.6;color:#f3f3fc}
+.lrules{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.lrules li{display:flex;gap:13px;align-items:flex-start}
+.lrules li::before{content:"";flex:none;width:7px;height:7px;margin-top:.62em;border-radius:50%;background:linear-gradient(135deg,var(--bl),var(--mg))}
+.lrules li span{min-width:0;overflow-wrap:anywhere}
+.lex{margin:0 0 14px;padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.02)}
+.ltag{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:99px;border:1px solid rgba(139,92,246,.5);color:#c4b5fd;font:500 11px 'JetBrains Mono',ui-monospace,monospace}
+.lq{overflow-x:auto;padding:2px 0 6px;font-size:1.08em}
+.lq .katex-display,.lans .katex-display{margin:.35em 0}
+.lsteps{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:14px}
+.lsteps li{display:flex;gap:12px;align-items:flex-start}
+.ln{flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px 'JetBrains Mono',ui-monospace,monospace;background:linear-gradient(135deg,var(--bl),var(--mg))}
+.lt{min-width:0;overflow-wrap:anywhere}
+.lans{margin-top:16px;padding:10px 14px 4px;border-radius:14px;background:rgba(31,201,178,.08);border:1px solid rgba(31,201,178,.35);overflow-x:auto}
+.lans>span{font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:#5be6d2}
+.lm{display:grid;gap:10px;margin:0 0 12px;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.09)}
+.lb,.lg{display:flex;gap:11px;align-items:flex-start}
+.lb>span,.lg>span{min-width:0;overflow-wrap:anywhere}
+.lbi,.lgi{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.lbi{background:rgba(243,58,106,.16);color:#ff7497}.lgi{background:rgba(31,201,178,.16);color:#1fc9b2}
 @media(prefers-reduced-motion:reduce){#nvfab,.bar.tbar{transition:none}}
 @media(prefers-reduced-motion:reduce){.prog i,.btn,.opt,.jb{transition:none}}
 `;
@@ -310,35 +356,82 @@ ov.addEventListener('click',e=>{
 });
 
 // ---- Dropdown halus untuk semua details.card ----
+// Setiap ketukan: ukur tinggi yang tampak sekarang, batalkan SEMUA animasi yang masih jalan, lalu animasikan ke keadaan
+// tujuan yang baru. Animasi isi memakai fill 'backwards' (buka) / 'forwards' (tutup) dan selalu dibatalkan di akhir,
+// jadi isi tidak pernah tertinggal transparan walau diketuk berkali-kali dengan cepat.
 document.addEventListener('click',e=>{
   const sm=e.target.closest('details.card>summary');if(!sm)return;
   e.preventDefault();
   const d=sm.parentElement,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(d._an){d._an.cancel();d._an=null}
-  const opening=!d.open||d.classList.contains('is-closing');
-  d.classList.remove('is-closing');
-  if(red){d.open=opening;d.classList.toggle('is-open',opening);return}
-  d.style.overflow='hidden';d.style.boxSizing='border-box';
+  const want=!(d._tgt!==undefined?d._tgt:d.open);
   const h0=d.offsetHeight;
-  if(opening){d.open=true;d.classList.add('is-open')}else{d.classList.remove('is-open');d.classList.add('is-closing')}
+  d.getAnimations({subtree:true}).forEach(a=>a.cancel());
+  d._an=null;d._tgt=want;
+  d.classList.remove('is-closing');d.classList.toggle('is-open',want);
+  d.style.overflow='';d.style.height='';
+  if(red){d.open=want;d._tgt=undefined;return}
+  d.style.overflow='hidden';
   let h1;
-  if(opening){h1=d.scrollHeight>d.offsetHeight?d.scrollHeight:d.offsetHeight;d.style.height='auto';h1=d.offsetHeight;d.style.height=''}
-  else{d.open=false;h1=d.offsetHeight;d.open=true}
+  if(want){d.open=true;h1=d.offsetHeight}
+  else{d.open=false;h1=d.offsetHeight;d.open=true;d.classList.add('is-closing')}
   const kids=[...d.children].filter(c=>c!==sm);
-  kids.forEach(k=>k.animate(opening?[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}]:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-6px)'}],{duration:opening?420:220,delay:opening?90:0,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'}));
-  const an=d.animate([{height:h0+'px'},{height:h1+'px'}],{duration:opening?460:340,easing:'cubic-bezier(.22,1,.36,1)'});
+  kids.forEach(k=>k.animate(want?[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}]:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-6px)'}],{duration:want?420:220,delay:want?90:0,easing:'cubic-bezier(.22,1,.36,1)',fill:want?'backwards':'forwards'}));
+  const an=d.animate([{height:h0+'px'},{height:h1+'px'}],{duration:want?460:340,easing:'cubic-bezier(.22,1,.36,1)'});
   d._an=an;
-  an.onfinish=()=>{d._an=null;d.style.overflow='';d.style.boxSizing='';d.classList.remove('is-closing');if(!opening)d.open=false;kids.forEach(k=>k.getAnimations().forEach(x=>x.cancel()))};
-  an.oncancel=()=>{d.style.overflow='';d.style.boxSizing=''};
+  an.onfinish=()=>{
+    if(d._an!==an)return;
+    d._an=null;d._tgt=undefined;
+    d.getAnimations({subtree:true}).forEach(a=>a.cancel());
+    d.style.overflow='';d.style.height='';d.classList.remove('is-closing');d.open=want;
+  };
 },true);
 
-// ---- Navigator: bersembunyi ke samping saat tidak ada scroll ----
-(()=>{let t;
-  const wake=()=>{const f=document.getElementById('nvfab');if(!f)return;f.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>{const g=document.getElementById('nvfab');if(g&&!g.matches(':hover,:focus-visible'))g.classList.add('idle')},1600)};
-  ['scroll','wheel','touchmove','keydown'].forEach(ev=>window.addEventListener(ev,wake,{passive:true,capture:true}));
-  document.addEventListener('pointerover',e=>{if(e.target.closest&&e.target.closest('#nvfab'))wake()},true);
-  document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#nvfab'))wake()},true);
-  setTimeout(wake,2500);
+// ---- Navigator: ditarik masuk oleh scroll, menyingkir pelan saat scroll berhenti ----
+// Posisi p (0 = hanya ujungnya yang mengintip, 1 = penuh). Setiap piksel scroll menambah p sebesar 1/REACH, jadi
+// scroll sejauh REACH px menarik Navigator penuh ke layar. Setelah scroll berhenti EXIT_DELAY ms, p turun ke 0
+// selama EXIT_MS ms dengan kurva ease-in-out (tanpa sentakan). Di menu utama Navigator diam di tempat.
+(()=>{
+  const REACH=110,EXIT_DELAY=160,EXIT_MS=520,PEEK=26,FIRST=2500;
+  const red=matchMedia('(prefers-reduced-motion:reduce)');
+  let cur=1,target=1,raf=0,idle=0,exit=null,lastY=scrollY,W=0,over=false,wasMenu=null;
+  const fab=()=>document.getElementById('nvfab');
+  const onMenu=()=>!!(window.app||document.getElementById('app')).querySelector('.menu');
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const apply=()=>{const f=fab();if(!f)return;if(!W)W=f.offsetWidth+14-PEEK;f.style.setProperty('--nx',((1-cur)*W).toFixed(1)+'px')};
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+  function loop(now){
+    raf=0;
+    if(exit){
+      const t=Math.min(1,(now-exit.t0)/EXIT_MS);cur=exit.from*(1-ease(t));target=cur;apply();
+      if(t<1)kick();else exit=null;return;
+    }
+    const d=target-cur;cur=Math.abs(d)<.003?target:cur+d*.3;apply();
+    if(cur!==target)kick();
+  }
+  function startExit(){
+    idle=0;if(over||onMenu())return;
+    if(red.matches){cur=target=0;apply();return}
+    exit={from:cur,t0:performance.now()};kick();
+  }
+  const later=ms=>{clearTimeout(idle);idle=setTimeout(startExit,ms)};
+  function sync(){
+    const f=fab();if(!f)return;W=f.offsetWidth+14-PEEK;
+    const m=onMenu();
+    if(m){clearTimeout(idle);exit=null;cur=target=1;apply();wasMenu=true;return}
+    if(wasMenu!==false){wasMenu=false;cur=target=1;apply();later(FIRST)}
+  }
+  window.addEventListener('scroll',()=>{
+    const y=scrollY,dy=Math.abs(y-lastY);lastY=y;
+    if(!dy||onMenu()||!fab()||fab().classList.contains('off'))return;
+    exit=null;target=Math.min(1,Math.max(target,cur)+dy/REACH);
+    if(red.matches)target=1;
+    kick();if(!over)later(EXIT_DELAY);
+  },{passive:true});
+  document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&e.target.closest&&e.target.closest('#nvfab')){over=true;clearTimeout(idle);exit=null;target=1;kick()}},true);
+  document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&e.target.closest&&e.target.closest('#nvfab')){over=false;later(700)}},true);
+  new MutationObserver(()=>{requestAnimationFrame(sync)}).observe(document.getElementById('app'),{childList:true});
+  window.addEventListener('resize',()=>{W=0;apply()});
+  setTimeout(sync,0);
 })();
 
 // ---- Tombol Google: putih, selebar dan setinggi tombol tamu, di semua browser ----

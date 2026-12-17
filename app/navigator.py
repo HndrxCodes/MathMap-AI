@@ -179,7 +179,14 @@ TOOLS = [
 IMPL = {"get_progress": t_progress, "check_readiness": t_readiness, "build_session_plan": t_plan,
         "get_history": t_history, "get_lesson": t_lesson, "propose_practice": t_practice}
 
-SYS = """Format rules (always follow): write plain text. Never use # headings or horizontal rules. Use **bold** only for topic names and key numbers. Use numbered lines for steps and lines starting with "- " for lists. Never use single asterisks. Do not predict score changes or percentages. Only mention features, data and numbers that the tools returned; the app has no error log.
+SYS = """Format rules (always follow): write plain text with light markdown. Never use # headings or horizontal rules. Use **bold** only for topic names and key numbers. Use numbered lines for steps and lines starting with "- " for lists. Never use single asterisks. Do not predict score changes or percentages. Only mention features, data and numbers that the tools returned; the app has no error log.
+
+Answer shape (always follow):
+1. The first line starts with "TL;DR:" and gives the direct answer in one sentence.
+2. Then the details as short bullets or numbered steps.
+3. When you compare two or more things (topics, options, plans), use a small markdown table: a header row, a separator row, at most 4 rows and 3 columns.
+4. Finish with one short sentence that invites a next step, for example a quick practice on the topic you recommended.
+5. After that, add up to 2 lines that start with ">> " holding short follow-up questions the student might ask next. Write them in the student's voice, under 8 words each, plain text.
 
 You are MathMap Navigator, the planning guide inside a math diagnosis app. You decide which tools to call, then turn their results into a short, concrete next step.
 RULES
@@ -190,7 +197,32 @@ RULES
 - Do not solve math problems or explain one specific question: tell the student to open that question in their review and tap "Ask the tutor about this".
 - If has_data is false, tell the student to take the "Find my root cause" test first.
 - Use topic display names: Integer Operations, Basic Algebra, Factoring, Functions, Quadratic Equations, Limits.
-STYLE: English, warm, under 110 words, at most 3 short steps, math as $...$, no emojis, no headings."""
+STYLE: English, warm, under 130 words before the ">>" lines, at most 4 short steps, math as $...$, no emojis."""
+
+
+_FU = re.compile(r"^[ \t]*>>[ \t]*(.+?)[ \t]*$", re.M)
+
+
+def split_followups(text):
+    """Pisahkan baris ">> pertanyaan lanjutan" dari jawaban. Mengembalikan (teks bersih, daftar)."""
+    text = text or ""
+    fu = []
+    for m in _FU.finditer(text):
+        q = re.sub(r"[*_`]", "", m.group(1)).strip(" -")[:70]
+        if len(q) > 3 and q not in fu:
+            fu.append(q)
+    clean = re.sub(r"\n{3,}", "\n\n", _FU.sub("", text)).strip()
+    return clean, fu[:3]
+
+
+def fallback_followups(actions):
+    """Dipakai kalau model tidak menulis baris ">>": pertanyaan lanjutan dari tombol yang dibuat alat."""
+    for a in actions or []:
+        c = a.get("concept")
+        if c:
+            d = _disp(c)
+            return [f"Why start with {d}?", f"Practice {d} now"]
+    return ["Plan my study session", "How have I improved?"]
 
 
 def _clean(t):
@@ -256,7 +288,9 @@ def navigator_chat(req: NavReq, request: Request):
     out = _run(req.student_id[:64], req.message, req.history)
     if not out:
         return {"reply": "The navigator is unavailable right now. Please try again in a moment.",
-                "trace": [], "actions": []}
+                "trace": [], "actions": [], "error": "unavailable"}
     text, trace, A, model = out
-    return {"reply": text, "trace": trace, "actions": A, "model": model}
+    text, fups = split_followups(text)
+    return {"reply": text, "trace": trace, "actions": A, "model": model,
+            "followups": fups or fallback_followups(A)}
 # END navigator.py

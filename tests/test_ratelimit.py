@@ -188,6 +188,7 @@ def test_endpoint_navigator_chat_dibatasi(monkeypatch):
 
 def test_endpoint_lesson_hanya_dibatasi_saat_perlu_membuat(monkeypatch, tmp_path):
     monkeypatch.setattr(B, "_SEED", {})  # tanpa pelajaran bawaan
+    monkeypatch.setattr(B, "_AUTHORED", {})
     cur = B.conn.cursor()
     cur.execute("DELETE FROM lessons")
     B.conn.commit()

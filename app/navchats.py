@@ -7,18 +7,20 @@ from app.db import conn
 from app.ratelimit import guard
 
 router = APIRouter(prefix="/api", dependencies=[Depends(owner)])
-MAX_CHATS, MAX_MSGS = 3, 60
+MAX_CHATS, MAX_MSGS = 15, 60
 
 
 class Ref(BaseModel):
     student_id: str
     chat_id: str = ""
+    pinned: bool = False
 
 
 class SendReq(BaseModel):
     student_id: str
     chat_id: str
     message: str
+    regen: bool = False
 
 
 def _row(sid, cid):
@@ -30,9 +32,10 @@ def _row(sid, cid):
 @router.get("/nav/chats/{student_id}")
 def chats(student_id: str):
     cur = conn.cursor()
-    cur.execute("SELECT chat_id, title, updated_at FROM nav_chats WHERE student_id=? "
+    cur.execute("SELECT chat_id, title, updated_at, pinned FROM nav_chats WHERE student_id=? "
                 "ORDER BY created_at ASC, rowid ASC", (student_id[:64],))
-    return [{"id": a, "title": b or "New chat", "updated": N.B._ts(c)} for a, b, c in cur.fetchall()]
+    return [{"id": a, "title": b or "New chat", "updated": N.B._ts(c), "pinned": bool(p)}
+            for a, b, c, p in cur.fetchall()]
 
 
 @router.get("/nav/chat/{chat_id}")
@@ -53,6 +56,15 @@ def new_chat(req: Ref):
                 (cid, sid, "New chat", "[]"))
     conn.commit()
     return {"chat_id": cid}
+
+
+@router.post("/nav/pin")
+def pin_chat(req: Ref):
+    cur = conn.cursor()
+    cur.execute("UPDATE nav_chats SET pinned=? WHERE chat_id=? AND student_id=?",
+                (1 if req.pinned else 0, req.chat_id, req.student_id[:64]))
+    conn.commit()
+    return {"ok": True, "pinned": bool(req.pinned)}
 
 
 @router.post("/nav/clear")
@@ -91,20 +103,26 @@ def send(req: SendReq, request: Request):
     if blocked:
         return blocked
     msgs = json.loads(row[0] or "[]")
+    message = req.message
+    if req.regen and len(msgs) >= 2 and msgs[-1].get("role") == "bot" and msgs[-2].get("role") == "me":
+        message = msgs[-2].get("text", "") or req.message  # ulangi pertanyaan terakhir, ganti jawaban lamanya
+        msgs = msgs[:-2]
     hist = [{"role": "user" if m.get("role") == "me" else "assistant", "content": m.get("text", "")}
             for m in msgs if m.get("role") in ("me", "bot")]
-    out = N._run(sid, req.message, hist)
+    out = N._run(sid, message, hist)
     if not out:
         return {"reply": "The navigator is unavailable right now. Please try again in a moment.",
-                "trace": [], "actions": []}
+                "trace": [], "actions": [], "error": "unavailable"}
     text, trace, A, model = out
-    msgs += [{"role": "me", "text": req.message[:600]},
-             {"role": "bot", "text": text, "trace": trace, "actions": A, "model": model}]
+    text, fups = N.split_followups(text)
+    fups = fups or N.fallback_followups(A)
+    msgs += [{"role": "me", "text": message[:600]},
+             {"role": "bot", "text": text, "trace": trace, "actions": A, "model": model, "followups": fups}]
     msgs = msgs[-MAX_MSGS:]
-    title = row[1] if row[1] and row[1] != "New chat" else req.message.strip()[:28]
+    title = row[1] if row[1] and row[1] != "New chat" else message.strip()[:28]
     cur = conn.cursor()
     cur.execute("UPDATE nav_chats SET messages=?, title=?, updated_at=CURRENT_TIMESTAMP "
                 "WHERE chat_id=? AND student_id=?", (json.dumps(msgs, ensure_ascii=False), title, req.chat_id, sid))
     conn.commit()
-    return {"reply": text, "trace": trace, "actions": A, "model": model, "title": title}
+    return {"reply": text, "trace": trace, "actions": A, "model": model, "title": title, "followups": fups}
 # END navchats.py

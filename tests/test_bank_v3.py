@@ -173,6 +173,7 @@ def test_practice_for_new_concept_prefers_unseen_and_mistakes():
 def test_new_concept_has_lesson_route(monkeypatch):
     monkeypatch.setattr(B, "_make_lesson", lambda concept, info: "L" * 100)
     monkeypatch.setattr(B, "_SEED", {})
+    monkeypatch.setattr(B, "_AUTHORED", {})
     assert c.get("/api/lesson/Eksponen dan Akar").json()["lesson"] == "L" * 100
 
 

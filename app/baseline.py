@@ -757,7 +757,31 @@ Write in English, 180-230 words in total. Use exactly these three bold labels, e
 **Worked example**
 **Common mistakes**
 Rules: write math as $...$ only (never backslash-parenthesis or backslash-bracket delimiters); keep every formula on a single line; no tables, no # headings, no emojis. Worked example: one concrete problem solved in short numbered steps. Common mistakes: two short bullets starting with "- ". Be mathematically precise. If the topic mixes algebra and trigonometry, cover both."""
+_AUTHORED=None
+def _authored():
+    global _AUTHORED
+    if _AUTHORED is None:
+        try:
+            _AUTHORED=_json.load(open(_os.path.join(_HERE,'lessons_v2.json'),encoding='utf-8'))
+        except Exception:
+            _AUTHORED={}
+    return _AUTHORED
+def _lesson_flat(d):
+    """Teks biasa dari pelajaran terstruktur (untuk Navigator dan klien lama)."""
+    out=["**Core idea**",d.get("idea",""),""]
+    out+=["- "+r for r in d.get("rules",[])]
+    out+=["","**Worked example**"]
+    for e in d.get("examples",[]):
+        out.append(("%s: "%e["tag"] if e.get("tag") else "")+"$"+e.get("q","")+"$")
+        out+=["%d. %s"%(i+1,t) for i,t in enumerate(e.get("steps",[]))]
+        out.append("Answer: $"+e.get("ans","")+"$")
+    out+=["","**Common mistakes**"]
+    out+=["- Wrong: %s. Right: %s."%(m["bad"],m["good"]) for m in d.get("mistakes",[])]
+    return "\n".join(out)
 def _lesson_get(concept):
+    a=_authored().get(concept)
+    if a:
+        return _lesson_flat(a)
     cur=conn.cursor()
     cur.execute("SELECT body FROM lessons WHERE concept=?",(concept,))
     r=cur.fetchone()
@@ -794,6 +818,9 @@ def lesson(concept: str, request: Request):
     cj=_concepts()
     if concept not in cj:
         return {"lesson":"","error":"unknown concept"}
+    a=_authored().get(concept)
+    if a:
+        return {"lesson":_lesson_flat(a),"data":a}
     text=_lesson_get(concept)
     if not text:
         blocked=guard(request,"",1)  # hanya saat pelajaran harus dibuat oleh LLM

@@ -79,7 +79,7 @@ def test_profile_reset_and_nav_chats():
     c.post("/api/profile", json={"student_id": s, "name": "Budi", "level": "high"})
     assert c.get(f"/api/profile/{s}").json() == {"name": "Budi", "level": "high"}
     ids = []
-    for _ in range(3):
+    for _ in range(15):
         ids.append(c.post("/api/nav/new", json={"student_id": s}).json()["chat_id"])
     assert c.post("/api/nav/new", json={"student_id": s}).json() == {"error": "limit"}
     assert [x["id"] for x in c.get(f"/api/nav/chats/{s}").json()] == ids  # urutan dibuat
@@ -106,6 +106,7 @@ def test_lesson_seed_and_db_cache(monkeypatch):
     cur.execute("DELETE FROM lessons WHERE concept=?", ("Limit",))
     db.conn.commit()
     monkeypatch.setattr(B, "_SEED", {})  # tanpa seed: harus dibuat lalu disimpan di database
+    monkeypatch.setattr(B, "_AUTHORED", {})
     assert c.get("/api/lesson/Limit").json()["lesson"] == "L" * 100
     monkeypatch.setattr(B, "_make_lesson", lambda *a: 1 / 0)
     assert c.get("/api/lesson/Limit").json()["lesson"] == "L" * 100  # kali ini dari database
@@ -130,3 +131,41 @@ def test_navigator_tools_read_database():
                      (N.t_practice, {"concept": "Faktorisasi"})):
         out = fn(s, [], args)
         assert isinstance(out, dict) and "error" not in out, (fn.__name__, out)
+
+
+def test_nav_pin_flag_and_regen(monkeypatch):
+    from app import navigator as N
+    s = sid()
+    a = c.post("/api/nav/new", json={"student_id": s}).json()["chat_id"]
+    b = c.post("/api/nav/new", json={"student_id": s}).json()["chat_id"]
+    assert [x["pinned"] for x in c.get(f"/api/nav/chats/{s}").json()] == [False, False]
+    c.post("/api/nav/pin", json={"student_id": s, "chat_id": b, "pinned": True})
+    assert [x["pinned"] for x in c.get(f"/api/nav/chats/{s}").json()] == [False, True]
+    c.post("/api/nav/pin", json={"student_id": s, "chat_id": b, "pinned": False})
+    assert [x["pinned"] for x in c.get(f"/api/nav/chats/{s}").json()] == [False, False]
+    calls = []
+
+    def fake(sid_, msg, hist):
+        calls.append((msg, len(hist)))
+        return ("TL;DR: ok\n\n- one\n>> Why this first?\n>> Plan 10 minutes", [], [], "m")
+    monkeypatch.setattr(N, "_run", fake)
+    r = c.post("/api/navigator/send", json={"student_id": s, "chat_id": a, "message": "hello"}).json()
+    assert r["reply"] == "TL;DR: ok\n\n- one" and r["followups"] == ["Why this first?", "Plan 10 minutes"]
+    r2 = c.post("/api/navigator/send", json={"student_id": s, "chat_id": a, "message": "ignored", "regen": True}).json()
+    assert calls[-1] == ("hello", 0)  # pertanyaan terakhir diulang, jawaban lama dibuang
+    msgs = c.get(f"/api/nav/chat/{a}", params={"student_id": s}).json()["messages"]
+    assert [m["role"] for m in msgs] == ["me", "bot"] and msgs[0]["text"] == "hello"
+    monkeypatch.setattr(N, "_run", lambda *x: None)
+    r3 = c.post("/api/navigator/send", json={"student_id": s, "chat_id": a, "message": "again"}).json()
+    assert r3["error"] == "unavailable"
+    assert len(c.get(f"/api/nav/chat/{a}", params={"student_id": s}).json()["messages"]) == 2  # gagal: tidak disimpan
+
+
+def test_authored_lessons_cover_every_concept():
+    from app import baseline as B
+    au = B._authored()
+    assert set(au) == set(B._concepts())
+    for k, d in au.items():
+        assert d["idea"] and d["rules"] and d["examples"] and d["mistakes"], k
+        assert c.get(f"/api/lesson/{k}").json()["data"] == d
+        assert "**Worked example**" in c.get(f"/api/lesson/{k}").json()["lesson"]

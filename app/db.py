@@ -45,7 +45,8 @@ _SQLITE_SCHEMA = [
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, submitted_at TIMESTAMP)""",
     """CREATE TABLE IF NOT EXISTS nav_chats (
         chat_id TEXT PRIMARY KEY, student_id TEXT, title TEXT, messages TEXT,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)""",
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        pinned INTEGER DEFAULT 0)""",
     """CREATE TABLE IF NOT EXISTS lessons (
         concept TEXT PRIMARY KEY, body TEXT NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)""",
     """CREATE TABLE IF NOT EXISTS rate_counters (
@@ -57,7 +58,7 @@ _SQLITE_SCHEMA = [
 
 _SQLITE_ADD = [("students", "level TEXT"), ("attempt_log", "soal_id TEXT"), ("goals", "goal_type TEXT"),
                ("goals", "study_minutes INTEGER"), ("goals", "exam TEXT"), ("goals", "study_days INTEGER"),
-               ("goals", "plan_start TEXT"), ("accounts", "picture TEXT")]
+               ("goals", "plan_start TEXT"), ("accounts", "picture TEXT"), ("nav_chats", "pinned INTEGER DEFAULT 0")]
 
 # Di Postgres kolom waktu dibuat TEXT "YYYY-MM-DD HH:MM:SS" (UTC) agar hasilnya persis
 # sama dengan SQLite; kode aplikasi (mis. _ts) tidak perlu diubah.
@@ -94,6 +95,7 @@ _PG_SCHEMA = [
         account_id TEXT PRIMARY KEY, google_sub TEXT UNIQUE, email TEXT, name TEXT,
         created_at TEXT DEFAULT ({_NOW}), picture TEXT)""",
     "ALTER TABLE accounts ADD COLUMN IF NOT EXISTS picture TEXT",
+    "ALTER TABLE nav_chats ADD COLUMN IF NOT EXISTS pinned INTEGER DEFAULT 0",
 ]
 
 # ---------------------------------------------------------------- penerjemah SQL (SQLite -> Postgres)

@@ -25,7 +25,7 @@ const topicList=()=>{
   return list.map(([k,v])=>`<button class="card pick ${S.topics.includes(k)?'on':''}" data-t="${esc(k)}"><b>${esc(v.display)}</b><div class="mut">${esc(v.plain.replace(/\^2/g,'²'))}</div></button>`).join('')+(only?'<p class="mut">More topics are coming soon.</p>':'');
 };
 
-(()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap';document.head.appendChild(l);const s=document.createElement('style');s.textContent=`.hdr{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px;min-height:44px}
+(()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap';document.head.appendChild(l);const s=document.createElement('style');s.textContent=`.hdr{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px;min-height:44px}
 .brand{display:flex;align-items:center;gap:10px;user-select:none}
 .bico{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .bico svg{width:27px;height:27px;overflow:visible}

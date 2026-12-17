@@ -1,0 +1,553 @@
+{
+ "Operasi Bilangan Bulat": {
+  "idea": "The signs decide which way you move on the number line and whether a product is positive or negative.",
+  "rules": [
+   "Adding a negative moves left: $5 + (-3) = 2$.",
+   "Subtracting a negative is the same as adding: $5 - (-3) = 5 + 3 = 8$.",
+   "Multiply or divide: same signs give $+$, different signs give $-$.",
+   "Multiplication and division come before addition and subtraction."
+  ],
+  "examples": [
+   {
+    "tag": "",
+    "q": "-15 \\div 3 + 4 \\times (-2)",
+    "steps": [
+     "Divide first: $-15 \\div 3 = -5$ (different signs, so negative).",
+     "Multiply: $4 \\times (-2) = -8$.",
+     "Add: $-5 + (-8) = -13$."
+    ],
+    "ans": "-13"
+   }
+  ],
+  "mistakes": [
+   {
+    "bad": "$5 - (-3) = 2$",
+    "good": "$5 - (-3) = 5 + 3 = 8$"
+   },
+   {
+    "bad": "$2 + 3 \\times (-4) = 5 \\times (-4) = -20$",
+    "good": "Multiply first: $2 + (-12) = -10$"
+   }
+  ]
+ },
+ "Aljabar Dasar": {
+  "idea": "Keep the equation balanced: whatever you do to one side, do to the other.",
+  "rules": [
+   "Combine like terms only: $3x + 2x = 5x$, but $3x + 2$ stays as it is.",
+   "Undo operations in reverse order: add or subtract first, then multiply or divide.",
+   "A minus sign before brackets flips every sign inside: $-(x - 2) = -x + 2$.",
+   "Check your answer by putting it back into the original equation."
+  ],
+  "examples": [
+   {
+    "tag": "",
+    "q": "4x + 1 - 2x + 5 = 0",
+    "steps": [
+     "Combine like terms: $4x - 2x = 2x$ and $1 + 5 = 6$, so $2x + 6 = 0$.",
+     "Subtract $6$ from both sides: $2x = -6$.",
+     "Divide both sides by $2$: $x = -3$.",
+     "Check: $4(-3) + 1 - 2(-3) + 5 = -12 + 1 + 6 + 5 = 0$."
+    ],
+    "ans": "x = -3"
+   }
+  ],
+  "mistakes": [
+   {
+    "bad": "$-(x - 2) = -x - 2$",
+    "good": "$-(x - 2) = -x + 2$"
+   },
+   {
+    "bad": "$3x + 2 = 5x$",
+    "good": "$3x$ and $2$ are not like terms, so $3x + 2$ cannot be combined"
+   }
+  ]
+ },
+ "Faktorisasi": {
+  "idea": "Factoring undoes expanding: it turns a sum into a product.",
+  "rules": [
+   "Take out the common factor first: $6x^2 + 9x = 3x(2x + 3)$.",
+   "For $x^2 + bx + c$, find two numbers with product $c$ and sum $b$.",
+   "Difference of squares: $a^2 - b^2 = (a - b)(a + b)$.",
+   "Check by expanding the brackets."
+  ],
+  "examples": [
+   {
+    "tag": "",
+    "q": "x^2 + x - 12",
+    "steps": [
+     "We need two numbers with product $-12$ and sum $1$.",
+     "Try the pairs of $-12$: $-3$ and $4$ give product $-12$ and sum $1$.",
+     "So the factors are $(x - 3)(x + 4)$.",
+     "Check: $(x - 3)(x + 4) = x^2 + 4x - 3x - 12 = x^2 + x - 12$."
+    ],
+    "ans": "(x - 3)(x + 4)"
+   }
+  ],
+  "mistakes": [
+   {
+    "bad": "$x^2 - 2x - 8 = (x - 4)(x - 2)$",
+    "good": "Product $-8$ and sum $-2$ are $-4$ and $2$, so $(x - 4)(x + 2)$"
+   },
+   {
+    "bad": "$x^2 + 9 = (x + 3)(x - 3)$",
+    "good": "$(x + 3)(x - 3) = x^2 - 9$. A sum of squares like $x^2 + 9$ does not factor"
+   }
+  ]
+ },
+ "Persamaan Kuadrat": {
+  "idea": "Move everything to one side so it equals $0$, then factor or use the quadratic formula.",
+  "rules": [
+   "Standard form: $ax^2 + bx + c = 0$.",
+   "If $(x - p)(x - q) = 0$, then $x = p$ or $x = q$.",
+   "The formula always works: $x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$.",
+   "The discriminant $b^2 - 4ac$: positive gives two solutions, zero gives one, negative gives none (real)."
+  ],
+  "examples": [
+   {
+    "tag": "By factoring",
+    "q": "x^2 - 5x + 6 = 0",
+    "steps": [
+     "Find two numbers with product $6$ and sum $-5$: $-2$ and $-3$.",
+     "Factor: $(x - 2)(x - 3) = 0$.",
+     "Set each factor to zero: $x = 2$ or $x = 3$."
+    ],
+    "ans": "x = 2 \\text{ or } x = 3"
+   },
+   {
+    "tag": "With the formula",
+    "q": "2x^2 + 3x - 2 = 0",
+    "steps": [
+     "Read off $a = 2$, $b = 3$, $c = -2$.",
+     "Discriminant: $b^2 - 4ac = 9 + 16 = 25$.",
+     "$x = \\dfrac{-3 \\pm 5}{4}$, so $x = \\dfrac{1}{2}$ or $x = -2$."
+    ],
+    "ans": "x = \\dfrac{1}{2} \\text{ or } x = -2"
+   }
+  ],
+  "mistakes": [
+   {
+    "bad": "Factoring $x^2 - 5x = -6$ straight away",
+    "good": "First write $x^2 - 5x + 6 = 0$"
+   },
+   {
+    "bad": "For $b = -5$, $-b = -5$",
+    "good": "$-b = -(-5) = 5$"
+   }
+  ]
+ },
+ "Fungsi": {
+  "idea": "A function is a rule: every input gives exactly one output.",
+  "rules": [
+   "$f(4)$ means: replace every $x$ in the rule with $4$.",
+   "$(f + g)(x) = f(x) + g(x)$.",
+   "$(f \\circ g)(x) = f(g(x))$: apply $g$ first, then $f$.",
+   "The domain is every input the rule allows: no division by $0$, no square root of a negative number."
+  ],
+  "examples": [
+   {
+    "tag": "",
+    "q": "f(x) = 2x + 3,\\quad g(x) = x^2",
+    "steps": [
+     "$f(4) = 2(4) + 3 = 11$.",
+     "$(f \\circ g)(3)$: first $g(3) = 9$, then $f(9) = 2(9) + 3 = 21$.",
+     "$(g \\circ f)(3)$: first $f(3) = 9$, then $g(9) = 81$.",
+     "The order matters: $21 \\neq 81$."
+    ],
+    "ans": "f(4) = 11,\\quad (f \\circ g)(3) = 21,\\quad (g \\circ f)(3) = 81"
+   }
+  ],
+  "mistakes": [
+   {
+    "bad": "$(f \\circ g)(x)$ means apply $f$ first",
+    "good": "Apply $g$ first, then $f$"
+   },
+   {
+    "bad": "$f(x + a) = 2x + a + 3$ for $f(x) = 2x + 3$",
+    "good": "$f(x + a) = 2(x + a) + 3 = 2x + 2a + 3$"
+   }
+  ]
+ },
+ "Limit": {
+  "idea": "A limit is the value the output gets close to as the input gets close to a number.",
+  "rules": [
+   "Try direct substitution first.",
+   "If you get $\\dfrac{0}{0}$, simplify (factor and cancel) and substitute again. It is not the answer.",
+   "$\\displaystyle\\lim_{x \\to 0} \\dfrac{\\sin x}{x} = 1$ and $\\displaystyle\\lim_{x \\to 0} \\dfrac{\\tan x}{x} = 1$.",
+   "$\\displaystyle\\lim_{x \\to 0} \\dfrac{\\sin ax}{bx} = \\dfrac{a}{b}$.",
+   "$\\displaystyle\\lim_{x \\to 0} \\dfrac{1 - \\cos x}{x^2} = \\dfrac{1}{2}$."
+  ],
+  "examples": [
+   {
+    "tag": "Algebraic",
+    "q": "\\lim_{x \\to 3} \\dfrac{x^2 - 9}{x - 3}",
+    "steps": [
+     "Substituting $x = 3$ gives $\\dfrac{0}{0}$, so simplify first.",
+     "Factor: $\\dfrac{(x - 3)(x + 3)}{x - 3}$.",
+     "Cancel $(x - 3)$: what is left is $x + 3$.",
+     "Substitute: $3 + 3 = 6$."
+    ],
+    "ans": "6"
+   },
+   {
+    "tag": "Trigonometric",
+    "q": "\\lim_{x \\to 0} \\dfrac{\\sin 5x}{3x}",
+    "steps": [
+     "Substituting $x = 0$ gives $\\dfrac{0}{0}$.",
+     "Rewrite as $\\dfrac{5}{3} \\cdot \\dfrac{\\sin 5x}{5x}$.",
+     "As $x \\to 0$, $5x \\to 0$, so $\\dfrac{\\sin 5x}{5x} \\to 1$.",
+     "The limit is $\\dfrac{5}{3} \\cdot 1$."
+    ],
+    "ans": "\\dfrac{5}{3}"
+   }
+  ],
+  "mistakes": [
+   {
+    "bad": "$\\dfrac{0}{0}$, so the limit is $0$ (or does not exist)",
+    "good": "$\\dfrac{0}{0}$ means simplify first"
+   },
+   {
+    "bad": "$\\displaystyle\\lim_{x \\to 0} \\dfrac{\\sin kx}{x} = 1$ for every $k$",
+    "good": "The limit is $k$"
+   },
+   {
+    "bad": "$\\displaystyle\\lim_{x \\to 0} \\dfrac{1 - \\cos x}{x^2} = 0$",
+    "good": "It is $\\dfrac{1}{2}$. The denominator is $x^2$"
+   }
+  ]
+ },
+ "Pecahan dan Desimal": {
+  "idea": "Add and subtract with a common denominator. Multiply straight across. Divide by flipping.",
+  "rules": [
+   "Add or subtract: use a common denominator, $\\dfrac{a}{b} + \\dfrac{c}{d} = \\dfrac{ad + bc}{bd}$.",
+   "Multiply: top times top, bottom times bottom.",
+   "Divide: flip the second fraction, then multiply: $\\dfrac{a}{b} \\div \\dfrac{c}{d} = \\dfrac{a}{b} \\cdot \\dfrac{d}{c}$.",
+   "Decimal to fraction: $0.75 = \\dfrac{75}{100} = \\dfrac{3}{4}$. To compare decimals, line up the places."
+  ],
+  "examples": [
+   {
+    "tag": "Adding",
+    "q": "\\dfrac{2}{3} + \\dfrac{3}{4}",
+    "steps": [
+     "A common denominator is $12$.",
+     "$\\dfrac{2}{3} = \\dfrac{8}{12}$ and $\\dfrac{3}{4} = \\dfrac{9}{12}$.",
+     "Add the tops: $\\dfrac{8 + 9}{12} = \\dfrac{17}{12}$."
+    ],
+    "ans": "\\dfrac{17}{12} = 1\\dfrac{5}{12}"
+   },
+   {
+    "tag": "Dividing",
+    "q": "\\dfrac{3}{5} \\div \\dfrac{9}{10}",
+    "steps": [
+     "Flip the second fraction and multiply: $\\dfrac{3}{5} \\cdot \\dfrac{10}{9}$.",
+     "Multiply: $\\dfrac{30}{45}$.",
+     "Simplify by dividing top and bottom by $15$."
+    ],
+    "ans": "\\dfrac{2}{3}"
+   }
+  ],
+  "mistakes": [
+   {
+    "bad": "$\\dfrac{1}{2} + \\dfrac{1}{3} = \\dfrac{2}{5}$",
+    "good": "$\\dfrac{3}{6} + \\dfrac{2}{6} = \\dfrac{5}{6}$"
+   },
+   {
+    "bad": "$0.5 < 0.25$ because $5 < 25$",
+    "good": "$0.5 = 0.50$, and $0.50 > 0.25$"
+   }
+  ]
+ },
+ "Eksponen dan Akar": {
+  "idea": "Exponents count repeated multiplication. Roots undo powers.",
+  "rules": [
+   "Same base: add exponents when multiplying, subtract when dividing. $x^a \\cdot x^b = x^{a+b}$ and $\\dfrac{x^a}{x^b} = x^{a-b}$.",
+   "Power of a power: $(x^a)^b = x^{ab}$.",
+   "$x^0 = 1$, $x^{-n} = \\dfrac{1}{x^n}$ and $x^{1/2} = \\sqrt{x}$.",
+   "$\\sqrt{ab} = \\sqrt{a}\\,\\sqrt{b}$, but $\\sqrt{a + b} \\neq \\sqrt{a} + \\sqrt{b}$."
+  ],
+  "examples": [
+   {
+    "tag": "Exponents",
+    "q": "(2x^3)^2 \\cdot x^{-4}",
+    "steps": [
+     "Square each factor: $(2x^3)^2 = 4x^6$.",
+     "Multiply by $x^{-4}$: add the exponents, $6 + (-4) = 2$."
+    ],
+    "ans": "4x^2"
+   },
+   {
+    "tag": "Roots",
+    "q": "\\sqrt{72}",
+    "steps": [
+     "Find the largest perfect square that divides $72$: it is $36$.",
+     "$\\sqrt{72} = \\sqrt{36 \\cdot 2} = \\sqrt{36}\\,\\sqrt{2}$."
+    ],
+    "ans": "6\\sqrt{2}"
+   }
+  ],
+  "mistakes": [
+   {
+    "bad": "$x^2 \\cdot x^3 = x^6$",
+    "good": "Add the exponents: $x^2 \\cdot x^3 = x^5$"
+   },
+   {
+    "bad": "$\\sqrt{9 + 16} = 3 + 4 = 7$",
+    "good": "$\\sqrt{25} = 5$"
+   }
+  ]
+ },
+ "Logaritma": {
+  "idea": "$\\log_b x$ asks: which power of $b$ gives $x$?",
+  "rules": [
+   "$\\log_b x = y$ means $b^y = x$.",
+   "$\\log_b(xy) = \\log_b x + \\log_b y$, $\\log_b \\dfrac{x}{y} = \\log_b x - \\log_b y$ and $\\log_b x^n = n \\log_b x$.",
+   "$\\log_b b = 1$ and $\\log_b 1 = 0$. Without a base, $\\log$ means base $10$.",
+   "You can only take the log of a positive number. Check your answers against this."
+  ],
+  "examples": [
+   {
+    "tag": "Evaluate",
+    "q": "\\log_2 32",
+    "steps": [
+     "Ask: $2$ to which power gives $32$?",
+     "$2^5 = 32$."
+    ],
+    "ans": "5"
+   },
+   {
+    "tag": "Solve",
+    "q": "\\log_2(x + 1) + \\log_2(x - 1) = 3",
+    "steps": [
+     "Combine the logs: $\\log_2\\big((x + 1)(x - 1)\\big) = 3$.",
+     "Rewrite as a power: $x^2 - 1 = 2^3 = 8$, so $x^2 = 9$ and $x = \\pm 3$.",
+     "Check the domain: $x - 1 > 0$ needs $x > 1$. Drop $x = -3$."
+    ],
+    "ans": "x = 3"
+   }
+  ],
+  "mistakes": [
+   {
+    "bad": "$\\log(x + y) = \\log x + \\log y$",
+    "good": "$\\log x + \\log y = \\log(xy)$. There is no rule for $\\log(x + y)$"
+   },
+   {
+    "bad": "Keeping $x = -3$ as a solution",
+    "good": "Check the domain. A log needs a positive input"
+   }
+  ]
+ },
+ "Pertidaksamaan": {
+  "idea": "Solve it like an equation, but flip the sign when you multiply or divide by a negative number.",
+  "rules": [
+   "$-2x > 6$ becomes $x < -3$. The sign flips.",
+   "Write answers as intervals: $x < -3$ is $(-\\infty, -3)$. Use square brackets for $\\leq$ and $\\geq$.",
+   "Quadratic inequality: find the roots, sketch the parabola, then read where it is above or below the axis.",
+   "For $a > 0$: $(x - p)(x - q) < 0$ between the roots, and $> 0$ outside them."
+  ],
+  "examples": [
+   {
+    "tag": "Linear",
+    "q": "3 - 2x > 7",
+    "steps": [
+     "Subtract $3$: $-2x > 4$.",
+     "Divide by $-2$ and flip the sign: $x < -2$."
+    ],
+    "ans": "(-\\infty, -2)"
+   },
+   {
+    "tag": "Quadratic",
+    "q": "x^2 - 4 < 0",
+    "steps": [
+     "Roots: $x^2 = 4$ gives $x = -2$ and $x = 2$.",
+     "The parabola opens upward, so it is below the axis between the roots."
+    ],
+    "ans": "-2 < x < 2 \\quad\\text{or}\\quad (-2, 2)"
+   }
+  ],
+  "mistakes": [
+   {
+    "bad": "$-2x > 4 \\Rightarrow x > -2$",
+    "good": "Dividing by a negative flips it: $x < -2$"
+   },
+   {
+    "bad": "$x^2 < 4 \\Rightarrow x < 2$",
+    "good": "$-2 < x < 2$"
+   }
+  ]
+ },
+ "Rasio dan Persentase": {
+  "idea": "Turn the words into math one piece at a time: \"of\" means multiply, \"is\" means equals.",
+  "rules": [
+   "A ratio $a : b$ splits a total into $a + b$ equal parts.",
+   "Proportion: $\\dfrac{a}{b} = \\dfrac{c}{d}$ means $ad = bc$.",
+   "$p\\%$ of $N$ is $\\dfrac{p}{100} \\cdot N$.",
+   "Percent change $= \\dfrac{\\text{new} - \\text{old}}{\\text{old}} \\times 100\\%$."
+  ],
+  "examples": [
+   {
+    "tag": "Ratio",
+    "q": "\\text{Share } 60 \\text{ in the ratio } 2 : 3",
+    "steps": [
+     "Total parts: $2 + 3 = 5$.",
+     "One part is $60 \\div 5 = 12$.",
+     "The shares are $2 \\cdot 12 = 24$ and $3 \\cdot 12 = 36$."
+    ],
+    "ans": "24 \\text{ and } 36"
+   },
+   {
+    "tag": "Percent",
+    "q": "\\text{A price of } 80 \\text{ rises } 25\\%, \\text{ then falls } 20\\%",
+    "steps": [
+     "After the rise: $80 \\times 1.25 = 100$.",
+     "After the fall: $100 \\times 0.80 = 80$.",
+     "The final price is the same as the start."
+    ],
+    "ans": "80"
+   }
+  ],
+  "mistakes": [
+   {
+    "bad": "Up $25\\%$, then down $25\\%$ brings you back",
+    "good": "$80 \\to 100 \\to 75$. The second percent applies to the new amount"
+   },
+   {
+    "bad": "A ratio of $2 : 3$ means $\\dfrac{2}{3}$ and $\\dfrac{1}{3}$ of the total",
+    "good": "It means $\\dfrac{2}{5}$ and $\\dfrac{3}{5}$"
+   }
+  ]
+ },
+ "Sistem Persamaan": {
+  "idea": "Two unknowns need two equations. Find the pair $(x, y)$ that makes both true.",
+  "rules": [
+   "Substitution: solve one equation for a variable, then put it into the other.",
+   "Elimination: add or subtract the equations so one variable cancels.",
+   "Find both variables, then check in both equations.",
+   "Parallel lines have no solution. The same line has infinitely many."
+  ],
+  "examples": [
+   {
+    "tag": "",
+    "q": "\\begin{cases} x + y = 7 \\\\ 2x - y = 2 \\end{cases}",
+    "steps": [
+     "Add the equations so $y$ cancels: $3x = 9$, so $x = 3$.",
+     "Put $x = 3$ into $x + y = 7$: $y = 4$.",
+     "Check: $3 + 4 = 7$ and $2(3) - 4 = 2$."
+    ],
+    "ans": "(x, y) = (3, 4)"
+   }
+  ],
+  "mistakes": [
+   {
+    "bad": "Stopping after finding $x$",
+    "good": "Substitute to find $y$, then check both equations"
+   },
+   {
+    "bad": "$(x + y) - (2x - y) = -x + y$",
+    "good": "Subtract every term: $-x + 2y$"
+   }
+  ]
+ },
+ "Geometri Koordinat": {
+  "idea": "A line is described by its slope and the point where it crosses the $y$-axis.",
+  "rules": [
+   "Slope $m = \\dfrac{y_2 - y_1}{x_2 - x_1}$ (rise over run). A line is $y = mx + b$.",
+   "Distance: $d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$. Midpoint: average the coordinates.",
+   "Parallel lines have equal slopes. Perpendicular slopes multiply to $-1$.",
+   "$x$-intercept: set $y = 0$. $y$-intercept: set $x = 0$."
+  ],
+  "examples": [
+   {
+    "tag": "",
+    "q": "\\text{Line through } (1, 2) \\text{ and } (4, 8)",
+    "steps": [
+     "Slope: $\\dfrac{8 - 2}{4 - 1} = 2$.",
+     "Use the point $(1, 2)$: $y - 2 = 2(x - 1)$.",
+     "Simplify: $y = 2x$.",
+     "Distance between the points: $\\sqrt{3^2 + 6^2} = \\sqrt{45} = 3\\sqrt{5}$."
+    ],
+    "ans": "y = 2x"
+   }
+  ],
+  "mistakes": [
+   {
+    "bad": "Slope $= \\dfrac{x_2 - x_1}{y_2 - y_1}$",
+    "good": "Slope is rise over run: $\\dfrac{y_2 - y_1}{x_2 - x_1}$"
+   },
+   {
+    "bad": "A line perpendicular to slope $2$ has slope $-2$",
+    "good": "It has slope $-\\dfrac{1}{2}$"
+   }
+  ]
+ },
+ "Geometri Dasar": {
+  "idea": "Right triangles connect side lengths and angles.",
+  "rules": [
+   "Pythagorean theorem: $a^2 + b^2 = c^2$, where $c$ is the hypotenuse.",
+   "$\\sin\\theta = \\dfrac{\\text{opposite}}{\\text{hypotenuse}}$, $\\cos\\theta = \\dfrac{\\text{adjacent}}{\\text{hypotenuse}}$, $\\tan\\theta = \\dfrac{\\text{opposite}}{\\text{adjacent}}$.",
+   "Angles of a triangle add up to $180^\\circ$. Triangle area is $\\tfrac{1}{2}bh$. A circle has $A = \\pi r^2$ and $C = 2\\pi r$.",
+   "Special triangles: $30^\\circ$-$60^\\circ$-$90^\\circ$ has sides $1 : \\sqrt{3} : 2$. $45^\\circ$-$45^\\circ$-$90^\\circ$ has $1 : 1 : \\sqrt{2}$."
+  ],
+  "examples": [
+   {
+    "tag": "",
+    "q": "\\text{Right triangle with legs } 6 \\text{ and } 8",
+    "steps": [
+     "Hypotenuse: $c = \\sqrt{6^2 + 8^2} = \\sqrt{100} = 10$.",
+     "For the angle $\\theta$ opposite the side $6$: $\\sin\\theta = \\dfrac{6}{10} = \\dfrac{3}{5}$.",
+     "$\\tan\\theta = \\dfrac{6}{8} = \\dfrac{3}{4}$."
+    ],
+    "ans": "c = 10,\\quad \\sin\\theta = \\dfrac{3}{5},\\quad \\tan\\theta = \\dfrac{3}{4}"
+   }
+  ],
+  "mistakes": [
+   {
+    "bad": "$\\sin\\theta = \\dfrac{\\text{adjacent}}{\\text{hypotenuse}}$",
+    "good": "That is $\\cos\\theta$. Sine uses the opposite side"
+   },
+   {
+    "bad": "Area of a triangle $= bh$",
+    "good": "Area $= \\tfrac{1}{2}bh$"
+   }
+  ]
+ },
+ "Peluang dan Statistika": {
+  "idea": "Probability compares the outcomes you want with all possible outcomes. Statistics summarizes data.",
+  "rules": [
+   "$P(\\text{event}) = \\dfrac{\\text{favorable outcomes}}{\\text{all outcomes}}$. It is always between $0$ and $1$.",
+   "$P(\\text{not } A) = 1 - P(A)$.",
+   "\"Or\" for events that cannot both happen: add. \"And\" for independent events: multiply.",
+   "Mean = sum $\\div$ count. Median = middle value after sorting. Mode = most frequent value."
+  ],
+  "examples": [
+   {
+    "tag": "Statistics",
+    "q": "\\text{Data: } 2,\\ 3,\\ 3,\\ 7,\\ 10",
+    "steps": [
+     "Mean: $\\dfrac{2 + 3 + 3 + 7 + 10}{5} = \\dfrac{25}{5} = 5$.",
+     "Median: the middle of the sorted list is $3$.",
+     "Mode: $3$ appears twice, so the mode is $3$."
+    ],
+    "ans": "\\text{mean } 5,\\ \\text{median } 3,\\ \\text{mode } 3"
+   },
+   {
+    "tag": "Probability",
+    "q": "\\text{A bag has 3 red and 2 blue balls. Draw 2 without replacing.}",
+    "steps": [
+     "First draw red: $\\dfrac{3}{5}$.",
+     "One red is gone, so the second draw is red with $\\dfrac{2}{4}$.",
+     "Multiply: $\\dfrac{3}{5} \\cdot \\dfrac{2}{4} = \\dfrac{6}{20}$."
+    ],
+    "ans": "P(\\text{both red}) = \\dfrac{3}{10}"
+   }
+  ],
+  "mistakes": [
+   {
+    "bad": "Taking the median without sorting first",
+    "good": "Sort the data, then pick the middle"
+   },
+   {
+    "bad": "Two draws without replacement: $\\dfrac{3}{5} \\cdot \\dfrac{3}{5}$",
+    "good": "The bag changes: $\\dfrac{3}{5} \\cdot \\dfrac{2}{4}$"
+   }
+  ]
+ }
+}
