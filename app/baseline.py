@@ -711,7 +711,7 @@ def history(student_id: str):
         p = _unpack(plan)
         if p["mode"] == "examprep" and not result:
             continue  # sesi latihan ujian yang belum selesai tidak ditampilkan di riwayat
-        item = {"session_id": sid, "kind": p["mode"], "topics": p["topics"], "total": len(p["items"]),
+        item = {"session_id": sid, "kind": p["mode"], "topics": p["topics"], "total": len(p["items"]), "exam": p.get("exam", ""),
                 "done": bool(result), "when": _ts(submitted or created)}
         if result:
             r = json.loads(result)

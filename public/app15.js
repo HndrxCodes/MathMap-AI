@@ -48,6 +48,7 @@ async function mountPanel(){
   const h=[...app.querySelectorAll('h2')].find(e=>/topics/i.test(e.textContent));if(!h)return;
   let n=h.nextSibling;while(n&&n.tagName!=='DIV'){const nx=n.nextSibling;n.remove();n=nx}
   const box=document.createElement('div');box.id='expanel';box.innerHTML=panelHTML(c);h.replaceWith(box);info(c);
+  app.querySelectorAll('.tsearch,#tg,.tempty').forEach(e=>e.remove());   // daftar topik lama sudah digantikan panel di atas
 }
 const _g=window.goalScreen;
 window.goalScreen=function(){const r=_g.apply(this,arguments);if(isBank())mountPanel();else X=null;return r};

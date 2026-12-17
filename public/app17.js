@@ -308,9 +308,8 @@ body:not(:has(.bar)) #nvfab{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 /* materi */
 .les{font-family:var(--fc);font-size:15.5px;line-height:1.65;letter-spacing:.005em;padding-bottom:6px}
 .les .katex{font-size:1.06em}
-.lh{display:flex;align-items:center;gap:9px;margin:26px 0 12px;font-size:1rem;font-weight:700;color:#fff}
+.lh{margin:26px 0 12px;font-size:1.1rem;font-weight:700;color:#fff}
 .lh:first-child{margin-top:6px}
-.lh::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--bl),var(--mg))}
 .lead{margin:0 0 16px;font-size:1.06rem;line-height:1.6;color:#f3f3fc}
 .lrules{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .lrules li{display:flex;gap:13px;align-items:flex-start}
@@ -391,7 +390,7 @@ document.addEventListener('click',e=>{
 // scroll sejauh REACH px menarik Navigator penuh ke layar. Setelah scroll berhenti EXIT_DELAY ms, p turun ke 0
 // selama EXIT_MS ms dengan kurva ease-in-out (tanpa sentakan). Di menu utama Navigator diam di tempat.
 (()=>{
-  const REACH=110,EXIT_DELAY=160,EXIT_MS=520,PEEK=26,FIRST=2500;
+  const REACH=110,EXIT_DELAY=700,EXIT_MS=800,PEEK=26,FIRST=2500;
   const red=matchMedia('(prefers-reduced-motion:reduce)');
   let cur=1,target=1,raf=0,idle=0,exit=null,lastY=scrollY,W=0,over=false,wasMenu=null;
   const fab=()=>document.getElementById('nvfab');
@@ -428,10 +427,47 @@ document.addEventListener('click',e=>{
     kick();if(!over)later(EXIT_DELAY);
   },{passive:true});
   document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&e.target.closest&&e.target.closest('#nvfab')){over=true;clearTimeout(idle);exit=null;target=1;kick()}},true);
-  document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&e.target.closest&&e.target.closest('#nvfab')){over=false;later(700)}},true);
+  document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&e.target.closest&&e.target.closest('#nvfab')){over=false;later(900)}},true);
   new MutationObserver(()=>{requestAnimationFrame(sync)}).observe(document.getElementById('app'),{childList:true});
   window.addEventListener('resize',()=>{W=0;apply()});
   setTimeout(sync,0);
+})();
+
+// ---- Koneksi tidak stabil: satu peringatan untuk semua permintaan, dengan tombol "Try again" ----
+// api() dibungkus: kalau jaringan gagal (atau server menjawab 5xx), permintaan DITAHAN dan kartu peringatan muncul.
+// "Try again" mengulang semua permintaan yang tertahan; "Dismiss" melepasnya sebagai error biasa seperti sebelumnya.
+// Navigator memakai kartu sendiri di dalam chat, jadi ia memanggil api(..., {quiet:true}).
+(()=>{
+  const orig=api,held=[];
+  const isNet=e=>!navigator.onLine||e instanceof TypeError||/^HTTP 5\d\d$/.test((e&&e.message)||'');
+  const css=document.createElement('style');
+  css.textContent=`#netw{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:95;max-width:520px;margin:0 auto;animation:netin .28s cubic-bezier(.22,1,.36,1);box-shadow:0 14px 40px rgba(0,0,0,.6);background:#17130a}
+#netw .nbtns{display:flex;gap:8px;margin-top:12px}
+#netw .nbtns .btn{min-height:38px;padding:0 16px;font-size:13.5px}
+@keyframes netin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}`;
+  document.head.appendChild(css);
+  const WARN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.6v.01"/></svg>';
+  function hide(){const n=document.getElementById('netw');if(n)n.remove()}
+  function show(){
+    if(document.getElementById('netw'))return;
+    const off=!navigator.onLine,d=document.createElement('div');d.id='netw';d.className='nvwarn';d.setAttribute('role','alert');
+    d.innerHTML=`${WARN}<div><b>${off?'You are offline':'Connection problem'}</b><p>${off?'Reconnect to the internet and try again.':'Your connection looks unstable. Check it and try again.'}</p><div class="nbtns"><button class="btn" id="netretry">Try again</button><button class="btn ghost" id="netdismiss">Dismiss</button></div></div>`;
+    document.body.appendChild(d);
+  }
+  const retry=()=>{const l=held.splice(0);hide();l.forEach(x=>x.go())};
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('button');if(!b)return;
+    if(b.id==='netretry')retry();
+    if(b.id==='netdismiss'){hide();held.splice(0).forEach(x=>x.rej(x.err))}
+  });
+  window.addEventListener('online',()=>{if(held.length)retry()});
+  api=function(p,b,o){
+    if(o&&o.quiet)return orig(p,b);
+    return new Promise((res,rej)=>{
+      const go=()=>orig(p,b).then(r=>{hide();res(r)},err=>{if(isNet(err)){held.push({go,rej,err});show()}else rej(err)});
+      go();
+    });
+  };
 })();
 
 // ---- Tombol Google: putih, selebar dan setinggi tombol tamu, di semua browser ----

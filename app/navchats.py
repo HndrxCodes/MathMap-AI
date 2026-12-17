@@ -32,8 +32,14 @@ def _row(sid, cid):
 @router.get("/nav/chats/{student_id}")
 def chats(student_id: str):
     cur = conn.cursor()
-    cur.execute("SELECT chat_id, title, updated_at, pinned FROM nav_chats WHERE student_id=? "
-                "ORDER BY created_at ASC, rowid ASC", (student_id[:64],))
+    try:
+        cur.execute("SELECT chat_id, title, updated_at, pinned FROM nav_chats WHERE student_id=? "
+                    "ORDER BY created_at ASC, rowid ASC", (student_id[:64],))
+    except Exception:  # kolom pinned belum ada di database lama: jangan sampai daftar chat hilang
+        conn.rollback()
+        cur = conn.cursor()
+        cur.execute("SELECT chat_id, title, updated_at, 0 FROM nav_chats WHERE student_id=? "
+                    "ORDER BY created_at ASC, rowid ASC", (student_id[:64],))
     return [{"id": a, "title": b or "New chat", "updated": N.B._ts(c), "pinned": bool(p)}
             for a, b, c, p in cur.fetchall()]
 

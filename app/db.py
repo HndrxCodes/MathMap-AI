@@ -21,7 +21,7 @@ import threading
 DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 PG = bool(DATABASE_URL)
 SQLITE_PATH = os.environ.get("MATHMAP_DB", "mathmap.db")
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 # ---------------------------------------------------------------- skema
 

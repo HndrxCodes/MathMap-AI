@@ -79,6 +79,7 @@ const ICO={up:SV('<path d="M12 19V5M5 12l7-7 7 7"/>',3),down:SV('<path d="M12 5v
  check:SV('<path d="M5 12.5l4.5 4.5L19 7.5"/>',2.4),
  redo:SV('<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>',1.9),
  fu:SV('<path d="M5 5v6a3 3 0 0 0 3 3h11"/><path d="M15 10l4 4-4 4"/>',1.9),
+ list:SV('<path d="M4 7h16M4 12h16M4 17h10"/>',2),
  warn:SV('<path d="M12 4l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.6v.01"/>',2)};
 const MORE='<svg width="18" height="18" viewBox="0 0 24 24"><defs><linearGradient id="nvmg" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="21"><stop offset="0" stop-color="#3d6bff"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#d14bff"/></linearGradient></defs><circle cx="12" cy="5" r="2.2" fill="url(#nvmg)"/><circle cx="12" cy="12" r="2.2" fill="url(#nvmg)"/><circle cx="12" cy="19" r="2.2" fill="url(#nvmg)"/></svg>';
 const NCH=['Plan my study session','Am I ready for Limits?','How have I improved?','I only have 10 minutes today'];
@@ -150,7 +151,7 @@ function nvUpd(){const i=document.getElementById('nvin'),b=document.getElementBy
 function nvHead(){
   const N=S.nv,el=document.getElementById('nvtop');if(!el)return;
   const cur=N.chats.find(c=>c.id===N.cid),sub=cur&&cur.title&&cur.title!=='New chat'?cur.title:'Plans your next step from your own data';
-  el.innerHTML=`<div class="nvrow"><button class="hbtn" data-nvback="1" aria-label="Back to menu">${ICO.back}</button><div class="nvtt"><div class="nvt">${NAV}</div><div class="nvs">${esc(sub)}</div></div><button class="hbtn nvmore" id="nvmore" aria-label="Chats and options">${MORE}</button></div>`;nvLayout();
+  el.innerHTML=`<div class="nvrow"><button class="hbtn" data-nvback="1" aria-label="Exit Navigator">${ICO.back}</button><button class="hbtn" id="nvlist" aria-label="Chat list">${ICO.list}</button><div class="nvtt"><div class="nvt">${NAV}</div><div class="nvs">${esc(sub)}</div></div><button class="hbtn nvmore" id="nvmore" aria-haspopup="menu" aria-label="Chat options">${MORE}</button></div>`;nvLayout();
 }
 const nvModel=m=>/nemotron/i.test(m||'')?'NVIDIA Nemotron':String(m||'').split('/').pop();
 function nvBot(m,i,last,busy){
@@ -210,7 +211,7 @@ async function nvOpen(id){
 async function nvSend(text,opt){
   const N=S.nv;opt=opt||{};text=(text||'').trim();if(!text||N.busy)return;
   if(!N.cid){
-    let r;try{r=await api('/nav/new',{student_id:SID})}catch(e){r={}}
+    let r;try{r=await api('/nav/new',{student_id:SID},{quiet:true})}catch(e){r={}}
     if(r.error==='limit'){const i=document.getElementById('nvin');if(i){i.value=text;nvUpd()}return nvLimit()}
     if(!r.chat_id){alert('Could not start a chat. Please try again.');return}
     N.cid=r.chat_id;
@@ -221,14 +222,14 @@ async function nvSend(text,opt){
   N.busy=true;nvRender();nvUpd();nvToBottom();
   let r;
   if(navigator.onLine===false)r={error:'offline',reply:''};
-  else{try{r=await api('/navigator/send',{student_id:SID,chat_id:cid,message:text,regen:!!opt.regen})}
+  else{try{r=await api('/navigator/send',{student_id:SID,chat_id:cid,message:text,regen:!!opt.regen},{quiet:true})}
   catch(e){r={error:'network',reply:''}}}
   N.busy=false;
   N.log=N.log.filter(m=>!m.pending);
   if(r.error==='no_chat'&&N.cid===cid)N.cid=null;
   if(['offline','network','unavailable','rate_limited'].includes(r.error))N.log.push({role:'bot',error:r.error,text:r.reply||'',retry:{text,regen:!!opt.regen}});
   else{
-    try{N.chats=await api('/nav/chats/'+SID)}catch(e){}
+    try{N.chats=await api('/nav/chats/'+SID,null,{quiet:true})}catch(e){}
     N.log.push({role:'bot',text:r.reply,trace:r.trace||[],actions:r.actions||[],model:r.model,followups:r.followups||[]});
   }
   if(!document.getElementById('nvlog'))return;

@@ -1,7 +1,7 @@
-const KIND={gaps:'Find my root cause',topic:'Topic test',exam:'Exam practice',practice:'Practice'};
+const KIND={adaptive:'Baseline Test',gaps:'Baseline Test',topic:'Topic test',exam:'School exam practice',practice:'Practice'};
 const stamp=iso=>{const d=new Date(iso),n=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),df=Math.round((day(n)-day(d))/864e5);
   return{g:df===0?'Today':df===1?'Yesterday':d.toLocaleDateString('en',{month:'short',day:'numeric'}),t:d.toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})}};
-const hTitle=h=>(KIND[h.kind]||'Test')+((h.kind==='topic'||h.kind==='practice')&&h.topics&&h.topics[0]?' · '+cdisp(h.topics[0]):'');
+const hTitle=h=>(h.kind==='examprep'&&h.exam?String(h.exam).toUpperCase()+' Practice':(KIND[h.kind]||'Test'))+((h.kind==='topic'||h.kind==='practice')&&h.topics&&h.topics[0]?' · '+cdisp(h.topics[0]):'');
 const lvl=x=>x?LBL[x.level]:'Not tested';
 const delta=(h,i)=>{if(h.kind==='practice'||!h.done||!h.total)return'';
   const p=(S.hist||[]).slice(i+1).find(x=>x.done&&x.kind===h.kind&&(x.topics||[]).join()===(h.topics||[]).join()&&x.total);

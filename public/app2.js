@@ -72,6 +72,7 @@ app.onclick=async e=>{
     if(t.id==='histbtn')return historyScreen();
     if(t.id==='hback')return goalScreen();
     if(t.id==='pgo')return testScreen();
+    if(t.id==='pback'){if(S.fromHist){S.fromHist=false;return historyScreen()}return goalScreen()}
     if(d.pr)return startPractice(d.pr);
     if(d.pask!==undefined)return tutorSheet('question',S.pres.review[+d.pask]);
     if(d.h!==undefined){const h=S.hist[+d.h];
