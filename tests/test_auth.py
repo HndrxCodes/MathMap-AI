@@ -20,6 +20,9 @@ def _env(monkeypatch):
     monkeypatch.setattr(auth, "_signing_key", lambda token: KEY.public_key())
     monkeypatch.delenv("RL_GUEST_FACTOR", raising=False)
     limiter.reset()
+    B.conn.cursor().execute("DELETE FROM llm_usage")
+    B.conn.cursor().execute("DELETE FROM rate_windows")
+    B.conn.commit()
 
 
 def idtoken(sub="g-1", email="a@b.com", **over):
@@ -174,29 +177,40 @@ def test_login_mati_jika_client_id_kosong(monkeypatch):
     assert fresh().post("/api/auth/google", json={"credential": "x"}).status_code == 503
 
 
-def test_tamu_kuota_lebih_kecil_dari_akun(monkeypatch):
+def _spend(student, cost):
+    cur = B.conn.cursor()
+    cur.execute("INSERT INTO llm_usage (student_id, feature, model, cost_usd, created_at) VALUES (?,?,?,?,?)",
+                (student, "tutor", "m", cost, time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(time.time() - 60))))
+    B.conn.commit()
+    from app import ratelimit
+    ratelimit.touch_window(student, "tutor", time.time() - 60)
+
+
+def test_tamu_anggaran_lebih_kecil_dari_akun(monkeypatch):
     monkeypatch.setattr(B, "_tutor_call", lambda *a, **k: "ok")
-    monkeypatch.setenv("RL_STUDENT_PER_HOUR", "4")  # tamu = 4 * 0.5 = 2
     g = fresh()
     gs = g.get("/api/me").json()["student_id"]
     post = lambda c, s: c.post("/api/tutor", json={"message": "x", "student_id": s}).json()
-    assert post(g, gs)["reply"] == "ok" and post(g, gs)["reply"] == "ok"
+    _spend(gs, 0.013)  # tamu: 60% x 0,020 = 0,012 -> habis
     assert post(g, gs)["error"] == "rate_limited"
     u = fresh()
     u.get("/api/me")
     us = u.post("/api/auth/google", json={"credential": idtoken(sub="sub-Q")}).json()["student_id"]
-    assert [post(u, us).get("error") for _ in range(5)] == [None] * 4 + ["rate_limited"]
+    _spend(us, 0.013)  # akun dengan pemakaian sama masih punya sisa (batas 0,020)
+    assert post(u, us).get("error") is None
+    _spend(us, 0.010)
+    assert post(u, us)["error"] == "rate_limited"
 
 
 def test_kuota_dihitung_dari_cookie_bukan_dari_student_id_kiriman(monkeypatch):
     monkeypatch.setattr(B, "_tutor_call", lambda *a, **k: "ok")
-    monkeypatch.setenv("RL_STUDENT_PER_HOUR", "2")
-    monkeypatch.setenv("RL_GUEST_FACTOR", "1")
     c = fresh()
     s = c.get("/api/me").json()["student_id"]
-    assert c.post("/api/tutor", json={"message": "x", "student_id": s}).json()["reply"] == "ok"
-    assert c.post("/api/tutor", json={"message": "x", "student_id": s}).json()["reply"] == "ok"
-    assert c.post("/api/tutor", json={"message": "x", "student_id": s}).json()["error"] == "rate_limited"
+    _spend(s, 0.03)
+    r = c.post("/api/tutor", json={"message": "x", "student_id": "s-orang-lain"}).json()
+    assert r.get("detail") == "wrong_session"  # identitas dari cookie; kiriman orang lain ditolak
+    r = c.post("/api/tutor", json={"message": "x", "student_id": s}).json()
+    assert r["error"] == "rate_limited"
 
 
 def test_nickname_diisi_dari_nama_google_bukan_email():

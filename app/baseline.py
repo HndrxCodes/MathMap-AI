@@ -854,7 +854,7 @@ def lesson(concept: str, request: Request):
         return {"lesson":_lesson_flat(a),"data":a}
     text=_lesson_get(concept)
     if not text:
-        blocked=guard(request,"",1)  # hanya saat pelajaran harus dibuat oleh LLM
+        blocked=guard(request,"","tutor")  # hanya saat pelajaran harus dibuat oleh LLM
         if blocked:
             return blocked
         try:
@@ -963,7 +963,7 @@ def reset_profile(req: ProfileReq):
 
 @router.post("/tutor")
 def tutor(req: TutorReq, request: Request):
-    blocked = guard(request, req.student_id, 1)
+    blocked = guard(request, req.student_id, "tutor")
     if blocked:
         return blocked
     try:
@@ -982,6 +982,8 @@ def tutor(req: TutorReq, request: Request):
             fu = ["Show me a similar example", "What should I watch for next time?"]
         elif not fu:
             fu = ["Where should I start?", "Plan my first week"]
-        return {"reply": text, "followups": fu, "model": used[0] if used else model}
+        from app.ratelimit import snapshot
+        return {"reply": text, "followups": fu, "model": used[0] if used else model,
+                "usage": snapshot(student_of(request) or req.student_id, "tutor")}
     except Exception as e:
         return {"reply": "Sorry, the tutor is unavailable right now.", "error": str(e)[:200]}

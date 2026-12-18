@@ -6,7 +6,6 @@
    - AI tutor: ikon bendera di header sheet
    - Navigator: item di menu titik tiga
    - profil: tombol "Send feedback"
-   - menu utama: tautan kecil di bawah daftar kartu
    Dialog dipasang di <body> (bukan #ov), jadi sheet tutor di belakangnya tidak hilang. */
 const FLAG='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>';
 const OKI='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5be6d2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>';
@@ -29,7 +28,7 @@ const css=document.createElement('style');
 css.textContent=`
 .rptb{color:#a2a2bd}
 .rptb:hover,.rptb:focus-visible{color:#eeeef8;border-color:#3a3a55}
-.rlink{display:block;margin:14px auto 4px;padding:12px 14px;min-height:44px;background:none;border:0;color:#a2a2bd;font:500 .85rem/1.2 var(--fc,'IBM Plex Sans',system-ui,sans-serif);text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.rlink{display:block;margin:14px auto 4px;padding:12px 14px;min-height:44px;background:none;border:0;color:#a2a2bd;font:500 .72rem/1.2 var(--fc,'IBM Plex Sans',system-ui,sans-serif);text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .rlink:hover,.rlink:focus-visible{color:#eeeef8}
 .rpt{max-width:440px}
 .rpt .rh{margin:8px 0 0;font-size:.92rem}
@@ -194,9 +193,6 @@ function inject(){
     const i=b.dataset.ask!==undefined?b.dataset.ask:b.dataset.exask!==undefined?b.dataset.exask:b.dataset.pask;
     b.insertAdjacentHTML('afterend',`<button class="rlink" data-rpt="question" data-ri="${esc2(i)}">Report a problem with this question</button>`);
   });
-  // 3. menu utama
-  const ml=app.querySelector('.menu .mleft');
-  if(ml&&!ml.querySelector('.rlink'))ml.insertAdjacentHTML('beforeend','<button class="rlink" data-rpt="bug">Report a problem or send feedback</button>');
 }
 function injectOv(){
   const ov=document.getElementById('ov');if(!ov)return;

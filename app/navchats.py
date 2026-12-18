@@ -105,7 +105,7 @@ def send(req: SendReq, request: Request):
     if not row:
         return {"reply": "This chat no longer exists. Please start a new one.", "trace": [], "actions": [],
                 "error": "no_chat"}
-    blocked = guard(request, sid, N.NAV_COST)
+    blocked = guard(request, sid, "navigator")
     if blocked:
         return blocked
     msgs = json.loads(row[0] or "[]")
@@ -130,5 +130,7 @@ def send(req: SendReq, request: Request):
     cur.execute("UPDATE nav_chats SET messages=?, title=?, updated_at=CURRENT_TIMESTAMP "
                 "WHERE chat_id=? AND student_id=?", (json.dumps(msgs, ensure_ascii=False), title, req.chat_id, sid))
     conn.commit()
-    return {"reply": text, "trace": trace, "actions": A, "model": model, "title": title, "followups": fups}
+    from app.ratelimit import snapshot
+    return {"reply": text, "trace": trace, "actions": A, "model": model, "title": title, "followups": fups,
+            "usage": snapshot(sid, "navigator")}
 # END navchats.py

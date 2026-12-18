@@ -7,7 +7,7 @@ app.add_middleware(ScopeMiddleware)
 
 import os
 from fastapi import Request
-from app.ratelimit import guard, client_ip
+from app.ratelimit import guard, client_ip, router as usage_router
 
 # Pembatas pemakaian ada di app/ratelimit.py dan dipanggil langsung di tiap
 # endpoint yang memanggil LLM (tutor, lesson, navigator).
@@ -53,6 +53,7 @@ app.include_router(examprep_router)
 app.include_router(navigator_router)
 app.include_router(navchats_router)
 app.include_router(reports_router)
+app.include_router(usage_router)
 # Di Vercel, isi folder public/ disajikan langsung oleh CDN (jangan di-mount).
 # Mount ini hanya untuk menjalankan di laptop / server biasa.
 if not os.environ.get("VERCEL") and os.path.isdir("public"):

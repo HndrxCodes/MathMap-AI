@@ -9,7 +9,6 @@ from app.ratelimit import guard
 
 router = APIRouter(prefix="/api", dependencies=[Depends(owner)])
 LESSON_MIN, PRACTICE_MIN = 3, 6  # perkiraan menit: baca materi / latihan 5 soal
-NAV_COST = 3  # poin rate limit: satu pesan Navigator bisa memanggil LLM beberapa kali
 
 
 class NavReq(BaseModel):
@@ -295,7 +294,7 @@ def _run(sid, msg, hist):
 
 @router.post("/navigator/chat")
 def navigator_chat(req: NavReq, request: Request):
-    blocked = guard(request, req.student_id, NAV_COST)
+    blocked = guard(request, req.student_id, "navigator")
     if blocked:
         return blocked
     out = _run(req.student_id[:64], req.message, req.history)
@@ -304,6 +303,9 @@ def navigator_chat(req: NavReq, request: Request):
                 "trace": [], "actions": [], "error": "unavailable"}
     text, trace, A, model = out
     text, fups = split_followups(text)
+    from app.auth import student_of
+    from app.ratelimit import snapshot
     return {"reply": text, "trace": trace, "actions": A, "model": model,
-            "followups": fups or fallback_followups(A)}
+            "followups": fups or fallback_followups(A),
+            "usage": snapshot(student_of(request) or req.student_id[:64], "navigator")}
 # END navigator.py

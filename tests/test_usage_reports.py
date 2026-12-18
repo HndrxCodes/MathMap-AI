@@ -23,6 +23,7 @@ def _clean(monkeypatch):
     monkeypatch.setattr(time, "sleep", lambda s: None)
     cur = conn.cursor()
     cur.execute("DELETE FROM llm_usage")
+    cur.execute("DELETE FROM rate_windows")
     cur.execute("DELETE FROM reports")
     conn.commit()
     limiter.reset()

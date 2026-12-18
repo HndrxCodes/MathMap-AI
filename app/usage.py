@@ -71,6 +71,9 @@ def record(student_id, feature, model, resp=None, *, ok=True, error="", ms=None,
             (str(student_id or "")[:64], feature, str(model or "")[:80], pt, ct, cached, cost,
              1 if from_cache else 0, 1 if ok else 0, int(ms) if ms is not None else None, str(error or "")[:200]))
         conn.commit()
+        if cost > 0 and student_id:
+            from app import ratelimit
+            ratelimit.touch_window(str(student_id)[:64], ratelimit.pocket_of(feature))
         return cost
     except Exception as e:  # pencatatan tidak boleh mengganggu jawaban
         print("usage: record failed", repr(e)[:120])
