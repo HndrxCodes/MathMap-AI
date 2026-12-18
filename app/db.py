@@ -21,7 +21,7 @@ import threading
 DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 PG = bool(DATABASE_URL)
 SQLITE_PATH = os.environ.get("MATHMAP_DB", "mathmap.db")
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 
 # ---------------------------------------------------------------- skema
 
@@ -54,6 +54,17 @@ _SQLITE_SCHEMA = [
     """CREATE TABLE IF NOT EXISTS accounts (
         account_id TEXT PRIMARY KEY, google_sub TEXT UNIQUE, email TEXT, name TEXT,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, picture TEXT)""",
+    """CREATE TABLE IF NOT EXISTS llm_usage (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        student_id TEXT, feature TEXT, model TEXT, prompt_tokens INTEGER DEFAULT 0,
+        completion_tokens INTEGER DEFAULT 0, cached_tokens INTEGER DEFAULT 0, cost_usd REAL DEFAULT 0,
+        from_cache INTEGER DEFAULT 0, ok INTEGER DEFAULT 1, latency_ms INTEGER, error TEXT)""",
+    "CREATE INDEX IF NOT EXISTS llm_usage_time ON llm_usage (created_at)",
+    "CREATE INDEX IF NOT EXISTS llm_usage_student ON llm_usage (student_id, created_at)",
+    """CREATE TABLE IF NOT EXISTS reports (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        student_id TEXT, kind TEXT, reason TEXT, message TEXT, ref TEXT, ctx TEXT, status TEXT DEFAULT 'new')""",
+    "CREATE INDEX IF NOT EXISTS reports_time ON reports (created_at)",
 ]
 
 _SQLITE_ADD = [("students", "level TEXT"), ("attempt_log", "soal_id TEXT"), ("goals", "goal_type TEXT"),
@@ -94,6 +105,17 @@ _PG_SCHEMA = [
     f"""CREATE TABLE IF NOT EXISTS accounts (
         account_id TEXT PRIMARY KEY, google_sub TEXT UNIQUE, email TEXT, name TEXT,
         created_at TEXT DEFAULT ({_NOW}), picture TEXT)""",
+    f"""CREATE TABLE IF NOT EXISTS llm_usage (
+        id BIGSERIAL PRIMARY KEY, created_at TEXT DEFAULT ({_NOW}),
+        student_id TEXT, feature TEXT, model TEXT, prompt_tokens INTEGER DEFAULT 0,
+        completion_tokens INTEGER DEFAULT 0, cached_tokens INTEGER DEFAULT 0, cost_usd DOUBLE PRECISION DEFAULT 0,
+        from_cache INTEGER DEFAULT 0, ok INTEGER DEFAULT 1, latency_ms INTEGER, error TEXT)""",
+    "CREATE INDEX IF NOT EXISTS llm_usage_time ON llm_usage (created_at)",
+    "CREATE INDEX IF NOT EXISTS llm_usage_student ON llm_usage (student_id, created_at)",
+    f"""CREATE TABLE IF NOT EXISTS reports (
+        id BIGSERIAL PRIMARY KEY, created_at TEXT DEFAULT ({_NOW}),
+        student_id TEXT, kind TEXT, reason TEXT, message TEXT, ref TEXT, ctx TEXT, status TEXT DEFAULT 'new')""",
+    "CREATE INDEX IF NOT EXISTS reports_time ON reports (created_at)",
     "ALTER TABLE accounts ADD COLUMN IF NOT EXISTS picture TEXT",
     "ALTER TABLE nav_chats ADD COLUMN IF NOT EXISTS pinned INTEGER DEFAULT 0",
 ]

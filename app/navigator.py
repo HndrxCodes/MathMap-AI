@@ -1,8 +1,9 @@
-import json, os, re
+import json, os, re, time
 from fastapi import APIRouter, Depends, Request
 from app.auth import owner
 from pydantic import BaseModel
 from app import baseline as B
+from app import usage
 from app.db import conn
 from app.ratelimit import guard
 
@@ -239,15 +240,25 @@ def _run(sid, msg, hist):
     base += [{"role": m.get("role"), "content": str(m.get("content"))[:1200]}
              for m in hist[-6:] if m.get("role") in ("user", "assistant")]
     base.append({"role": "user", "content": msg[:600]})
-    models = [os.environ.get("NAV_MODEL") or clients.ORCHESTRATOR_MODEL]
-    fb = getattr(clients, "MICROLESSON_MODEL", None)
-    if fb and fb not in models:
+    main = os.environ.get("NAV_MODEL") or clients.ORCHESTRATOR_MODEL
+    models = [main, main]  # model utama dicoba 2 kali, lalu cadangan (kalau FALLBACK_MODEL diisi)
+    fb = getattr(clients, "FALLBACK_MODEL", None)
+    if fb and fb != main:
         models.append(fb)
-    for model in models:
+    cap = int(os.environ.get("NAV_MAX_TOKENS", "1500") or 1500)
+    for attempt, model in enumerate(models):
         A, trace, msgs = [], [], list(base)
+        if attempt == 1:
+            time.sleep(0.8)
         try:
             for _ in range(4):
-                r = clients.nebius_client.chat.completions.create(model=model, messages=msgs, tools=TOOLS)
+                t0 = time.time()
+                try:
+                    r = clients.nebius_client.chat.completions.create(model=model, messages=msgs, tools=TOOLS, max_tokens=cap)
+                except Exception as e:
+                    usage.record(sid, "navigator", model, None, ok=False, error=repr(e), ms=(time.time() - t0) * 1000)
+                    raise
+                usage.record(sid, "navigator", model, r, ms=(time.time() - t0) * 1000)
                 m = r.choices[0].message
                 calls = m.tool_calls or []
                 if not calls:
@@ -271,7 +282,9 @@ def _run(sid, msg, hist):
                     trace.append({"tool": c.function.name, "ok": "error" not in res})
                     msgs.append({"role": "tool", "tool_call_id": c.id, "content": json.dumps(res, ensure_ascii=False)})
             msgs.append({"role": "user", "content": "Write the final answer for the student now, without calling tools."})
-            r = clients.nebius_client.chat.completions.create(model=model, messages=msgs)
+            t0 = time.time()
+            r = clients.nebius_client.chat.completions.create(model=model, messages=msgs, max_tokens=cap)
+            usage.record(sid, "navigator", model, r, ms=(time.time() - t0) * 1000)
             text = _clean(r.choices[0].message.content)
             if text:
                 return text, trace, A, model

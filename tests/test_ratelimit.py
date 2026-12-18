@@ -234,7 +234,7 @@ def test_banyak_thread_bersamaan_tidak_melewati_batas(monkeypatch):
 
 
 def test_tutor_memisahkan_followup_dan_menyebut_model(monkeypatch):
-    def fake(c, m, msgs, used=None):
+    def fake(c, m, msgs, used=None, **k):
         if used is not None:
             used.append("deepseek-ai/DeepSeek-V4-Pro")
         return "Isi jawaban\n>> Contoh lain?\n>> Kenapa begitu?"

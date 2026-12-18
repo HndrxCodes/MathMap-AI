@@ -7,6 +7,7 @@ const SUB={PK:['Quantitative Knowledge (PK)','Calculation and problem solving. A
            PM:['Mathematical Reasoning (PM)','Real-life context problems. About 90 s per question. Questions are in Indonesian.']};
 const MAXQ=30;
 let CFG={},X=null,EX=null,TM=null;
+window.__exq=()=>{const q=EX&&EX.qs&&EX.qs[EX.i];return q?{id:q.id,stem:q.stem||''}:null};   // dipakai tombol Report (app19.js)
 const isBank=()=>S.goal==='test_prep'&&BANK.includes(S.exam);
 const css=document.createElement('style');
 css.textContent=`.xchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}

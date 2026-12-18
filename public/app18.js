@@ -147,18 +147,23 @@ css.textContent=`
 @keyframes mpop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
 @keyframes mfade{from{opacity:0}to{opacity:1}}
 @keyframes mup{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}
-@keyframes stg{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes stg{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes mpage{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .pcard{animation:mpop .23s var(--eo) backwards}
 .pov,.ov{animation:mfade .2s ease-out backwards}
 .sheet{animation:mup .26s var(--eo) backwards}
 #nvmenu{animation:mpop .2s var(--eo) backwards;transform-origin:top right}
-.stg{animation:stg .3s var(--eo) backwards}
+.stg{animation:stg .42s var(--eo) backwards}
 .pg{animation:mpage .22s var(--eo) backwards}
+@keyframes barin{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+@keyframes barind{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bar.bin{animation:barin .42s var(--eo) backwards}
+@media (min-width:900px){.menu .bar.bin{animation-name:barind}}
+#nvfab{transition:opacity .2s ease,bottom .42s var(--eo)}
 .btn,.pill,.chip,.hbtn,.card.pick,.tc,.opt,.nvfq,.nvic,.x,.num,.nvsend,.tsend{transition:transform .4s var(--spring),background-color .15s,border-color .15s,box-shadow .2s,opacity .15s}
 .btn:active:not(:disabled),.pill:active,.chip:active,.hbtn:active,.card.pick:active,.tc:active,.opt:active,.nvfq:active,.nvic:active,.x:active,.num:active{transform:scale(.96)!important;transition-duration:.08s}
 @media (max-width:700px){body .sheet.tall>*{zoom:.92}}
-@media (prefers-reduced-motion:reduce){.pcard,.pov,.ov,.sheet,#nvmenu,.stg,.pg{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.pcard,.pov,.ov,.sheet,#nvmenu,.stg,.pg,.bar.bin{animation:none!important}#nvfab{transition:none}}
 `;
 document.head.appendChild(css);
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -166,7 +171,8 @@ let tap=null;
 addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button,a,[data-l]');if(!b)return;const r=b.getBoundingClientRect();tap={x:r.left+r.width/2,y:r.top+r.height/2};
   if(navigator.vibrate&&b.matches('.opt,.pill,.chip'))try{navigator.vibrate(8)}catch(x){}},true);
 const origin=el=>{if(!tap)return;const r=el.getBoundingClientRect();el.style.transformOrigin=(tap.x-r.left)+'px '+(tap.y-r.top)+'px'};
-const stagger=(els,step)=>{if(reduce)return;[...els].slice(0,14).forEach((el,i)=>{el.classList.remove('stg');void el.offsetWidth;el.style.animationDelay=(i*(step||50))+'ms';el.classList.add('stg')})};
+const STEP=75;
+const stagger=(els,step)=>{if(reduce)return;[...els].slice(0,14).forEach((el,i)=>{el.classList.remove('stg');void el.offsetWidth;el.style.animationDelay=Math.min(i*(step||STEP),800)+'ms';el.classList.add('stg')})};
 new MutationObserver(ms=>{
   for(const m of ms)for(const n of m.addedNodes){
     if(n.nodeType!==1)continue;
@@ -177,7 +183,7 @@ new MutationObserver(ms=>{
 const nvm=new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.id==='nvmenu'){n.style.transformOrigin='top right'}}});
 nvm.observe(document.body,{childList:true});
 /* Halaman baru: fade/rise; kartu: stagger 50 ms */
-let lastSig='',lastCards='',lastInput=0;
+let lastSig='',lastCards='',lastInput=0,hadBar=false;
 addEventListener('input',()=>{lastInput=Date.now()},true);
 const app=document.getElementById('app');
 new MutationObserver(()=>{
@@ -187,14 +193,18 @@ new MutationObserver(()=>{
   if(sig!==lastSig&&!reduce){lastSig=sig;[...app.children].filter(x=>!x.matches('.bar,.nvtop,style,script')).forEach(x=>x.classList.add('pg'))}
   const cards=app.querySelectorAll('.card.pick,.tc');
   const cs=[...cards].map(x=>x.textContent).join('~');
-  if(cards.length&&cs!==lastCards&&Date.now()-lastInput>600)stagger(cards,50);
+  if(cards.length&&cs!==lastCards&&Date.now()-lastInput>600)stagger(cards,STEP);
   lastCards=cs;
-  app.querySelectorAll('details.acc[open] .accb:not([data-st])').forEach(b=>{b.dataset.st='1';stagger(b.querySelectorAll('.path>*,.accb>.card,:scope>.card'),50)});
+  const mb=app.querySelector('.menu .bar');       /* tombol aksi baru muncul: naik dengan ease-out, bersamaan dengan Navigator */
+  if(mb&&!hadBar&&!reduce)mb.classList.add('bin');
+  hadBar=!!mb;
+  app.querySelectorAll('details.acc[open] .accb:not([data-st])').forEach(b=>{b.dataset.st='1';stagger(b.querySelectorAll('.path>*,.accb>.card,:scope>.card'),STEP)});
 }).observe(app,{childList:true});
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1&&n.id==='expanel')stagger(n.querySelectorAll('.card.pick,h2,.xchips'),STEP)}}).observe(app,{childList:true,subtree:true});
 document.addEventListener('toggle',e=>{
   const d=e.target;if(!(d&&d.matches&&d.matches('details.acc'))||!d.open)return;
   const b=d.querySelector('.accb');if(!b)return;
-  stagger(b.querySelectorAll('.path>*,.card,.lm'),50);
+  stagger(b.querySelectorAll('.path>*,.card,.lm'),STEP);
 },true);
 })();
 

@@ -838,7 +838,11 @@ def _make_lesson(concept,info):
     x=_LESSON_EXTRA.get(concept)
     if x:
         pr=pr.replace('180-230 words','300-380 words').replace('two short bullets','three short bullets')+'\n\n'+x
+    import time as _t
+    from app import usage
+    t0=_t.time()
     out=clients.nebius_client.chat.completions.create(model=model,messages=[{"role":"user","content":pr}])
+    usage.record(None,"lesson",model,out,ms=(_t.time()-t0)*1000)
     return (out.choices[0].message.content or '').strip()
 @router.get("/lesson/{concept}")
 def lesson(concept: str, request: Request):
@@ -891,19 +895,32 @@ def _who(student_id):
     return out
 
 
-def _tutor_call(clients, model, msgs, used=None):
-    fb = getattr(clients, "ORCHESTRATOR_MODEL", None)
-    for m in [model, model] + ([fb] if fb and fb != model else []):
+def _tutor_call(clients, model, msgs, used=None, sid=None):
+    """Model utama dicoba 2 kali (jeda singkat di antaranya). Kalau tetap gagal dan FALLBACK_MODEL
+    diisi, model cadangan dicoba sekali. Setiap percobaan (berhasil atau gagal) dicatat di llm_usage."""
+    import time as _t
+    from app import usage
+    fb = getattr(clients, "FALLBACK_MODEL", None)
+    tries = [model, model] + ([fb] if fb and fb != model else [])
+    cap = int(os.environ.get("TUTOR_MAX_TOKENS", "2000") or 2000)
+    for n, m in enumerate(tries):
+        t0 = _t.time()
         try:
-            r = clients.nebius_client.chat.completions.create(model=m, messages=msgs)
+            r = clients.nebius_client.chat.completions.create(model=m, messages=msgs, max_tokens=cap)
+            ms = (_t.time() - t0) * 1000
             t = _re.sub(r"<think>.*?</think>", "", r.choices[0].message.content or "", flags=_re.S).strip()
             if t:
+                usage.record(sid, "tutor", m, r, ms=ms)
                 if used is not None:
                     used.append(m)
                 return t
+            usage.record(sid, "tutor", m, r, ok=False, error="empty reply", ms=ms)
             print("tutor: empty reply from", m)
         except Exception as e:
-            print("tutor fallback, model failed:", m, repr(e)[:150])
+            usage.record(sid, "tutor", m, None, ok=False, error=repr(e), ms=(_t.time() - t0) * 1000)
+            print("tutor: model failed:", m, repr(e)[:150])
+        if n == 0 and len(tries) > 1:
+            _t.sleep(0.8)
     return "Sorry, the tutor is unavailable right now."
 
 
@@ -951,13 +968,14 @@ def tutor(req: TutorReq, request: Request):
         return blocked
     try:
         from app import clients  # impor lazy: server tetap menyala kalau nama konstanta berbeda
-        model = os.environ.get("TUTOR_MODEL") or getattr(clients, "MICROLESSON_MODEL", None) or clients.ORCHESTRATOR_MODEL
+        model = getattr(clients, "TUTOR_MODEL", None) or clients.ORCHESTRATOR_MODEL
         msgs = [{"role": "system", "content": TUTOR_SYS + "\n\nMATH FORMAT: write inline math as $...$ and display math as $$...$$. Never use backslash-parenthesis or backslash-bracket delimiters.\n\nCONTEXT\n" + _ctx(req.kind, req.data) + _who(req.student_id)}]
         msgs += [{"role": m.get("role"), "content": str(m.get("content"))[:1500]}
                  for m in req.history[-6:] if m.get("role") in ("user", "assistant")]
         msgs.append({"role": "user", "content": req.message[:800]})
         used = []
-        text = _tutor_call(clients, model, msgs, used)
+        from app.auth import student_of
+        text = _tutor_call(clients, model, msgs, used, sid=student_of(request) or req.student_id)
         from app.navigator import split_followups
         text, fu = split_followups(text)
         if not fu and req.kind == "question":

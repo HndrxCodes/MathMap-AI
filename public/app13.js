@@ -2,6 +2,7 @@
 // Baseline adaptif: satu soal per langkah, soal berikutnya ditentukan server (graf prasyarat).
 const _start=window.startTest;
 let AD=null;
+window.__adq=()=>{const q=AD&&AD.q;return q?{id:q.id,stem:q.stem||''}:null};   // dipakai tombol Report (app19.js)
 window.startTest=async function(){
   if(!(S.start&&S.start.mode==='gaps'))return _start.apply(this,arguments);
   const r=await api('/baseline/adaptive/start',{student_id:SID,topics:[]});
