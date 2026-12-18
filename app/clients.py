@@ -17,5 +17,7 @@ CLASSIFIER_MODEL = "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B"
 # Variabel lama TUTOR_MODEL di Vercel tidak dibaca lagi; ganti hanya lewat MM_TUTOR_MODEL kalau perlu.
 TUTOR_MODEL = os.getenv("MM_TUTOR_MODEL") or ORCHESTRATOR_MODEL
 MICROLESSON_MODEL = ORCHESTRATOR_MODEL
-# Model cadangan setelah 2 percobaan utama gagal. Kosong = tanpa cadangan (kandidat: Qwen3-30B-A3B-Instruct-2507).
-FALLBACK_MODEL = os.getenv("FALLBACK_MODEL") or None
+# Model cadangan setelah 2 percobaan utama gagal (Patch 0033). Ganti lewat FALLBACK_MODEL;
+# isi "off" untuk mematikan cadangan.
+_FB = (os.getenv("FALLBACK_MODEL") or "Qwen/Qwen3-30B-A3B-Instruct-2507").strip()
+FALLBACK_MODEL = None if _FB.lower() in ("off", "none", "-", "") else _FB
