@@ -235,9 +235,9 @@ def _run(sid, msg, hist):
     ctx = ""
     if g.get("study_minutes"):
         ctx = f"\nSTUDY PLAN: {g['study_minutes']} min/day" + (f", today is day {g['day']}" if g.get("day") else "")
-    base = [{"role": "system", "content": SYS + B._who(sid) + ctx}]
-    base += [{"role": m.get("role"), "content": str(m.get("content"))[:1200]}
-             for m in hist[-6:] if m.get("role") in ("user", "assistant")]
+    hist = [m for m in hist if m.get("role") in ("user", "assistant")]
+    base = [{"role": "system", "content": SYS + B._who(sid) + ctx + B.condense(hist[:-6][-14:])}]
+    base += [{"role": m.get("role"), "content": str(m.get("content"))[:1200]} for m in hist[-6:]]
     base.append({"role": "user", "content": msg[:600]})
     main = os.environ.get("NAV_MODEL") or clients.ORCHESTRATOR_MODEL
     models = [main, main]  # model utama dicoba 2 kali, lalu cadangan (kalau FALLBACK_MODEL diisi)

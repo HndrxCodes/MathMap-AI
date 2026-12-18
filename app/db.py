@@ -21,7 +21,7 @@ import threading
 DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 PG = bool(DATABASE_URL)
 SQLITE_PATH = os.environ.get("MATHMAP_DB", "mathmap.db")
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
 
 # ---------------------------------------------------------------- skema
 
@@ -65,6 +65,9 @@ _SQLITE_SCHEMA = [
         id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         student_id TEXT, kind TEXT, reason TEXT, message TEXT, ref TEXT, ctx TEXT, status TEXT DEFAULT 'new')""",
     "CREATE INDEX IF NOT EXISTS reports_time ON reports (created_at)",
+    """CREATE TABLE IF NOT EXISTS tutor_cache (
+        ckey TEXT PRIMARY KEY, reply TEXT NOT NULL, followups TEXT, model TEXT,
+        hits INTEGER DEFAULT 0, created_at TEXT DEFAULT CURRENT_TIMESTAMP)""",
     """CREATE TABLE IF NOT EXISTS rate_windows (
         student_id TEXT, pocket TEXT, start_at INTEGER NOT NULL, PRIMARY KEY (student_id, pocket))""",
 ]
@@ -118,6 +121,9 @@ _PG_SCHEMA = [
         id BIGSERIAL PRIMARY KEY, created_at TEXT DEFAULT ({_NOW}),
         student_id TEXT, kind TEXT, reason TEXT, message TEXT, ref TEXT, ctx TEXT, status TEXT DEFAULT 'new')""",
     "CREATE INDEX IF NOT EXISTS reports_time ON reports (created_at)",
+    """CREATE TABLE IF NOT EXISTS tutor_cache (
+        ckey TEXT PRIMARY KEY, reply TEXT NOT NULL, followups TEXT, model TEXT,
+        hits INTEGER DEFAULT 0, created_at TEXT DEFAULT CURRENT_TIMESTAMP)""",
     """CREATE TABLE IF NOT EXISTS rate_windows (
         student_id TEXT, pocket TEXT, start_at BIGINT NOT NULL, PRIMARY KEY (student_id, pocket))""",
     "ALTER TABLE accounts ADD COLUMN IF NOT EXISTS picture TEXT",

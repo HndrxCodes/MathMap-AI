@@ -74,7 +74,7 @@ window.ask=async function(text,opt){
   const hist=histOf({log:t.log.slice(0,-1)}).slice(0,-1);
   let r;
   if(navigator.onLine===false)r={error:'offline',reply:''};
-  else{try{r=await api('/tutor',{kind:t.kind,message:text,data:t.data,history:hist.slice(-6),student_id:SID},{quiet:true})}catch(e){r={error:'network',reply:''}}}
+  else{try{r=await api('/tutor',{kind:t.kind,message:text,data:t.data,history:hist.slice(-20),student_id:SID,regen:!!opt.regen},{quiet:true})}catch(e){r={error:'network',reply:''}}}
   t.busy=false;t.log=t.log.filter(m=>!m.pending);
   if(r.error||!r.reply)t.log.push({role:'bot',error:['rate_limited','offline','network'].includes(r.error)?r.error:'unavailable',text:r.reply||'',retry:{text}});
   else t.log.push({role:'bot',text:r.reply,followups:r.followups||[],model:r.model||''});
@@ -95,7 +95,7 @@ ov.addEventListener('click',async e=>{
   if(d.tredo||d.tretry){
     e.stopImmediatePropagation();const t=S.t;if(t.busy)return;
     if(d.tretry){const m=t.log[t.log.length-1];if(!m||!m.retry)return;t.log.pop();return ask(m.retry.text,{keep:true})}
-    const li=t.log.length-1,u=t.log[li-1];if(!u||u.role!=='me')return;t.log.pop();return ask(u.text,{keep:true});
+    const li=t.log.length-1,u=t.log[li-1];if(!u||u.role!=='me')return;t.log.pop();return ask(u.text,{keep:true,regen:true});
   }
 },true);
 })();
