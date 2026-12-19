@@ -9,7 +9,13 @@ const app=document.getElementById('app');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const pend=[];
-const tex=(el,s,d)=>{if(!el)return;if(window.katex){try{katex.render(s,el,{displayMode:!!d,throwOnError:false})}catch(e){el.textContent=s}}else{el.textContent=s;pend.push([el,s,d])}};
+const _km=(h,t,d)=>{const sp=document.createElement('span');try{katex.render(t,sp,{displayMode:!!d,throwOnError:false})}catch(e){sp.textContent=t}h.appendChild(sp)};
+const _flow=(el,s)=>{el.textContent='';el.classList.add('flow');let i=0,buf='';const flush=()=>{if(buf.trim()){_km(el,buf)}buf=''};
+  const txt=t=>{t.split(/(\$[^$]+\$)/).forEach(q=>{if(!q)return;if(q[0]==='$'&&q.length>2)_km(el,q.slice(1,-1));else el.appendChild(document.createTextNode(q))})};
+  while(i<s.length){if(s.startsWith('\\text{',i)){let d=1,j=i+6;while(j<s.length&&d){d+=(s[j]==='{')-(s[j]==='}');j++}flush();txt(s.slice(i+6,j-1));i=j}else{buf+=s[i];i++}}
+  flush()};
+const _longText=s=>/\\text\{[^{}]{24,}\}/.test(s);
+const tex=(el,s,d)=>{if(!el)return;if(window.katex){if(!d&&_longText(s)){_flow(el,s);return}try{katex.render(s,el,{displayMode:!!d,throwOnError:false})}catch(e){el.textContent=s}}else{el.textContent=s;pend.push([el,s,d])}};
 const rich=el=>window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],throwOnError:false});
 window.flush=()=>{while(pend.length){const p=pend.shift();tex(p[0],p[1],p[2])}rich(app)};
 let _ls=null;const show=h=>{const m=/<div class="stem">([\s\S]*?)<\/div>/.exec(h),k=m?m[1]:null,y=window.scrollY,same=k!==null&&k===_ls;_ls=k;app.innerHTML=h;scrollTo(0,same?y:0)};

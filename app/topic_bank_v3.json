@@ -564,7 +564,7 @@
    },
    "source": "original",
    "license": "MathMap-original",
-   "stem": "A submarine at \\(-120\\) m descends \\(35\\) m each minute for \\(3\\) minutes, then rises \\(50\\) m each minute for \\(2\\) minutes. What is its final depth in metres?",
+   "stem": "A submarine at \\(-120 \\,\\mathrm{m}\\) descends \\(35 \\,\\mathrm{m}\\) each minute for \\(3\\) minutes, then rises \\(50 \\,\\mathrm{m}\\) each minute for \\(2\\) minutes. What is its final depth in metres?",
    "math": "",
    "options": [
     {
@@ -595,7 +595,7 @@
      "text": "-175",
      "correct": false,
      "misconception": "INT-03",
-     "reason": "Used the rise of 50 m only once instead of for 2 minutes."
+     "reason": "Used the rise of \\(50 \\,\\mathrm{m}\\) only once instead of for 2 minutes."
     }
    ],
    "solution": "Descent: \\(3\\times(-35)=-105\\). Rise: \\(2\\times 50=+100\\). So \\(-120-105+100=-125\\)."
@@ -897,7 +897,7 @@
      "text": "1",
      "correct": false,
      "misconception": "FRAC-02",
-     "reason": "Cancelled the two 3s and treated what was left as equal."
+     "reason": "Cancelled the two \\(3s\\) and treated what was left as equal."
     }
    ],
    "solution": "Dividing by \\(\\frac{3}{8}\\) means multiplying by \\(\\frac{8}{3}\\): \\(\\frac{3}{4}\\times\\frac{8}{3}=2\\)."
@@ -1191,13 +1191,13 @@
      "text": "\\frac{5}{8}",
      "correct": false,
      "misconception": "FRAC-05",
-     "reason": "Compared only 5/8 with 3/5 and stopped."
+     "reason": "Compared only \\(5/8\\) with \\(3/5\\) and stopped."
     },
     {
      "text": "\\frac{7}{11}",
      "correct": false,
      "misconception": "FRAC-05",
-     "reason": "Compared 7/11 with 12/19 and stopped after the first pair."
+     "reason": "Compared \\(7/11\\) with \\(12/19\\) and stopped after the first pair."
     }
    ],
    "solution": "Convert to decimals: \\(\\frac{9}{14}\\approx0.643\\), \\(\\frac{12}{19}\\approx0.632\\), \\(\\frac{3}{5}=0.6\\), \\(\\frac{5}{8}=0.625\\), \\(\\frac{7}{11}\\approx0.636\\). The greatest is \\(\\frac{9}{14}\\)."
@@ -1366,7 +1366,7 @@
    },
    "source": "original",
    "license": "MathMap-original",
-   "stem": "A rope of \\(7.2\\) m is cut into pieces that are each \\(0.45\\) m long. How many pieces are there?",
+   "stem": "A rope of \\(7.2 \\,\\mathrm{m}\\) is cut into pieces that are each \\(0.45 \\,\\mathrm{m}\\) long. How many pieces are there?",
    "math": "",
    "options": [
     {
@@ -1435,7 +1435,7 @@
      "text": "\\frac{2}{5},\\ \\frac{3}{8},\\ 37\\%,\\ 0.38",
      "correct": false,
      "misconception": "FRAC-05",
-     "reason": "Ordered the fractions by denominator alone and placed 2/5 first."
+     "reason": "Ordered the fractions by denominator alone and placed \\(2/5\\) first."
     },
     {
      "text": "0.38,\\ 37\\%,\\ \\frac{3}{8},\\ \\frac{2}{5}",
@@ -1531,7 +1531,7 @@
      "text": "\\frac{4}{3}",
      "correct": false,
      "misconception": "ALG-04",
-     "reason": "Moved the 7 across the equals sign without changing its sign (using 11 - 7)."
+     "reason": "Moved the 7 across the equals sign without changing its sign (using \\(11 - 7\\))."
     },
     {
      "text": "-\\frac{10}{3}",
@@ -2883,7 +2883,7 @@
      "text": "4000",
      "correct": false,
      "misconception": "EXP-09",
-     "reason": "Multiplied by 2 four times in a row as one product: 500 x 2 x 4."
+     "reason": "Multiplied by 2 four times in a row as one product: \\(500 \\times 2 \\times 4\\)."
     },
     {
      "text": "6000",
@@ -3147,7 +3147,7 @@
      "text": "1000",
      "correct": false,
      "misconception": "LOG-09",
-     "reason": "Gave the number inside the log."
+     "reason": "Gave the number inside the \\(\\log\\)."
     },
     {
      "text": "4",
@@ -3197,7 +3197,7 @@
      "text": "undefined",
      "correct": false,
      "misconception": "LOG-07",
-     "reason": "Thought the log of 1 does not exist."
+     "reason": "Thought the \\(\\log\\) of 1 does not exist."
     },
     {
      "text": "\\frac{1}{5}",
@@ -3347,7 +3347,7 @@
      "text": "27",
      "correct": false,
      "misconception": "LOG-10",
-     "reason": "Divided correctly to get 27 but forgot to take the log."
+     "reason": "Divided correctly to get 27 but forgot to take the \\(\\log\\)."
     },
     {
      "text": "2",
@@ -3385,7 +3385,7 @@
      "text": "\\left(\\log_2 5\\right)^3",
      "correct": false,
      "misconception": "LOG-02",
-     "reason": "Cubed the log instead of moving the power in front."
+     "reason": "Cubed the \\(\\log\\) instead of moving the power in front."
     },
     {
      "text": "5\\log_2 3",
@@ -3397,7 +3397,7 @@
      "text": "\\log_2 15",
      "correct": false,
      "misconception": "LOG-08",
-     "reason": "Multiplied the number by the power inside the log."
+     "reason": "Multiplied the number by the power inside the \\(\\log\\)."
     },
     {
      "text": "\\log_2 5+3",
@@ -3485,7 +3485,7 @@
      "text": "x=\\frac{20}{2}",
      "correct": false,
      "misconception": "LOG-09",
-     "reason": "Divided 20 by 2 instead of using a log."
+     "reason": "Divided 20 by 2 instead of using a \\(\\log\\)."
     },
     {
      "text": "x=\\log_{20}2",
@@ -3497,7 +3497,7 @@
      "text": "x=\\sqrt{20}",
      "correct": false,
      "misconception": "LOG-09",
-     "reason": "Took a root instead of a log."
+     "reason": "Took a root instead of a \\(\\log\\)."
     },
     {
      "text": "x=20-2",
@@ -3535,7 +3535,7 @@
      "text": "1.5",
      "correct": false,
      "misconception": "LOG-01",
-     "reason": "Wrote 12 as 2 x 3 x 2 but added 0.3 + 0.5 + 0.5 by mistake."
+     "reason": "Wrote 12 as \\(2 \\times 3 \\times 2\\) but added \\(0.3 + 0.5 + 0.5\\) by mistake."
     },
     {
      "text": "0.8",
@@ -3547,7 +3547,7 @@
      "text": "0.9",
      "correct": false,
      "misconception": "LOG-08",
-     "reason": "Added 0.3 + 0.5 and then 0.1 by mistake."
+     "reason": "Added \\(0.3 + 0.5\\) and then 0.1 by mistake."
     },
     {
      "text": "0.15",
@@ -3635,7 +3635,7 @@
      "text": "-1",
      "correct": false,
      "misconception": "LOG-06",
-     "reason": "Found a root of the quadratic that makes the log undefined."
+     "reason": "Found a root of the quadratic that makes the \\(\\log\\) undefined."
     },
     {
      "text": "3 \\text{ or } -1",
@@ -3735,13 +3735,13 @@
      "text": "\\log_3 9",
      "correct": false,
      "misconception": "LOG-02",
-     "reason": "Treated the quotient of logs as the log of a quotient."
+     "reason": "Treated the quotient of logs as the \\(\\log\\) of a quotient."
     },
     {
      "text": "9",
      "correct": false,
      "misconception": "LOG-05",
-     "reason": "Divided inside the logs but forgot to take the log."
+     "reason": "Divided inside the logs but forgot to take the \\(\\log\\)."
     },
     {
      "text": "72",
@@ -3835,19 +3835,19 @@
      "text": "5a",
      "correct": false,
      "misconception": "LOG-08",
-     "reason": "Multiplied the log of 2 by 5."
+     "reason": "Multiplied the \\(\\log\\) of 2 by 5."
     },
     {
      "text": "a+25",
      "correct": false,
      "misconception": "LOG-01",
-     "reason": "Added the numbers inside the log."
+     "reason": "Added the numbers inside the \\(\\log\\)."
     },
     {
      "text": "2a",
      "correct": false,
      "misconception": "LOG-08",
-     "reason": "Doubled the log."
+     "reason": "Doubled the \\(\\log\\)."
     },
     {
      "text": "1+a",
@@ -3887,7 +3887,7 @@
      "text": "x(x+5x)",
      "correct": false,
      "misconception": "FACT-01",
-     "reason": "Took out x but did not divide the second term."
+     "reason": "Took out \\(x\\) but did not divide the second term."
     },
     {
      "text": "5(x+x)",
@@ -3899,7 +3899,7 @@
      "text": "x^2(1+5)",
      "correct": false,
      "misconception": "FACT-01",
-     "reason": "Treated the x in 5x as x squared."
+     "reason": "Treated the \\(x\\) in \\(5x\\) as \\(x\\) squared."
     },
     {
      "text": "(x+5)(x+5)",
@@ -4387,7 +4387,7 @@
      "text": "2x(x-4)",
      "correct": false,
      "misconception": "FACT-04",
-     "reason": "Factored out 2x but stopped without factoring the squares."
+     "reason": "Factored out \\(2x\\) but stopped without factoring the squares."
     },
     {
      "text": "2x(x-2)^2",
@@ -4449,7 +4449,7 @@
      "text": "\\frac{-9}{x-12}",
      "correct": false,
      "misconception": "FRAC-02",
-     "reason": "Cancelled the x squared terms across the sum."
+     "reason": "Cancelled the \\(x\\) squared terms across the sum."
     },
     {
      "text": "\\frac{x}{x+4}",
@@ -4739,7 +4739,7 @@
      "text": "x=4 \\text{ only}",
      "correct": false,
      "misconception": "QUAD-02",
-     "reason": "Lost the root x = 0."
+     "reason": "Lost the root \\(x = 0\\)."
     },
     {
      "text": "x=0 \\text{ or } x=-4",
@@ -4795,7 +4795,7 @@
      "text": "x=15",
      "correct": false,
      "misconception": "QUAD-05",
-     "reason": "Computed 16 - 1 and gave that as the answer."
+     "reason": "Computed \\(16 - 1\\) and gave that as the answer."
     },
     {
      "text": "x=4 \\text{ or } x=-4",
@@ -4845,7 +4845,7 @@
      "text": "x=2 \\text{ or } x=1",
      "correct": false,
      "misconception": "FACT-05",
-     "reason": "Ignored the coefficient 2 on x squared."
+     "reason": "Ignored the coefficient 2 on \\(x\\) squared."
     },
     {
      "text": "x=4 \\text{ or } x=-1",
@@ -4907,7 +4907,7 @@
      "text": "4",
      "correct": false,
      "misconception": "QUAD-06",
-     "reason": "Used the coefficient of x as the number of solutions."
+     "reason": "Used the coefficient of \\(x\\) as the number of solutions."
     }
    ],
    "solution": "\\(\\Delta=16-20=-4<0\\), so there are no real solutions."
@@ -4939,7 +4939,7 @@
      "text": "x=-2\\pm\\sqrt{3}",
      "correct": false,
      "misconception": "QUAD-03",
-     "reason": "Used b instead of minus b."
+     "reason": "Used \\(b\\) instead of minus \\(b\\)."
     },
     {
      "text": "x=2\\pm\\sqrt{5}",
@@ -4951,13 +4951,13 @@
      "text": "x=4\\pm\\sqrt{12}",
      "correct": false,
      "misconception": "QUAD-03",
-     "reason": "Forgot to divide by 2a."
+     "reason": "Forgot to divide by \\(2a\\)."
     },
     {
      "text": "x=2\\pm\\sqrt{15}",
      "correct": false,
      "misconception": "QUAD-03",
-     "reason": "Computed the discriminant as 16 - 1 instead of 16 - 4."
+     "reason": "Computed the discriminant as \\(16 - 1\\) instead of \\(16 - 4\\)."
     }
    ],
    "solution": "\\(x=\\frac{4\\pm\\sqrt{16-4}}{2}=2\\pm\\sqrt3\\)."
@@ -5039,7 +5039,7 @@
      "text": "-8",
      "correct": false,
      "misconception": "FACT-08",
-     "reason": "Took the sum as the coefficient of x without changing the sign."
+     "reason": "Took the sum as the coefficient of \\(x\\) without changing the sign."
     },
     {
      "text": "15",
@@ -5057,7 +5057,7 @@
      "text": "7",
      "correct": false,
      "misconception": "FACT-08",
-     "reason": "Computed 15 - 8 instead of using the roots."
+     "reason": "Computed \\(15 - 8\\) instead of using the roots."
     }
    ],
    "solution": "Roots are 3 and 5; the sum is \\(8\\)."
@@ -5095,13 +5095,13 @@
      "text": "x=0 \\text{ or } x=-2",
      "correct": false,
      "misconception": "QUAD-04",
-     "reason": "Factored x(x+2) and set the right side aside."
+     "reason": "Factored \\(x(x+2)\\) and set the right side aside."
     },
     {
      "text": "x=15 \\text{ or } x=-2",
      "correct": false,
      "misconception": "QUAD-04",
-     "reason": "Used x(x+2)=15 with each factor equal to 15."
+     "reason": "Used \\(x(x+2)=15\\) with each factor equal to 15."
     },
     {
      "text": "x=3 \\text{ only}",
@@ -5239,13 +5239,13 @@
      "text": "3",
      "correct": false,
      "misconception": "QUAD-06",
-     "reason": "Used k = 3 from the square root of 9."
+     "reason": "Used \\(k = 3\\) from the square root of 9."
     },
     {
      "text": "9",
      "correct": false,
      "misconception": "QUAD-06",
-     "reason": "Took k as the constant term."
+     "reason": "Took \\(k\\) as the constant term."
     },
     {
      "text": "18",
@@ -5257,7 +5257,7 @@
      "text": "36",
      "correct": false,
      "misconception": "QUAD-06",
-     "reason": "Gave k squared instead of k."
+     "reason": "Gave \\(k\\) squared instead of \\(k\\)."
     }
    ],
    "solution": "\\(\\Delta=k^2-36=0\\), so \\(k=6\\) for \\(k>0\\)."
@@ -5339,13 +5339,13 @@
      "text": "3",
      "correct": false,
      "misconception": "QUAD-07",
-     "reason": "Gave the x-coordinate of the vertex."
+     "reason": "Gave the \\(x\\)-coordinate of the vertex."
     },
     {
      "text": "-4",
      "correct": false,
      "misconception": "QUAD-07",
-     "reason": "Gave the y-intercept."
+     "reason": "Gave the \\(y\\)-intercept."
     },
     {
      "text": "9",
@@ -5991,7 +5991,7 @@
      "text": "x\\leq -2 \\text{ or } x\\geq 1",
      "correct": false,
      "misconception": "INEQ-02",
-     "reason": "Included x = -2 where the fraction is undefined."
+     "reason": "Included \\(x = -2\\) where the fraction is undefined."
     },
     {
      "text": "-2<x\\leq 1",
@@ -6243,7 +6243,7 @@
      "text": "26",
      "correct": false,
      "misconception": "RATIO-01",
-     "reason": "Added 24 to 2 because 36 - 12 = 24."
+     "reason": "Added 24 to 2 because \\(36 - 12 = 24\\)."
     },
     {
      "text": "4",
@@ -6405,7 +6405,7 @@
      "text": "40",
      "correct": false,
      "misconception": "RATIO-04",
-     "reason": "Used 2 + 3 as 1.5 parts."
+     "reason": "Used \\(2 + 3\\) as 1.5 parts."
     },
     {
      "text": "20",
@@ -6514,7 +6514,7 @@
      "reason": "Divided distance by 2."
     }
    ],
-   "solution": "\\(150\\div 2.5=60\\) km/h."
+   "solution": "\\(150\\div 2.5=60\\) km/\\(h\\)."
   },
   {
    "id": "RATIO-T09",
@@ -6895,7 +6895,7 @@
      "text": "3",
      "correct": false,
      "misconception": "SYS-05",
-     "reason": "Gave y instead of x."
+     "reason": "Gave \\(y\\) instead of \\(x\\)."
     },
     {
      "text": "8",
@@ -6945,13 +6945,13 @@
      "text": "3",
      "correct": false,
      "misconception": "SYS-05",
-     "reason": "Gave x instead of y."
+     "reason": "Gave \\(x\\) instead of \\(y\\)."
     },
     {
      "text": "9",
      "correct": false,
      "misconception": "SYS-01",
-     "reason": "Took the total as y."
+     "reason": "Took the total as \\(y\\)."
     },
     {
      "text": "4.5",
@@ -7007,7 +7007,7 @@
      "text": "(1,4)",
      "correct": false,
      "misconception": "SYS-05",
-     "reason": "Swapped x and y in the intersection point."
+     "reason": "Swapped \\(x\\) and \\(y\\) in the intersection point."
     },
     {
      "text": "(2,3)",
@@ -7095,7 +7095,7 @@
      "text": "\\frac{9}{5}",
      "correct": false,
      "misconception": "SYS-05",
-     "reason": "Gave y instead of x."
+     "reason": "Gave \\(y\\) instead of \\(x\\)."
     },
     {
      "text": "\\frac{12}{5}",
@@ -7145,7 +7145,7 @@
      "text": "2",
      "correct": false,
      "misconception": "SYS-05",
-     "reason": "Gave y instead of x."
+     "reason": "Gave \\(y\\) instead of \\(x\\)."
     },
     {
      "text": "8",
@@ -7213,7 +7213,7 @@
      "text": "8",
      "correct": false,
      "misconception": "SYS-06",
-     "reason": "Used 22 - 18 = 4 doubled."
+     "reason": "Used \\(22 - 18 = 4\\) doubled."
     }
    ],
    "solution": "Subtract: \\(a-c=4\\). With \\(3a+2c=22\\): \\(5a=30\\), \\(a=6\\)."
@@ -7345,7 +7345,7 @@
      "text": "5",
      "correct": false,
      "misconception": "SYS-05",
-     "reason": "Gave y instead of x."
+     "reason": "Gave \\(y\\) instead of \\(x\\)."
     },
     {
      "text": "1",
@@ -7463,7 +7463,7 @@
      "text": "5",
      "correct": false,
      "misconception": "SYS-06",
-     "reason": "Halved b instead of working through the equations."
+     "reason": "Halved \\(b\\) instead of working through the equations."
     }
    ],
    "solution": "\\(b+c=12\\), \\(b-c=8\\), so \\(b=10\\)."
@@ -7495,7 +7495,7 @@
      "text": "\\frac{18}{5}",
      "correct": false,
      "misconception": "SYS-05",
-     "reason": "Gave y instead of x."
+     "reason": "Gave \\(y\\) instead of \\(x\\)."
     },
     {
      "text": "6",
@@ -7513,7 +7513,7 @@
      "text": "8",
      "correct": false,
      "misconception": "SYS-01",
-     "reason": "Used x/2 = 4 instead of working through the equations."
+     "reason": "Used \\(x/2 = 4\\) instead of working through the equations."
     }
    ],
    "solution": "\\(3x+2y=24\\) and \\(y=x-2\\): \\(5x=28\\)."
@@ -7545,13 +7545,13 @@
      "text": "3",
      "correct": false,
      "misconception": "SYS-04",
-     "reason": "Took k from the coefficient of x."
+     "reason": "Took \\(k\\) from the coefficient of \\(x\\)."
     },
     {
      "text": "2",
      "correct": false,
      "misconception": "SYS-04",
-     "reason": "Copied the y coefficient."
+     "reason": "Copied the \\(y\\) coefficient."
     },
     {
      "text": "4",
@@ -7582,7 +7582,7 @@
    },
    "source": "original",
    "license": "MathMap-original",
-   "stem": "A mixture: x litres of 10% juice plus y litres of 40% juice makes 12 litres of 20% juice. What is y?",
+   "stem": "A mixture: \\(x\\) litres of 10% juice plus \\(y\\) litres of 40% juice makes 12 litres of 20% juice. What is \\(y\\)?",
    "math": "",
    "options": [
     {
@@ -7595,7 +7595,7 @@
      "text": "8",
      "correct": false,
      "misconception": "SYS-05",
-     "reason": "Gave x instead of working through the equations."
+     "reason": "Gave \\(x\\) instead of working through the equations."
     },
     {
      "text": "6",
@@ -7684,7 +7684,7 @@
    },
    "source": "original",
    "license": "MathMap-original",
-   "stem": "Where does the line \\(y=2x+6\\) cross the x-axis?",
+   "stem": "Where does the line \\(y=2x+6\\) cross the \\(x\\)-axis?",
    "math": "",
    "options": [
     {
@@ -7697,25 +7697,25 @@
      "text": "(0,6)",
      "correct": false,
      "misconception": "COORD-03",
-     "reason": "Gave the y-intercept instead of the x-intercept."
+     "reason": "Gave the \\(y\\)-intercept instead of the \\(x\\)-intercept."
     },
     {
      "text": "(3,0)",
      "correct": false,
      "misconception": "COORD-03",
-     "reason": "Solved 2x - 6 = 0 and lost the sign."
+     "reason": "Solved \\(2x - 6 = 0\\) and lost the sign."
     },
     {
      "text": "(0,-3)",
      "correct": false,
      "misconception": "COORD-03",
-     "reason": "Swapped the coordinates of the x-intercept."
+     "reason": "Swapped the coordinates of the \\(x\\)-intercept."
     },
     {
      "text": "(6,0)",
      "correct": false,
      "misconception": "COORD-09",
-     "reason": "Used the constant term as the x value."
+     "reason": "Used the constant term as the \\(x\\) value."
     }
    ],
    "solution": "Set \\(y=0\\): \\(2x+6=0\\), \\(x=-3\\)."
@@ -7784,7 +7784,7 @@
    },
    "source": "original",
    "license": "MathMap-original",
-   "stem": "What is the y-intercept of \\(y=-3x+5\\)?",
+   "stem": "What is the \\(y\\)-intercept of \\(y=-3x+5\\)?",
    "math": "",
    "options": [
     {
@@ -7797,13 +7797,13 @@
      "text": "-3",
      "correct": false,
      "misconception": "COORD-09",
-     "reason": "Read the slope as the y-intercept."
+     "reason": "Read the slope as the \\(y\\)-intercept."
     },
     {
      "text": "\\frac{5}{3}",
      "correct": false,
      "misconception": "COORD-03",
-     "reason": "Gave the x-intercept instead of the y-intercept."
+     "reason": "Gave the \\(x\\)-intercept instead of the \\(y\\)-intercept."
     },
     {
      "text": "-5",
@@ -7818,7 +7818,7 @@
      "reason": "Added the slope and the intercept."
     }
    ],
-   "solution": "In \\(y=mx+c\\) the y-intercept is \\(c=5\\)."
+   "solution": "In \\(y=mx+c\\) the \\(y\\)-intercept is \\(c=5\\)."
   },
   {
    "id": "COORD-T05",
@@ -7853,7 +7853,7 @@
      "text": "y=3x+7",
      "correct": false,
      "misconception": "COORD-09",
-     "reason": "Used a y-value from a point as the intercept."
+     "reason": "Used a \\(y\\)-value from a point as the intercept."
     },
     {
      "text": "y=6x+1",
@@ -7953,13 +7953,13 @@
      "text": "\\text{3 units up}",
      "correct": false,
      "misconception": "COORD-10",
-     "reason": "Applied the shift to the y-axis."
+     "reason": "Applied the shift to the \\(y\\)-axis."
     },
     {
      "text": "\\text{3 units down}",
      "correct": false,
      "misconception": "COORD-10",
-     "reason": "Applied the shift to the y-axis and reversed it."
+     "reason": "Applied the shift to the \\(y\\)-axis and reversed it."
     },
     {
      "text": "\\text{stretched by 3}",
@@ -8034,7 +8034,7 @@
    },
    "source": "original",
    "license": "MathMap-original",
-   "stem": "A line has slope \\(-2\\) and passes through \\((1,5)\\). Where does it cross the y-axis?",
+   "stem": "A line has slope \\(-2\\) and passes through \\((1,5)\\). Where does it cross the \\(y\\)-axis?",
    "math": "",
    "options": [
     {
@@ -8053,7 +8053,7 @@
      "text": "5",
      "correct": false,
      "misconception": "COORD-09",
-     "reason": "Used the y-value as the intercept."
+     "reason": "Used the \\(y\\)-value as the intercept."
     },
     {
      "text": "-2",
@@ -8065,7 +8065,7 @@
      "text": "\\frac{7}{2}",
      "correct": false,
      "misconception": "COORD-03",
-     "reason": "Gave the x-intercept."
+     "reason": "Gave the \\(x\\)-intercept."
     }
    ],
    "solution": "\\(y=-2x+c\\); \\(5=-2+c\\), so \\(c=7\\)."
@@ -8097,7 +8097,7 @@
      "text": "(5,2)",
      "correct": false,
      "misconception": "COORD-09",
-     "reason": "Swapped x and y in the intersection point."
+     "reason": "Swapped \\(x\\) and \\(y\\) in the intersection point."
     },
     {
      "text": "(8,23)",
@@ -8109,13 +8109,13 @@
      "text": "(0,-1)",
      "correct": false,
      "misconception": "COORD-09",
-     "reason": "Gave the y-intercept of one line."
+     "reason": "Gave the \\(y\\)-intercept of one line."
     },
     {
      "text": "(7,0)",
      "correct": false,
      "misconception": "COORD-03",
-     "reason": "Gave the x-intercept of one line."
+     "reason": "Gave the \\(x\\)-intercept of one line."
     }
    ],
    "solution": "\\(3x-1=-x+7\\), \\(x=2\\), \\(y=5\\)."
@@ -8238,7 +8238,7 @@
    },
    "source": "original",
    "license": "MathMap-original",
-   "stem": "Line \\(L\\) passes through \\((2,3)\\) perpendicular to \\(y=\\frac{x}{2}+1\\). Where does \\(L\\) cross the y-axis?",
+   "stem": "Line \\(L\\) passes through \\((2,3)\\) perpendicular to \\(y=\\frac{x}{2}+1\\). Where does \\(L\\) cross the \\(y\\)-axis?",
    "math": "",
    "options": [
     {
@@ -8263,7 +8263,7 @@
      "text": "3",
      "correct": false,
      "misconception": "COORD-09",
-     "reason": "Used the y-value of the given point as the intercept."
+     "reason": "Used the \\(y\\)-value of the given point as the intercept."
     },
     {
      "text": "-1",
@@ -8301,19 +8301,19 @@
      "text": "(4,5)",
      "correct": false,
      "misconception": "COORD-05",
-     "reason": "Swapped the x and y coordinates of the missing vertex."
+     "reason": "Swapped the \\(x\\) and \\(y\\) coordinates of the missing vertex."
     },
     {
      "text": "(1,5)",
      "correct": false,
      "misconception": "COORD-05",
-     "reason": "Used the y-value of R plus one instead of the y-value of R."
+     "reason": "Used the \\(y\\)-value of R plus one instead of the \\(y\\)-value of R."
     },
     {
      "text": "(5,5)",
      "correct": false,
      "misconception": "COORD-05",
-     "reason": "Added the side lengths 4 and 1 to the x-coordinate."
+     "reason": "Added the side lengths 4 and 1 to the \\(x\\)-coordinate."
     },
     {
      "text": "(4,1)",
@@ -8322,7 +8322,7 @@
      "reason": "Placed the vertex below Q instead of above P."
     }
    ],
-   "solution": "S shares x with P and y with R: \\((1,4)\\).",
+   "solution": "S shares \\(x\\) with P and \\(y\\) with R: \\((1,4)\\).",
    "figure": {
     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" font-family=\"sans-serif\" font-size=\"14\"><line x1=\"30.0\" y1=\"184.28571428571428\" x2=\"290.0\" y2=\"184.28571428571428\"/><line x1=\"67.14285714285714\" y1=\"210.0\" x2=\"67.14285714285714\" y2=\"30.0\"/><line x1=\"104.28571428571429\" y1=\"180.28571428571428\" x2=\"104.28571428571429\" y2=\"188.28571428571428\" stroke-width=\"1\"/><text x=\"100.28571428571429\" y=\"202.28571428571428\" stroke=\"none\" fill=\"currentColor\" font-size=\"11\">1</text><line x1=\"63.14285714285714\" y1=\"158.57142857142856\" x2=\"71.14285714285714\" y2=\"158.57142857142856\" stroke-width=\"1\"/><text x=\"49.14285714285714\" y=\"162.57142857142856\" stroke=\"none\" fill=\"currentColor\" font-size=\"11\">1</text><line x1=\"141.42857142857144\" y1=\"180.28571428571428\" x2=\"141.42857142857144\" y2=\"188.28571428571428\" stroke-width=\"1\"/><text x=\"137.42857142857144\" y=\"202.28571428571428\" stroke=\"none\" fill=\"currentColor\" font-size=\"11\">2</text><line x1=\"63.14285714285714\" y1=\"132.85714285714286\" x2=\"71.14285714285714\" y2=\"132.85714285714286\" stroke-width=\"1\"/><text x=\"49.14285714285714\" y=\"136.85714285714286\" stroke=\"none\" fill=\"currentColor\" font-size=\"11\">2</text><line x1=\"178.57142857142858\" y1=\"180.28571428571428\" x2=\"178.57142857142858\" y2=\"188.28571428571428\" stroke-width=\"1\"/><text x=\"174.57142857142858\" y=\"202.28571428571428\" stroke=\"none\" fill=\"currentColor\" font-size=\"11\">3</text><line x1=\"63.14285714285714\" y1=\"107.14285714285714\" x2=\"71.14285714285714\" y2=\"107.14285714285714\" stroke-width=\"1\"/><text x=\"49.14285714285714\" y=\"111.14285714285714\" stroke=\"none\" fill=\"currentColor\" font-size=\"11\">3</text><line x1=\"215.71428571428572\" y1=\"180.28571428571428\" x2=\"215.71428571428572\" y2=\"188.28571428571428\" stroke-width=\"1\"/><text x=\"211.71428571428572\" y=\"202.28571428571428\" stroke=\"none\" fill=\"currentColor\" font-size=\"11\">4</text><line x1=\"63.14285714285714\" y1=\"81.42857142857142\" x2=\"71.14285714285714\" y2=\"81.42857142857142\" stroke-width=\"1\"/><text x=\"49.14285714285714\" y=\"85.42857142857142\" stroke=\"none\" fill=\"currentColor\" font-size=\"11\">4</text><line x1=\"252.8571428571429\" y1=\"180.28571428571428\" x2=\"252.8571428571429\" y2=\"188.28571428571428\" stroke-width=\"1\"/><text x=\"248.8571428571429\" y=\"202.28571428571428\" stroke=\"none\" fill=\"currentColor\" font-size=\"11\">5</text><line x1=\"63.14285714285714\" y1=\"55.71428571428572\" x2=\"71.14285714285714\" y2=\"55.71428571428572\" stroke-width=\"1\"/><text x=\"49.14285714285714\" y=\"59.71428571428572\" stroke=\"none\" fill=\"currentColor\" font-size=\"11\">5</text><line x1=\"290.0\" y1=\"180.28571428571428\" x2=\"290.0\" y2=\"188.28571428571428\" stroke-width=\"1\"/><text x=\"286.0\" y=\"202.28571428571428\" stroke=\"none\" fill=\"currentColor\" font-size=\"11\">6</text><line x1=\"63.14285714285714\" y1=\"30.0\" x2=\"71.14285714285714\" y2=\"30.0\" stroke-width=\"1\"/><text x=\"49.14285714285714\" y=\"34.0\" stroke=\"none\" fill=\"currentColor\" font-size=\"11\">6</text><line x1=\"104.28571428571429\" y1=\"158.57142857142856\" x2=\"252.8571428571429\" y2=\"158.57142857142856\" stroke-width=\"2.5\"/><line x1=\"252.8571428571429\" y1=\"158.57142857142856\" x2=\"252.8571428571429\" y2=\"81.42857142857142\" stroke-width=\"2.5\"/><circle cx=\"104.28571428571429\" cy=\"158.57142857142856\" r=\"4\" fill=\"currentColor\"/><text x=\"111.28571428571429\" y=\"151.57142857142856\" stroke=\"none\" fill=\"currentColor\">P</text><circle cx=\"252.8571428571429\" cy=\"158.57142857142856\" r=\"4\" fill=\"currentColor\"/><text x=\"259.8571428571429\" y=\"151.57142857142856\" stroke=\"none\" fill=\"currentColor\">Q</text><circle cx=\"252.8571428571429\" cy=\"81.42857142857142\" r=\"4\" fill=\"currentColor\"/><text x=\"259.8571428571429\" y=\"74.42857142857142\" stroke=\"none\" fill=\"currentColor\">R</text></svg>",
     "alt": "Coordinate grid showing P at (1,1), Q at (5,1) and R at (5,4) joined by two segments. Figure not drawn to scale."
@@ -8373,7 +8373,7 @@
      "text": "2",
      "correct": false,
      "misconception": "COORD-08",
-     "reason": "Gave the slope instead of solving for a."
+     "reason": "Gave the slope instead of solving for \\(a\\)."
     }
    ],
    "solution": "\\(\\frac{8-2}{4-a}=2\\), so \\(4-a=3\\), \\(a=1\\)."
@@ -8407,13 +8407,13 @@
      "text": "12",
      "correct": false,
      "misconception": "FUNC-04",
-     "reason": "Multiplied f by x instead of substituting 4 into the rule."
+     "reason": "Multiplied \\(f\\) by \\(x\\) instead of substituting 4 into the rule."
     },
     {
      "text": "14",
      "correct": false,
      "misconception": "FUNC-04",
-     "reason": "Computed 3 x 4 + 2, changing the sign of the constant."
+     "reason": "Computed \\(3 \\times 4 + 2\\), changing the sign of the constant."
     },
     {
      "text": "1",
@@ -8457,7 +8457,7 @@
      "text": "-8",
      "correct": false,
      "misconception": "FUNC-07",
-     "reason": "Substituted -3 without parentheses, so x^2 became -9."
+     "reason": "Substituted -3 without parentheses, so \\(x^2\\) became -9."
     },
     {
      "text": "-10",
@@ -8469,13 +8469,13 @@
      "text": "8",
      "correct": false,
      "misconception": "FUNC-07",
-     "reason": "Computed (-3)^2 as 9 and subtracted 1."
+     "reason": "Computed \\((-3)^2\\) as 9 and subtracted 1."
     },
     {
      "text": "-5",
      "correct": false,
      "misconception": "FUNC-07",
-     "reason": "Computed -3 x 2 + 1."
+     "reason": "Computed \\(-3 \\times 2 + 1\\)."
     }
    ],
    "solution": "\\(g(-3)=(-3)^2+1=10\\)."
@@ -8528,7 +8528,7 @@
      "reason": "Thought odd powers cannot define a function."
     }
    ],
-   "solution": "\\(x=y^2\\) gives two y-values for \\(x=4\\), which fails the vertical line test."
+   "solution": "\\(x=y^2\\) gives two \\(y\\)-values for \\(x=4\\), which fails the vertical line test."
   },
   {
    "id": "FUNC-T04",
@@ -8557,7 +8557,7 @@
      "text": "x\\neq 0",
      "correct": false,
      "misconception": "FUNC-03",
-     "reason": "Excluded x = 0 instead of the zero of the denominator."
+     "reason": "Excluded \\(x = 0\\) instead of the zero of the denominator."
     },
     {
      "text": "x>2",
@@ -8607,25 +8607,25 @@
      "text": "49",
      "correct": false,
      "misconception": "FUNC-02",
-     "reason": "Reversed the order of composition and computed g(f(3))."
+     "reason": "Reversed the order of composition and computed \\(g(f(3))\\)."
     },
     {
      "text": "7",
      "correct": false,
      "misconception": "FUNC-04",
-     "reason": "Computed f(3) only."
+     "reason": "Computed \\(f(3)\\) only."
     },
     {
      "text": "9",
      "correct": false,
      "misconception": "FUNC-02",
-     "reason": "Computed g(3) only."
+     "reason": "Computed \\(g(3)\\) only."
     },
     {
      "text": "15",
      "correct": false,
      "misconception": "FUNC-01",
-     "reason": "Treated f(g(3)) as 2 x 3 + 3^2."
+     "reason": "Treated \\(f(g(3))\\) as \\(2 \\times 3 + 3^2\\)."
     }
    ],
    "solution": "\\(g(3)=9\\), then \\(f(9)=2(9)+1=19\\)."
@@ -8757,7 +8757,7 @@
      "text": "a^2+b^2",
      "correct": false,
      "misconception": "FUNC-01",
-     "reason": "Assumed f(a+b) = f(a) + f(b)."
+     "reason": "Assumed \\(f(a+b) = f(a) + f(b)\\)."
     },
     {
      "text": "2a+2b",
@@ -8769,7 +8769,7 @@
      "text": "a^2b^2",
      "correct": false,
      "misconception": "FUNC-01",
-     "reason": "Multiplied f(a) and f(b)."
+     "reason": "Multiplied \\(f(a)\\) and \\(f(b)\\)."
     },
     {
      "text": "a^2+ab+b^2",
@@ -8807,25 +8807,25 @@
      "text": "f(x)=x+2",
      "correct": false,
      "misconception": "FUNC-04",
-     "reason": "Matched f(1) = 3 but not the other values in the table."
+     "reason": "Matched \\(f(1) = 3\\) but not the other values in the table."
     },
     {
      "text": "f(x)=3x",
      "correct": false,
      "misconception": "FUNC-04",
-     "reason": "Matched f(1) = 3 but not the other values in the table."
+     "reason": "Matched \\(f(1) = 3\\) but not the other values in the table."
     },
     {
      "text": "f(x)=2x+3",
      "correct": false,
      "misconception": "FUNC-04",
-     "reason": "Used f(1) as the constant."
+     "reason": "Used \\(f(1)\\) as the constant."
     },
     {
      "text": "f(x)=x^2+2",
      "correct": false,
      "misconception": "FUNC-04",
-     "reason": "Fit only f(1), a slip at this step of the solution."
+     "reason": "Fit only \\(f(1)\\), a slip at this step of the solution."
     }
    ],
    "solution": "Constant difference of 2 and \\(f(1)=3\\): \\(2x+1\\)."
@@ -8907,7 +8907,7 @@
      "text": "50",
      "correct": false,
      "misconception": "FUNC-04",
-     "reason": "Computed 100 x 0.5."
+     "reason": "Computed \\(100 \\times 0.5\\)."
     },
     {
      "text": "30",
@@ -8919,7 +8919,7 @@
      "text": "280",
      "correct": false,
      "misconception": "FUNC-05",
-     "reason": "Multiplied (100+40) by 2."
+     "reason": "Multiplied \\((100+40)\\) by 2."
     },
     {
      "text": "200",
@@ -8963,7 +8963,7 @@
      "text": "x=1",
      "correct": false,
      "misconception": "FUNC-02",
-     "reason": "Found where g(f(x)) equals 2x."
+     "reason": "Found where \\(g(f(x))\\) equals \\(2x\\)."
     },
     {
      "text": "\\text{all real numbers}",
@@ -9069,7 +9069,7 @@
      "text": "\\frac{x}{x-1}",
      "correct": false,
      "misconception": "FUNC-05",
-     "reason": "Sign slip when solving for y."
+     "reason": "Sign slip when solving for \\(y\\)."
     },
     {
      "text": "-\\frac{x}{x+1}",
@@ -9113,7 +9113,7 @@
      "text": "6",
      "correct": false,
      "misconception": "FUNC-04",
-     "reason": "Multiplied f(0) by 3."
+     "reason": "Multiplied \\(f(0)\\) by 3."
     },
     {
      "text": "11",
@@ -9629,7 +9629,7 @@
      "text": "60",
      "correct": false,
      "misconception": "GEOM-09",
-     "reason": "Used 2x = 120, a slip at this step of the solution."
+     "reason": "Used \\(2x = 120\\), a slip at this step of the solution."
     },
     {
      "text": "45",
@@ -9654,7 +9654,7 @@
    },
    "source": "original",
    "license": "MathMap-original",
-   "stem": "A ladder 13 m long leans against a wall with its foot 5 m from the wall. How high up the wall does it reach?",
+   "stem": "A ladder \\(13 \\,\\mathrm{m}\\) long leans against a wall with its foot \\(5 \\,\\mathrm{m}\\) from the wall. How high up the wall does it reach?",
    "math": "",
    "options": [
     {
@@ -10179,7 +10179,7 @@
      "text": "15",
      "correct": false,
      "misconception": "PROB-05",
-     "reason": "Multiplied 5 x 3."
+     "reason": "Multiplied \\(5 \\times 3\\)."
     },
     {
      "text": "120",
@@ -10360,7 +10360,7 @@
    },
    "source": "original",
    "license": "MathMap-original",
-   "stem": "How many 3-letter arrangements can be made from the letters A, B, C, D (no repeats)?",
+   "stem": "How many 3-letter arrangements can be made from the letters \\(A\\), B, C, D (no repeats)?",
    "math": "",
    "options": [
     {
@@ -10510,7 +10510,7 @@
    },
    "source": "original",
    "license": "MathMap-original",
-   "stem": "A password has 2 distinct letters from A-E followed by 2 distinct digits from 1-3. How many passwords are possible?",
+   "stem": "A password has 2 distinct letters from \\(A\\)-E followed by 2 distinct digits from \\(1-3\\). How many passwords are possible?",
    "math": "",
    "options": [
     {
@@ -10737,7 +10737,7 @@
      "text": "3",
      "correct": false,
      "misconception": "LIM-02",
-     "reason": "Cancelled x with x leaving 3."
+     "reason": "Cancelled \\(x\\) with \\(x\\) leaving 3."
     },
     {
      "text": "9",
@@ -10875,13 +10875,13 @@
      "text": "1",
      "correct": false,
      "misconception": "LIM-06",
-     "reason": "Used sin x over x tends to 1 without scaling."
+     "reason": "Used \\(\\sin x\\) over \\(x\\) tends to 1 without scaling."
     },
     {
      "text": "0",
      "correct": false,
      "misconception": "LIM-06",
-     "reason": "Thought sin tends to 0 so the quotient is 0."
+     "reason": "Thought \\(\\sin\\) tends to 0 so the quotient is 0."
     },
     {
      "text": "\\frac{1}{5}",
@@ -11125,7 +11125,7 @@
      "text": "5",
      "correct": false,
      "misconception": "LIM-05",
-     "reason": "Used the coefficient of x."
+     "reason": "Used the coefficient of \\(x\\)."
     },
     {
      "text": "\\infty",
@@ -11181,7 +11181,7 @@
      "text": "12",
      "correct": false,
      "misconception": "LIM-02",
-     "reason": "Cancelled x - 2 correctly but forgot to divide by the remaining denominator 4."
+     "reason": "Cancelled \\(x - 2\\) correctly but forgot to divide by the remaining denominator 4."
     },
     {
      "text": "4",
@@ -11193,7 +11193,7 @@
      "text": "6",
      "correct": false,
      "misconception": "LIM-02",
-     "reason": "Used x squared + 2x + 4 as the limit."
+     "reason": "Used \\(x\\) squared + \\(2x + 4\\) as the limit."
     }
    ],
    "solution": "\\(\\frac{(x-2)(x^2+2x+4)}{(x-2)(x+2)}\\to\\frac{12}{4}=3\\)."
@@ -11275,7 +11275,7 @@
      "text": "0",
      "correct": false,
      "misconception": "LIM-06",
-     "reason": "Thought tan 0 = 0 gives 0."
+     "reason": "Thought \\(\\tan 0 = 0\\) gives 0."
     },
     {
      "text": "\\infty",
@@ -11293,7 +11293,7 @@
      "text": "2",
      "correct": false,
      "misconception": "LIM-06",
-     "reason": "Added the sin and cos limits."
+     "reason": "Added the \\(\\sin\\) and \\(\\cos\\) limits."
     }
    ],
    "solution": "\\(\\frac{\\sin x}{x}\\cdot\\frac1{\\cos x}\\to 1\\)."

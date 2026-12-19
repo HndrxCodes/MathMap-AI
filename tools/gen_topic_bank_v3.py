@@ -70,6 +70,9 @@ def Q(cc, lv, stem, math, ok, bad, sol, fig=None):
     OUT.append(d)
 
 def save():
+    import normalize_vars as _nv
+    for _q in OUT:
+        _nv.norm_q(_q)
     from collections import Counter, defaultdict
     by = defaultdict(list)
     for q in OUT:

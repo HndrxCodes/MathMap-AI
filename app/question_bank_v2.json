@@ -22,7 +22,7 @@
      "text": "2(x^2-9)",
      "correct": false,
      "misconception": "miskonsepsi_tidak_paham_faktorisasi",
-     "reason": "Stops after factoring out the common factor without recognizing that x^2-9 can be factored further."
+     "reason": "Stops after factoring out the common factor without recognizing that \\(x^2-9\\) can be factored further."
     },
     {
      "text": "2(x-3)(x+3)",
@@ -34,7 +34,7 @@
      "text": "2(x-9)(x+9)",
      "correct": false,
      "misconception": "miskonsepsi_selisih_kuadrat",
-     "reason": "Recognizes the difference of squares but incorrectly takes the square root of 9 instead of 3, writing 9 as 9^2."
+     "reason": "Recognizes the difference of squares but incorrectly takes the square root of 9 instead of 3, writing 9 as \\(9^2\\)."
     }
    ],
    "solution": "Factor out the GCF of 2 to get $2(x^2-9)$, then factor the difference of squares: $x^2-9 = (x-3)(x+3)$. The final answer is $2(x-3)(x+3)$.",
@@ -50,7 +50,7 @@
      "text": "(x+7)(x-2)",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Finds the correct numbers 7 and 2 but assigns the wrong signs; the product is -14 but the sum becomes +5 instead of -5."
+     "reason": "Finds the correct numbers 7 and 2 but assigns the wrong signs; the product is -14 but the sum becomes \\(+5\\) instead of -5."
     },
     {
      "text": "(x-7)(x+2)",
@@ -68,13 +68,13 @@
      "text": "(x-7)(x-2)",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Finds the correct numbers 7 and 2 but makes both signs negative; the product is +14 instead of -14."
+     "reason": "Finds the correct numbers 7 and 2 but makes both signs negative; the product is \\(+14\\) instead of -14."
     },
     {
      "text": "x(x-5)-14",
      "correct": false,
      "misconception": "miskonsepsi_tidak_paham_faktorisasi",
-     "reason": "Does not write the answer as a product of two binomials; pulls out an x only from the first two terms."
+     "reason": "Does not write the answer as a product of two binomials; pulls out an \\(x\\) only from the first two terms."
     }
    ],
    "solution": "Find two numbers that multiply to -14 and add to -5: those numbers are -7 and 2. Therefore, $x^2-5x-14 = (x-7)(x+2)$.",
@@ -96,7 +96,7 @@
      "text": "3(x-9)(x+9)",
      "correct": false,
      "misconception": "miskonsepsi_selisih_kuadrat",
-     "reason": "Takes the square root of 27 incorrectly as 9 instead of rewriting as 3(x^2-9) and recognizing √9=3."
+     "reason": "Takes the square root of 27 incorrectly as 9 instead of rewriting as \\(3(x^2-9)\\) and recognizing √\\(9=3\\)."
     },
     {
      "text": "3(x-3)^2",
@@ -108,7 +108,7 @@
      "text": "(3x-9)(x+3)",
      "correct": false,
      "misconception": "miskonsepsi_faktor_persekutuan",
-     "reason": "Factors out only part of the common factor, writing 3x^2-27 as (3x-9)(x+3) instead of extracting the full GCF of 3 first."
+     "reason": "Factors out only part of the common factor, writing \\(3x^2-27\\) as \\((3x-9)(x+3)\\) instead of extracting the full GCF of 3 first."
     },
     {
      "text": "3(x^2-9)",
@@ -142,7 +142,7 @@
      "text": "(x+6)(x+2)",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Finds the numbers 6 and 2 correctly but uses the wrong signs, giving a product of +12 but a middle term of +8x."
+     "reason": "Finds the numbers 6 and 2 correctly but uses the wrong signs, giving a product of \\(+12\\) but a middle term of \\(+8x\\)."
     },
     {
      "text": "(x-4)(x-3)",
@@ -170,25 +170,25 @@
      "text": "2(x+12)(x+2)",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "After factoring out 2, incorrectly picks 12 and 2 for the remaining trinomial x^2+7x+12, whose sum is 14, not 7."
+     "reason": "After factoring out 2, incorrectly picks 12 and 2 for the remaining trinomial \\(x^2+7x+12\\), whose sum is 14, not 7."
     },
     {
      "text": "2(x-3)(x-4)",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "After factoring out the GCF and finding numbers 3 and 4, assigns both negative signs instead of positive, missing the +14x middle term."
+     "reason": "After factoring out the GCF and finding numbers 3 and 4, assigns both negative signs instead of positive, missing the \\(+14x\\) middle term."
     },
     {
      "text": "2x(x+7)+24",
      "correct": false,
      "misconception": "miskonsepsi_tidak_paham_faktorisasi",
-     "reason": "Does not produce a product of factors; only factors out x from the first two terms and leaves an unfactored expression."
+     "reason": "Does not produce a product of factors; only factors out \\(x\\) from the first two terms and leaves an unfactored expression."
     },
     {
      "text": "(2x+6)(x+4)",
      "correct": false,
      "misconception": "miskonsepsi_faktor_persekutuan",
-     "reason": "Distributes the common factor 2 partially into one binomial, getting (2x+6)(x+4), which still contains a common factor and is not completely factored."
+     "reason": "Distributes the common factor 2 partially into one binomial, getting \\((2x+6)(x+4)\\), which still contains a common factor and is not completely factored."
     },
     {
      "text": "2(x+3)(x+4)",
@@ -210,19 +210,19 @@
      "text": "(5x-3)(x+2)",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Places the 3 and 2 in the wrong binomials; the inner and outer products give 10x - 3x = 7x, not 13x."
+     "reason": "Places the 3 and 2 in the wrong binomials; the inner and outer products give \\(10x - 3x = 7x\\), not \\(13x\\)."
     },
     {
      "text": "(5x+6)(x-1)",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Chooses factor pair 6 and -1 for -6 whose cross product sum is -5x+6x=x, not the required 13x."
+     "reason": "Chooses factor pair 6 and -1 for -6 whose cross product sum is \\(-5x+6x=x\\), not the required \\(13x\\)."
     },
     {
      "text": "(5x+2)(x-3)",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Finds the correct factor structure but swaps the signs, resulting in a middle term of -13x instead of +13x."
+     "reason": "Finds the correct factor structure but swaps the signs, resulting in a middle term of \\(-13x\\) instead of \\(+13x\\)."
     },
     {
      "text": "(5x-2)(x+3)",
@@ -268,13 +268,13 @@
      "text": "3(4x^2-9)",
      "correct": false,
      "misconception": "miskonsepsi_tidak_paham_faktorisasi",
-     "reason": "Stops after factoring out the 3 and does not continue to factor the remaining difference of squares 4x^2-9."
+     "reason": "Stops after factoring out the 3 and does not continue to factor the remaining difference of squares \\(4x^2-9\\)."
     },
     {
      "text": "3(4x-9)(4x+9)",
      "correct": false,
      "misconception": "miskonsepsi_selisih_kuadrat",
-     "reason": "Applies the difference of squares pattern to 4x^2-9 by taking the square root of the coefficients incorrectly, writing 4x instead of 2x."
+     "reason": "Applies the difference of squares pattern to \\(4x^2-9\\) by taking the square root of the coefficients incorrectly, writing \\(4x\\) instead of \\(2x\\)."
     }
    ],
    "solution": "Factor out the GCF $3$: $3(4x^2-9)$. Recognize $4x^2-9$ as $(2x)^2 - 3^2$, a difference of squares: $(2x-3)(2x+3)$. Final answer: $3(2x-3)(2x+3)$.",
@@ -290,7 +290,7 @@
      "text": "(x-9)(x-4)",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Treats the expression as x^2-13x+36 and picks -9 and -4, ignoring that there is no middle term and the constant is -36."
+     "reason": "Treats the expression as \\(x^2-13x+36\\) and picks -9 and -4, ignoring that there is no middle term and the constant is -36."
     },
     {
      "text": "(x-6)(x+6)",
@@ -302,13 +302,13 @@
      "text": "(x-18)(x+2)",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Treats the expression as a trinomial x^2+bx+c and looks for two numbers multiplying to -36 and adding to 0, but picks -18 and 2 whose sum is -16."
+     "reason": "Treats the expression as a trinomial \\(x^2+bx+c\\) and looks for two numbers multiplying to -36 and adding to 0, but picks -18 and 2 whose sum is -16."
     },
     {
      "text": "x(x-36)",
      "correct": false,
      "misconception": "miskonsepsi_tidak_paham_faktorisasi",
-     "reason": "Factors out only an x, leaving an expression that is not fully factored and does not represent the original quadratic correctly."
+     "reason": "Factors out only an \\(x\\), leaving an expression that is not fully factored and does not represent the original quadratic correctly."
     },
     {
      "text": "(x-6)^2",
@@ -354,7 +354,7 @@
      "text": "(8x + 5)(x - 5)",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "You tried factors 8 and 1 for the leading coefficient, but the resulting outer and inner terms 5 and -40 do not combine to -10x."
+     "reason": "You tried factors 8 and 1 for the leading coefficient, but the resulting outer and inner terms 5 and -40 do not combine to \\(-10x\\)."
     }
    ],
    "solution": "Find factors of $8 \\times (-25) = -200$ that sum to $-10$. The pair $10$ and $-20$ works. Rewrite as $8x^2 + 10x - 20x - 25$ and factor by grouping to get $(4x + 5)(2x - 5)$.",
@@ -376,7 +376,7 @@
      "text": "(x - 2)(3x + 7)",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "You factored out (x-2) instead of (x+2) and adjusted the signs incorrectly in the second binomial."
+     "reason": "You factored out \\((x-2)\\) instead of \\((x+2)\\) and adjusted the signs incorrectly in the second binomial."
     },
     {
      "text": "3x^2 + 6x - 7x - 14",
@@ -388,13 +388,13 @@
      "text": "3x(x + 2) - 7(x + 2)",
      "correct": false,
      "misconception": "miskonsepsi_tidak_paham_faktorisasi",
-     "reason": "You left the expression exactly as given without recognizing and extracting the common binomial factor (x+2)."
+     "reason": "You left the expression exactly as given without recognizing and extracting the common binomial factor \\((x+2)\\)."
     },
     {
      "text": "(x + 2)(3x + 7)",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "You saw the common factor (x+2) but wrote the second factor as (3x+7), missing the subtraction sign between the terms."
+     "reason": "You saw the common factor \\((x+2)\\) but wrote the second factor as \\((3x+7)\\), missing the subtraction sign between the terms."
     }
    ],
    "solution": "Notice the common binomial factor $(x+2)$ in both terms. Factor it out: $(x+2)(3x - 7)$.",
@@ -450,13 +450,13 @@
      "text": "x(4x - 5)(3x + 1)",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "The factors of the quadratic give outer and inner terms of 4x and -15x which sum to -11x, missing the required -17x."
+     "reason": "The factors of the quadratic give outer and inner terms of \\(4x\\) and \\(-15x\\) which sum to \\(-11x\\), missing the required \\(-17x\\)."
     },
     {
      "text": "x(3x + 5)(4x - 1)",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "The signs in the factors are reversed; using +5 and -1 gives a middle term of +17x instead of -17x."
+     "reason": "The signs in the factors are reversed; using \\(+5\\) and -1 gives a middle term of \\(+17x\\) instead of \\(-17x\\)."
     },
     {
      "text": "x(3x - 5)(4x + 1)",
@@ -468,13 +468,13 @@
      "text": "x(12x - 5)(x + 1)",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Factors of 12 and -5 are chosen that multiply to the correct product but sum to 7x, not -17x."
+     "reason": "Factors of 12 and -5 are chosen that multiply to the correct product but sum to \\(7x\\), not \\(-17x\\)."
     },
     {
      "text": "(3x - 5)(4x^2 + x)",
      "correct": false,
      "misconception": "miskonsepsi_tidak_paham_faktorisasi",
-     "reason": "The common factor x is only partially distributed, leaving an inner factor that still contains x instead of factoring it completely."
+     "reason": "The common factor \\(x\\) is only partially distributed, leaving an inner factor that still contains \\(x\\) instead of factoring it completely."
     }
    ],
    "solution": "First factor out the greatest common factor, $x$, to get $x(12x^2 - 17x - 5)$. Then factor the trinomial: find factors of $12 \\times (-5) = -60$ that add to $-17$, which are $-20$ and $3$. Rewrite and factor by grouping to obtain $x(3x - 5)(4x + 1)$.",
@@ -498,7 +498,7 @@
      "text": "-2",
      "correct": false,
      "misconception": "miskonsepsi_kali_negatif",
-     "reason": "Multiplying -4 and -2 incorrectly gives -8, then -8 + 6 = -2."
+     "reason": "Multiplying -4 and -2 incorrectly gives -8, then \\(-8 + 6 = -2\\)."
     },
     {
      "text": "14",
@@ -510,7 +510,7 @@
      "text": "-16",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Adds before multiplying: -2 + 6 = 4, then multiplies -4 × 4 = -16."
+     "reason": "Adds before multiplying: \\(-2 + 6 = 4\\), then multiplies \\(-4 \\times 4 = -16\\)."
     },
     {
      "text": "-14",
@@ -544,13 +544,13 @@
      "text": "-4",
      "correct": false,
      "misconception": "miskonsepsi_tertukar_operasi",
-     "reason": "Adds first instead of multiplying: (-2 + 3) = 1, then 1 + (-4) = -4 (also misinterprets the multiplication as addition)."
+     "reason": "Adds first instead of multiplying: \\((-2 + 3) = 1\\), then \\(1 + (-4) = -4\\) (also misinterprets the multiplication as addition)."
     },
     {
      "text": "10",
      "correct": false,
      "misconception": "miskonsepsi_kali_negatif",
-     "reason": "Believes a negative times a negative stays negative: thinks 3 × (-4) = 12 (treating both as positive), then -2 + 12 = 10."
+     "reason": "Believes a negative times a negative stays negative: thinks \\(3 \\times (-4) = 12\\) (treating both as positive), then \\(-2 + 12 = 10\\)."
     },
     {
      "text": "-20",
@@ -572,13 +572,13 @@
      "text": "-21",
      "correct": false,
      "misconception": "miskonsepsi_tertukar_operasi",
-     "reason": "Multiplies -2 and 7 correctly but adds 5 instead of -5, calculating 5 + (-14) = -9, or similar sign error leading to -21."
+     "reason": "Multiplies -2 and 7 correctly but adds 5 instead of -5, calculating \\(5 + (-14) = -9\\), or similar sign error leading to -21."
     },
     {
      "text": "-9",
      "correct": false,
      "misconception": "miskonsepsi_tanda_pengurangan",
-     "reason": "Correctly multiplies -2 × 7 = -14, but then treats -5 + (-14) as 5 - 14 = -9, dropping the negative on the 5."
+     "reason": "Correctly multiplies \\(-2 \\times 7 = -14\\), but then treats \\(-5 + (-14)\\) as \\(5 - 14 = -9\\), dropping the negative on the 5."
     },
     {
      "text": "-19",
@@ -596,7 +596,7 @@
      "text": "9",
      "correct": false,
      "misconception": "miskonsepsi_kali_negatif",
-     "reason": "Treats -2 times 7 as positive 14, then adds -5 + 14 = 9."
+     "reason": "Treats -2 times 7 as positive 14, then adds \\(-5 + 14 = 9\\)."
     }
    ],
    "solution": "Multiply first: $-2 \\times 7 = -14$. Then add: $-5 + (-14) = -19$.",
@@ -618,19 +618,19 @@
      "text": "-14",
      "correct": false,
      "misconception": "miskonsepsi_tanda_pengurangan",
-     "reason": "Correctly gets (-3)^2 = 9 and 4 × (-2) = -8, but treats 9 - (-8) as 9 - 8 = 1, or makes a sign error resulting in -14."
+     "reason": "Correctly gets \\((-3)^2 = 9\\) and \\(4 \\times (-2) = -8\\), but treats 9 - (-8) as \\(9 - 8 = 1\\), or makes a sign error resulting in -14."
     },
     {
      "text": "1",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Squares -3 to get 9, then performs subtraction before multiplication: 9 - 4 = 5, then 5 × (-2) = -10."
+     "reason": "Squares -3 to get 9, then performs subtraction before multiplication: \\(9 - 4 = 5\\), then \\(5 \\times (-2) = -10\\)."
     },
     {
      "text": "-2",
      "correct": false,
      "misconception": "miskonsepsi_kali_negatif",
-     "reason": "Calculates (-3)^2 = 9, but thinks 4 × (-2) = 8, then does 9 - 8 = 1, or misunderstands the negative square as -9."
+     "reason": "Calculates \\((-3)^2 = 9\\), but thinks \\(4 \\times (-2) = 8\\), then does \\(9 - 8 = 1\\), or misunderstands the negative square as -9."
     },
     {
      "text": "-17",
@@ -658,25 +658,25 @@
      "text": "-2",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Works left to right ignoring order: -15 ÷ (-3) = 5, then 5 + 6 = 11, then 11 × (-2) = -22."
+     "reason": "Works left to right ignoring order: \\(-15 \\div (-3) = 5\\), then \\(5 + 6 = 11\\), then \\(11 \\times (-2) = -22\\)."
     },
     {
      "text": "-17",
      "correct": false,
      "misconception": "miskonsepsi_kali_negatif",
-     "reason": "Thinks -15 ÷ (-3) = -5, then 6 × (-2) = -12, and adds: -5 + (-12) = -17."
+     "reason": "Thinks \\(-15 \\div (-3) = -5\\), then \\(6 \\times (-2) = -12\\), and adds: \\(-5 + (-12) = -17\\)."
     },
     {
      "text": "-22",
      "correct": false,
      "misconception": "miskonsepsi_tertukar_operasi",
-     "reason": "Divides correctly to get 5, then multiplies 6 × (-2) = -12, but then multiplies 5 and -12 instead of adding."
+     "reason": "Divides correctly to get 5, then multiplies \\(6 \\times (-2) = -12\\), but then multiplies 5 and -12 instead of adding."
     },
     {
      "text": "7",
      "correct": false,
      "misconception": "miskonsepsi_tanda_pengurangan",
-     "reason": "Correctly gets 5 and -12, but treats 5 + (-12) as 5 - 12 = -7, then drops the negative sign to get 7."
+     "reason": "Correctly gets 5 and -12, but treats \\(5 + (-12)\\) as \\(5 - 12 = -7\\), then drops the negative sign to get 7."
     }
    ],
    "solution": "Divide and multiply first: $-15 \\div (-3) = 5$ and $6 \\times (-2) = -12$. Then add: $5 + (-12) = -7$.",
@@ -692,13 +692,13 @@
      "text": "-6",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Subtracts first: 8 - (-3) = 11, then 11 × 4 = 44, then 44 + (-2) = 42, or similar left-to-right error."
+     "reason": "Subtracts first: \\(8 - (-3) = 11\\), then \\(11 \\times 4 = 44\\), then \\(44 + (-2) = 42\\), or similar left-to-right error."
     },
     {
      "text": "6",
      "correct": false,
      "misconception": "miskonsepsi_tanda_pengurangan",
-     "reason": "Treats 8 - (-3) as 8 - 3 = 5, then multiplies: 5 × 4 = 20, then 20 + (-2) = 18, or similar sign error leading to 6."
+     "reason": "Treats 8 - (-3) as \\(8 - 3 = 5\\), then multiplies: \\(5 \\times 4 = 20\\), then \\(20 + (-2) = 18\\), or similar sign error leading to 6."
     },
     {
      "text": "18",
@@ -710,13 +710,13 @@
      "text": "-18",
      "correct": false,
      "misconception": "miskonsepsi_kali_negatif",
-     "reason": "Thinks (-3) × 4 = -12 (correct), but then 8 - (-12) + (-2) becomes 8 - 12 - 2 = -6, or makes sign errors leading to -18."
+     "reason": "Thinks \\((-3) \\times 4 = -12\\) (correct), but then \\(8 - (-12) + (-2)\\) becomes \\(8 - 12 - 2 = -6\\), or makes sign errors leading to -18."
     },
     {
      "text": "42",
      "correct": false,
      "misconception": "miskonsepsi_tertukar_operasi",
-     "reason": "Adds 8 and -3 to get 5, multiplies by 4 to get 20, then adds -2 to get 18, or uses all addition: 8 + 3 + 4 + 2 = 17, with further errors."
+     "reason": "Adds 8 and -3 to get 5, multiplies by 4 to get 20, then adds -2 to get 18, or uses all addition: \\(8 + 3 + 4 + 2 = 17\\), with further errors."
     }
    ],
    "solution": "Multiply first: $(-3) \\times 4 = -12$. Then $8 - (-12) + (-2) = 8 + 12 - 2 = 18$.",
@@ -732,13 +732,13 @@
      "text": "23",
      "correct": false,
      "misconception": "miskonsepsi_tertukar_operasi",
-     "reason": "Multiplies -12 × (-2) = 24, then divides by 3 to get 8, then adds 5 to get 13, or other operation mix-ups."
+     "reason": "Multiplies \\(-12 \\times (-2) = 24\\), then divides by 3 to get 8, then adds 5 to get 13, or other operation mix-ups."
     },
     {
      "text": "-13",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Ignores brackets: -12 ÷ (-2) = 6, then 6 × 3 = 18, then 18 + 5 = 23, or divides before brackets incorrectly."
+     "reason": "Ignores brackets: \\(-12 \\div (-2) = 6\\), then \\(6 \\times 3 = 18\\), then \\(18 + 5 = 23\\), or divides before brackets incorrectly."
     },
     {
      "text": "7",
@@ -750,13 +750,13 @@
      "text": "3",
      "correct": false,
      "misconception": "miskonsepsi_kali_negatif",
-     "reason": "Thinks (-2) × 3 = 6, then -12 ÷ 6 = -2, then -2 + 5 = 3."
+     "reason": "Thinks \\((-2) \\times 3 = 6\\), then \\(-12 \\div 6 = -2\\), then \\(-2 + 5 = 3\\)."
     },
     {
      "text": "-3",
      "correct": false,
      "misconception": "miskonsepsi_tanda_pengurangan",
-     "reason": "Correctly gets -12 ÷ (-6) = 2, but then subtracts 5 instead of adding: 2 - 5 = -3."
+     "reason": "Correctly gets \\(-12 \\div (-6) = 2\\), but then subtracts 5 instead of adding: \\(2 - 5 = -3\\)."
     }
    ],
    "solution": "Brackets first: $(-2) \\times 3 = -6$. Then divide: $-12 \\div (-6) = 2$. Finally add: $2 + 5 = 7$.",
@@ -778,25 +778,25 @@
      "text": "24",
      "correct": false,
      "misconception": "miskonsepsi_tertukar_operasi",
-     "reason": "Adds -4 + 3 - (-5) + (-8) = -4 + 3 + 5 - 8 = -4, or substitutes multiplication with addition/subtraction."
+     "reason": "Adds \\(-4 + 3 - (-5) + (-8) = -4 + 3 + 5 - 8 = -4\\), or substitutes multiplication with addition/subtraction."
     },
     {
      "text": "-24",
      "correct": false,
      "misconception": "miskonsepsi_tanda_pengurangan",
-     "reason": "Treats 3 - (-5) as 3 - 5 = -2, then multiplies: -4 × (-2) = 8, then adds -8 to get 0, or makes a sign error leading to -24."
+     "reason": "Treats 3 - (-5) as \\(3 - 5 = -2\\), then multiplies: \\(-4 \\times (-2) = 8\\), then adds -8 to get 0, or makes a sign error leading to -24."
     },
     {
      "text": "-15",
      "correct": false,
      "misconception": "miskonsepsi_kali_negatif",
-     "reason": "Correctly gets 3 - (-5) = 8, but thinks -4 × 8 = -32, then -32 + (-8) = -40, or misapplies negative multiplication."
+     "reason": "Correctly gets \\(3 - (-5) = 8\\), but thinks \\(-4 \\times 8 = -32\\), then \\(-32 + (-8) = -40\\), or misapplies negative multiplication."
     },
     {
      "text": "0",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Multiplies before brackets: -4 × 3 = -12, then -12 - (-5) = -7, then -7 + (-8) = -15, or another wrong order."
+     "reason": "Multiplies before brackets: \\(-4 \\times 3 = -12\\), then \\(-12 - (-5) = -7\\), then \\(-7 + (-8) = -15\\), or another wrong order."
     }
    ],
    "solution": "Brackets first: $3 - (-5) = 8$. Multiply: $(-4) \\times 8 = -32$. Then add: $-32 + (-8) = -40$.",
@@ -812,19 +812,19 @@
      "text": "10",
      "correct": false,
      "misconception": "miskonsepsi_tanda_pengurangan",
-     "reason": "Computes -18 \\div (-2) = 9, then 9 \\times (-3) = -27, then mistakes +7 as subtracting -7, getting -27 - (-7) = -20, then miscalculates sign to get 10."
+     "reason": "Computes -18 \\div \\((-2) = 9\\), then 9 \\times \\((-3) = -27\\), then mistakes \\(+7\\) as subtracting -7, getting \\(-27 - (-7) = -20\\), then miscalculates sign to get 10."
     },
     {
      "text": "34",
      "correct": false,
      "misconception": "miskonsepsi_kali_negatif",
-     "reason": "Computes -18 \\div (-2) = 9, then believes 9 \\times (-3) = 27 (treating negative times negative as negative), then adds 7."
+     "reason": "Computes -18 \\div \\((-2) = 9\\), then believes 9 \\times \\((-3) = 27\\) (treating negative times negative as negative), then adds 7."
     },
     {
      "text": "-32",
      "correct": false,
      "misconception": "miskonsepsi_tertukar_operasi",
-     "reason": "Computes -18 \\div (-2) = 9, then adds -3 to get 6, then multiplies by 7."
+     "reason": "Computes -18 \\div \\((-2) = 9\\), then adds -3 to get 6, then multiplies by 7."
     },
     {
      "text": "4",
@@ -852,19 +852,19 @@
      "text": "-39",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Works strictly left to right: -5 + 8 = 3, then 3 \\times (-4) = -12, then -12 - (-6) = -6, then -6 + (-9) = -15, but miscalculates to -39."
+     "reason": "Works strictly left to right: \\(-5 + 8 = 3\\), then 3 \\times \\((-4) = -12\\), then \\(-12 - (-6) = -6\\), then \\(-6 + (-9) = -15\\), but miscalculates to -39."
     },
     {
      "text": "15",
      "correct": false,
      "misconception": "miskonsepsi_tanda_pengurangan",
-     "reason": "Simplifies (-4) - (-6) as -10, gets 3 \\times (-10) + (-9) = -30 - 9 = -39, then flips final sign to 15."
+     "reason": "Simplifies (-4) - (-6) as -10, gets 3 \\times \\((-10) + (-9) = -30 - 9 = -39\\), then flips final sign to 15."
     },
     {
      "text": "21",
      "correct": false,
      "misconception": "miskonsepsi_kali_negatif",
-     "reason": "Correctly simplifies brackets to 3 and 2, but multiplies to get 6, then believes 6 + (-9) = 21."
+     "reason": "Correctly simplifies brackets to 3 and 2, but multiplies to get 6, then believes \\(6 + (-9) = 21\\)."
     },
     {
      "text": "-3",
@@ -876,7 +876,7 @@
      "text": "-15",
      "correct": false,
      "misconception": "miskonsepsi_tertukar_operasi",
-     "reason": "Simplifies brackets correctly to 3 and 2, then adds them instead of multiplying, getting 5 + (-9) = -4, but miscalculates to -15."
+     "reason": "Simplifies brackets correctly to 3 and 2, then adds them instead of multiplying, getting \\(5 + (-9) = -4\\), but miscalculates to -15."
     }
    ],
    "solution": "Simplify inside both brackets: $(-5+8)=3$ and $[(-4)-(-6)]=2$. Multiply: $3 \\times 2 = 6$. Then add $-9$: $6 + (-9) = -3$.",
@@ -898,25 +898,25 @@
      "text": "-21",
      "correct": false,
      "misconception": "miskonsepsi_tertukar_operasi",
-     "reason": "Adds inside bracket before dividing: 8 \\div (-2 + 5) = 8 \\div 3, gets 2, then multiplies by 3 to get 6, then -12 - 6 = -18, but miscalculates to -21."
+     "reason": "Adds inside bracket before dividing: 8 \\div \\((-2 + 5) = 8\\) \\div 3, gets 2, then multiplies by 3 to get 6, then \\(-12 - 6 = -18\\), but miscalculates to -21."
     },
     {
      "text": "-33",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Subtracts before multiplying: -12 - 3 = -15, then multiplies by bracket value 1, getting -15, but miscalculates to -33."
+     "reason": "Subtracts before multiplying: \\(-12 - 3 = -15\\), then multiplies by bracket value 1, getting -15, but miscalculates to -33."
     },
     {
      "text": "27",
      "correct": false,
      "misconception": "miskonsepsi_kali_negatif",
-     "reason": "Evaluates 8 \\div (-2) = -4, adds 5 to get 1, then believes 3 \\times 1 = -3, so -12 - (-3) = -9, but flips sign to 27."
+     "reason": "Evaluates 8 \\div \\((-2) = -4\\), adds 5 to get 1, then believes 3 \\times \\(1 = -3\\), so \\(-12 - (-3) = -9\\), but flips sign to 27."
     },
     {
      "text": "-9",
      "correct": false,
      "misconception": "miskonsepsi_tanda_pengurangan",
-     "reason": "Correctly evaluates bracket to 1, multiplies by 3 to get 3, then mistakes -12 - 3 as -12 + (-3) = -15, but miscalculates sign to -9."
+     "reason": "Correctly evaluates bracket to 1, multiplies by 3 to get 3, then mistakes \\(-12 - 3\\) as \\(-12 + (-3) = -15\\), but miscalculates sign to -9."
     }
    ],
    "solution": "Inside brackets: $8 \\div (-2) = -4$, then $-4 + 5 = 1$. Multiply: $3 \\times 1 = 3$. Subtract: $-12 - 3 = -15$.",
@@ -938,25 +938,25 @@
      "text": "-17",
      "correct": false,
      "misconception": "miskonsepsi_kali_negatif",
-     "reason": "Calculates -7 \\times -2 = -14, and -36 \\div (-12) = -3, then adds: -14 + (-3) = -17."
+     "reason": "Calculates -7 \\times \\(-2 = -14\\), and -36 \\div \\((-12) = -3\\), then adds: \\(-14 + (-3) = -17\\)."
     },
     {
      "text": "31",
      "correct": false,
      "misconception": "miskonsepsi_tanda_pengurangan",
-     "reason": "Correctly gets 14 + 3 = 17, but then treats the addition as 14 - (-3) and miscalculates to 31."
+     "reason": "Correctly gets \\(14 + 3 = 17\\), but then treats the addition as 14 - (-3) and miscalculates to 31."
     },
     {
      "text": "-11",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Works left to right: -7 \\times -2 = 14, then 14 + (-36) = -22, then divides by (-3) \\times 4 = -12 incorrectly to get -11."
+     "reason": "Works left to right: -7 \\times \\(-2 = 14\\), then \\(14 + (-36) = -22\\), then divides by (-3) \\times \\(4 = -12\\) incorrectly to get -11."
     },
     {
      "text": "11",
      "correct": false,
      "misconception": "miskonsepsi_tertukar_operasi",
-     "reason": "Multiplies -7 \\times -2 = 14, but adds -36 and -3 \\times 4 instead of dividing, getting 14 + (-48) = -34, then miscalculates to 11."
+     "reason": "Multiplies -7 \\times \\(-2 = 14\\), but adds -36 and -3 \\times 4 instead of dividing, getting \\(14 + (-48) = -34\\), then miscalculates to 11."
     }
    ],
    "solution": "Multiply: $(-7) \\times (-2) = 14$. In denominator: $(-3) \\times 4 = -12$. Divide: $(-36) \\div (-12) = 3$. Add: $14 + 3 = 17$.",
@@ -974,25 +974,25 @@
      "text": "x^2+3x+9",
      "correct": false,
      "misconception": "miskonsepsi_gabung_koefisien",
-     "reason": "The middle term is incorrectly calculated as x\\cdot3 instead of 2\\cdot x\\cdot3."
+     "reason": "The middle term is incorrectly calculated as \\(x\\cdot 3\\) instead of \\(2\\cdot x\\cdot 3\\)."
     },
     {
      "text": "x+6x+9",
      "correct": false,
      "misconception": "miskonsepsi_gabung_suku_tidak_sejenis",
-     "reason": "The x in the first term is not squared, treating x^2 as x and then combining it with the middle term."
+     "reason": "The \\(x\\) in the first term is not squared, treating \\(x^2\\) as \\(x\\) and then combining it with the middle term."
     },
     {
      "text": "x^2+6x+3",
      "correct": false,
      "misconception": "miskonsepsi_distribusi",
-     "reason": "The exponent is distributed only to the second term, so 3^2 is incorrectly taken as 3."
+     "reason": "The exponent is distributed only to the second term, so \\(3^2\\) is incorrectly taken as 3."
     },
     {
      "text": "x^2+9",
      "correct": false,
      "misconception": "miskonsepsi_kuadrat_jumlah",
-     "reason": "The square of a sum is taken as the sum of the squares, dropping the middle term 2\\cdot x\\cdot3."
+     "reason": "The square of a sum is taken as the sum of the squares, dropping the middle term \\(2\\cdot x\\cdot 3\\)."
     },
     {
      "text": "x^2+6x+9",
@@ -1001,26 +1001,26 @@
      "reason": null
     }
    ],
-   "solution": "Use the formula (a+b)^2=a^2+2ab+b^2. Here a=x and b=3, so (x+3)^2=x^2+2\\cdot x\\cdot3+3^2=x^2+6x+9.",
+   "solution": "Use the formula \\((a+b)^2=a^2+2ab+b^2\\). Here \\(a=x\\) and \\(b=3\\), so \\((x+3)^2=x^2+2\\cdot x\\cdot 3+3^2=x^2+6x+9\\).",
    "id": "ALG-001"
   },
   {
    "concept": "Aljabar Dasar",
    "level": "easy",
-   "stem": "Solve the equation for x.",
+   "stem": "Solve the equation for \\(x\\).",
    "math": "2x+5=11",
    "options": [
     {
      "text": "12",
      "correct": false,
      "misconception": "miskonsepsi_distribusi",
-     "reason": "The 2 is subtracted from both sides instead of divided, giving x+5=11-2 so x+5=9 and x=4, then a further error gives x=12."
+     "reason": "The 2 is subtracted from both sides instead of divided, giving \\(x+5=11-2\\) so \\(x+5=9\\) and \\(x=4\\), then a further error gives \\(x=12\\)."
     },
     {
      "text": "5",
      "correct": false,
      "misconception": "miskonsepsi_gabung_suku_tidak_sejenis",
-     "reason": "2x and 5 are incorrectly combined as 7x, forming 7x=11 and then x is approximated or miscalculated, leading to x=5."
+     "reason": "\\(2x\\) and 5 are incorrectly combined as \\(7x\\), forming \\(7x=11\\) and then \\(x\\) is approximated or miscalculated, leading to \\(x=5\\)."
     },
     {
      "text": "3",
@@ -1032,16 +1032,16 @@
      "text": "8",
      "correct": false,
      "misconception": "miskonsepsi_pindah_ruas",
-     "reason": "The 5 is moved to the right side without changing its sign, giving 2x=11+5 so 2x=16 and x=8."
+     "reason": "The 5 is moved to the right side without changing its sign, giving \\(2x=11+5\\) so \\(2x=16\\) and \\(x=8\\)."
     },
     {
      "text": "2",
      "correct": false,
      "misconception": "miskonsepsi_gabung_koefisien",
-     "reason": "The coefficient 2 is subtracted from 11 instead of dividing, giving x+5=9 so x=4, and a sign error leads to x=2."
+     "reason": "The coefficient 2 is subtracted from 11 instead of dividing, giving \\(x+5=9\\) so \\(x=4\\), and a sign error leads to \\(x=2\\)."
     }
    ],
-   "solution": "Subtract 5 from both sides: 2x=11-5=6. Then divide by 2: x=6/2=3.",
+   "solution": "Subtract 5 from both sides: \\(2x=11-5=6\\). Then divide by 2: \\(x=6/2=3\\).",
    "id": "ALG-002"
   },
   {
@@ -1078,7 +1078,7 @@
      "text": "6x + 10",
      "correct": false,
      "misconception": "miskonsepsi_gabung_koefisien",
-     "reason": "Adds 4x and 2x as 6x instead of subtracting."
+     "reason": "Adds \\(4x\\) and \\(2x\\) as \\(6x\\) instead of subtracting."
     }
    ],
    "solution": "Combine like terms: $4x - 2x = 2x$ and $7 + 3 = 10$. The simplified expression is $2x + 10$.",
@@ -1094,19 +1094,19 @@
      "text": "-6y - 5",
      "correct": false,
      "misconception": "miskonsepsi_distribusi",
-     "reason": "Distributes -3 only to the first term 2y, leaving -5 unchanged."
+     "reason": "Distributes -3 only to the first term \\(2y\\), leaving -5 unchanged."
     },
     {
      "text": "-2y + 15",
      "correct": false,
      "misconception": "miskonsepsi_gabung_koefisien",
-     "reason": "Subtracts 3 from 2y incorrectly, treating -3(2y) as -y, then correctly multiplies -3 and -5."
+     "reason": "Subtracts 3 from \\(2y\\) incorrectly, treating \\(-3(2y)\\) as \\(-y\\), then correctly multiplies -3 and -5."
     },
     {
      "text": "-6y - 15",
      "correct": false,
      "misconception": "miskonsepsi_distribusi",
-     "reason": "Distributes -3 to 2y correctly but keeps the minus sign, treating -3 * -5 as -15."
+     "reason": "Distributes -3 to \\(2y\\) correctly but keeps the minus sign, treating \\(-3 \\cdot -5\\) as -15."
     },
     {
      "text": "6y - 15",
@@ -1134,13 +1134,13 @@
      "text": "9a^2 + 16",
      "correct": false,
      "misconception": "miskonsepsi_kuadrat_jumlah",
-     "reason": "Squares each term and drops the middle term, writing (3a)^2 + (4)^2."
+     "reason": "Squares each term and drops the middle term, writing \\((3a)^2 + (4)^2\\)."
     },
     {
      "text": "3a^2 + 24a + 16",
      "correct": false,
      "misconception": "miskonsepsi_kuadrat_jumlah",
-     "reason": "Squares 3a as 3a^2 instead of 9a^2."
+     "reason": "Squares \\(3a\\) as \\(3a^2\\) instead of \\(9a^2\\)."
     },
     {
      "text": "9a^2 + 24a + 16",
@@ -1152,13 +1152,13 @@
      "text": "9a^2 + 12a + 16",
      "correct": false,
      "misconception": "miskonsepsi_gabung_koefisien",
-     "reason": "Calculates the middle term as 2 * 3a * 4 = 12a instead of 24a."
+     "reason": "Calculates the middle term as \\(2 \\cdot 3a \\cdot 4 = 12a\\) instead of \\(24a\\)."
     },
     {
      "text": "9a^2 + 14a + 16",
      "correct": false,
      "misconception": "miskonsepsi_gabung_koefisien",
-     "reason": "Adds 3a and 4 to get 7a, then doubles it incorrectly to 14a for the middle term."
+     "reason": "Adds \\(3a\\) and 4 to get \\(7a\\), then doubles it incorrectly to \\(14a\\) for the middle term."
     }
    ],
    "solution": "Use $(a+b)^2 = a^2 + 2ab + b^2$: $(3a)^2 = 9a^2$, $2 \\times 3a \\times 4 = 24a$, and $4^2 = 16$. The result is $9a^2 + 24a + 16$.",
@@ -1167,32 +1167,32 @@
   {
    "concept": "Aljabar Dasar",
    "level": "medium",
-   "stem": "Solve for x.",
+   "stem": "Solve for \\(x\\).",
    "math": "5x - 8 = 2x + 10",
    "options": [
     {
      "text": "x = \\frac{2}{3}",
      "correct": false,
      "misconception": "miskonsepsi_pindah_ruas",
-     "reason": "Moves 2x to the left as -2x but moves -8 to the right as -8, writing 5x - 2x = 10 - 8."
+     "reason": "Moves \\(2x\\) to the left as \\(-2x\\) but moves -8 to the right as -8, writing \\(5x - 2x = 10 - 8\\)."
     },
     {
      "text": "x = 18",
      "correct": false,
      "misconception": "miskonsepsi_pindah_ruas",
-     "reason": "Adds 8 to the right but forgets to subtract 2x, treating the equation as 5x = 10 + 8."
+     "reason": "Adds 8 to the right but forgets to subtract \\(2x\\), treating the equation as \\(5x = 10 + 8\\)."
     },
     {
      "text": "x = -6",
      "correct": false,
      "misconception": "miskonsepsi_gabung_koefisien",
-     "reason": "Subtracts 5x - 2x correctly but calculates 10 + 8 as 18, then divides 18 by 3 incorrectly as -6."
+     "reason": "Subtracts \\(5x - 2x\\) correctly but calculates \\(10 + 8\\) as 18, then divides 18 by 3 incorrectly as -6."
     },
     {
      "text": "x = -\\frac{2}{7}",
      "correct": false,
      "misconception": "miskonsepsi_gabung_koefisien",
-     "reason": "Combines 5x + 2x as 7x and 10 + 8 as 18, then divides incorrectly with a sign error."
+     "reason": "Combines \\(5x + 2x\\) as \\(7x\\) and \\(10 + 8\\) as 18, then divides incorrectly with a sign error."
     },
     {
      "text": "x = 6",
@@ -1214,7 +1214,7 @@
      "text": "14m + 3",
      "correct": false,
      "misconception": "miskonsepsi_gabung_koefisien",
-     "reason": "Distributes 2 correctly to get 6m - 2, then adds 6m + 4m + 5 as 14m + 3, miscalculating constants."
+     "reason": "Distributes 2 correctly to get \\(6m - 2\\), then adds \\(6m + 4m + 5\\) as \\(14m + 3\\), miscalculating constants."
     },
     {
      "text": "10m + 3",
@@ -1226,19 +1226,19 @@
      "text": "6m + 3",
      "correct": false,
      "misconception": "miskonsepsi_gabung_suku_tidak_sejenis",
-     "reason": "Combines 2(3m-1) as 6m-2, then adds only the constants -2+5=3, forgetting to include 4m."
+     "reason": "Combines \\(2(3m-1)\\) as \\(6m-2\\), then adds only the constants \\(-2+5=3\\), forgetting to include \\(4m\\)."
     },
     {
      "text": "10m + 9",
      "correct": false,
      "misconception": "miskonsepsi_distribusi",
-     "reason": "Distributes 2 to get 6m - 1, then adds 4m + 5 to get 10m + 4, combining incorrectly."
+     "reason": "Distributes 2 to get \\(6m - 1\\), then adds \\(4m + 5\\) to get \\(10m + 4\\), combining incorrectly."
     },
     {
      "text": "6m + 4",
      "correct": false,
      "misconception": "miskonsepsi_distribusi",
-     "reason": "Distributes 2 only to 3m, getting 6m - 1 + 4m + 5, then combines to 10m + 4 incorrectly."
+     "reason": "Distributes 2 only to \\(3m\\), getting \\(6m - 1 + 4m + 5\\), then combines to \\(10m + 4\\) incorrectly."
     }
    ],
    "solution": "Distribute: $2(3m - 1) = 6m - 2$. Then combine with $+4m + 5$: $6m + 4m = 10m$ and $-2 + 5 = 3$. The result is $10m + 3$.",
@@ -1247,26 +1247,26 @@
   {
    "concept": "Aljabar Dasar",
    "level": "medium",
-   "stem": "Solve for y.",
+   "stem": "Solve for \\(y\\).",
    "math": "\\frac{2y + 6}{3} = 4",
    "options": [
     {
      "text": "y = 9",
      "correct": false,
      "misconception": "miskonsepsi_distribusi",
-     "reason": "Multiplies both sides by 3 to get 2y + 6 = 12, then subtracts 6 and divides by 2, but miscalculates 12 - 6 = 18."
+     "reason": "Multiplies both sides by 3 to get \\(2y + 6 = 12\\), then subtracts 6 and divides by 2, but miscalculates \\(12 - 6 = 18\\)."
     },
     {
      "text": "y = -3",
      "correct": false,
      "misconception": "miskonsepsi_pindah_ruas",
-     "reason": "Multiplies by 3 to get 2y + 6 = 12, then subtracts 6 incorrectly as 2y = 6, but divides by -2."
+     "reason": "Multiplies by 3 to get \\(2y + 6 = 12\\), then subtracts 6 incorrectly as \\(2y = 6\\), but divides by -2."
     },
     {
      "text": "y = 1",
      "correct": false,
      "misconception": "miskonsepsi_pindah_ruas",
-     "reason": "Subtracts 6 from 4 first, getting 2y/3 = -2, then multiplies by 3 and divides by 2 to get y = -3."
+     "reason": "Subtracts 6 from 4 first, getting \\(2y/3 = -2\\), then multiplies by 3 and divides by 2 to get \\(y = -3\\)."
     },
     {
      "text": "y = 3",
@@ -1278,7 +1278,7 @@
      "text": "y = 6",
      "correct": false,
      "misconception": "miskonsepsi_gabung_koefisien",
-     "reason": "Multiplies 4 by 3 to get 12, then divides 12 by 2 directly, ignoring the +6 term."
+     "reason": "Multiplies 4 by 3 to get 12, then divides 12 by 2 directly, ignoring the \\(+6\\) term."
     }
    ],
    "solution": "Multiply both sides by $3$: $2y + 6 = 12$. Subtract $6$: $2y = 6$. Divide by $2$: $y = 3$.",
@@ -1294,19 +1294,19 @@
      "text": "-4x + 24",
      "correct": false,
      "misconception": "miskonsepsi_distribusi",
-     "reason": "Distributes -2 only to 4x, giving -8x + 3, then incorrectly distributes 5 only to x, giving 5x + 6."
+     "reason": "Distributes -2 only to \\(4x\\), giving \\(-8x + 3\\), then incorrectly distributes 5 only to \\(x\\), giving \\(5x + 6\\)."
     },
     {
      "text": "12x + 36",
      "correct": false,
      "misconception": "miskonsepsi_pindah_ruas",
-     "reason": "Treats the expression as an equation set to zero, moving terms incorrectly: -8x + 5x - x = -4x becomes 4x, then adds to 36 incorrectly."
+     "reason": "Treats the expression as an equation set to zero, moving terms incorrectly: \\(-8x + 5x - x = -4x\\) becomes \\(4x\\), then adds to 36 incorrectly."
     },
     {
      "text": "-14x + 36",
      "correct": false,
      "misconception": "miskonsepsi_gabung_suku_tidak_sejenis",
-     "reason": "Combines constants with x-terms: -8x + 6 + 5x + 30 - x = (-8+5-1)x + (6+30) = -4x + 36, but misreads 36 as a coefficient."
+     "reason": "Combines constants with \\(x\\)-terms: \\(-8x + 6 + 5x + 30 - x = (-8+5-1)x + (6+30) = -4x + 36\\), but misreads 36 as a coefficient."
     },
     {
      "text": "-4x + 36",
@@ -1318,7 +1318,7 @@
      "text": "-2x + 36",
      "correct": false,
      "misconception": "miskonsepsi_gabung_koefisien",
-     "reason": "Combines coefficients as -8 + 5 - 1 = -4 but mistakenly writes -2x instead of -4x."
+     "reason": "Combines coefficients as \\(-8 + 5 - 1 = -4\\) but mistakenly writes \\(-2x\\) instead of \\(-4x\\)."
     }
    ],
    "solution": "Distribute: $-8x + 6 + 5x + 30 - x$. Combine like terms: $(-8+5-1)x + (6+30) = -4x + 36$.",
@@ -1334,25 +1334,25 @@
      "text": "y = -7",
      "correct": false,
      "misconception": "miskonsepsi_gabung_koefisien",
-     "reason": "Solves 5y = 35 but divides 35 by -5 instead of 5, losing the negative sign on the coefficient."
+     "reason": "Solves \\(5y = 35\\) but divides 35 by -5 instead of 5, losing the negative sign on the coefficient."
     },
     {
      "text": "y = \\frac{35}{6}",
      "correct": false,
      "misconception": "miskonsepsi_gabung_suku_tidak_sejenis",
-     "reason": "Combines denominators incorrectly: adds 3y - 1 and y + 2 as 4y + 1 over 7, then solves (4y+1)/7 = 2."
+     "reason": "Combines denominators incorrectly: adds \\(3y - 1\\) and \\(y + 2\\) as \\(4y + 1\\) over 7, then solves \\((4y+1)/7 = 2\\)."
     },
     {
      "text": "y = 11",
      "correct": false,
      "misconception": "miskonsepsi_pindah_ruas",
-     "reason": "When moving -11 to the right side, writes 24 - 11 = 13 instead of 24 + 11, then divides 13 by 5 incorrectly to get 2.6, rounding to 11."
+     "reason": "When moving -11 to the right side, writes \\(24 - 11 = 13\\) instead of \\(24 + 11\\), then divides 13 by 5 incorrectly to get 2.6, rounding to 11."
     },
     {
      "text": "y = 5",
      "correct": false,
      "misconception": "miskonsepsi_distribusi",
-     "reason": "Multiplies only the first term in each numerator by the LCD: 3(3y) - 4(y) = 24, giving 9y - 4y = 24, so 5y = 24, y = 4.8, rounded to 5."
+     "reason": "Multiplies only the first term in each numerator by the LCD: \\(3(3y) - 4(y) = 24\\), giving \\(9y - 4y = 24\\), so \\(5y = 24\\), \\(y = 4.8\\), rounded to 5."
     },
     {
      "text": "y = 7",
@@ -1374,7 +1374,7 @@
      "text": "7x^2 - 20x + 22",
      "correct": false,
      "misconception": "miskonsepsi_gabung_koefisien",
-     "reason": "Combines 4x^2 and -3x^2 as 7x^2 instead of x^2, and miscalculates 25 + 3 as 22."
+     "reason": "Combines \\(4x^2\\) and \\(-3x^2\\) as \\(7x^2\\) instead of \\(x^2\\), and miscalculates \\(25 + 3\\) as 22."
     },
     {
      "text": "x^2 - 20x + 28",
@@ -1386,19 +1386,19 @@
      "text": "x^2 - 20x + 22 + 6x",
      "correct": false,
      "misconception": "miskonsepsi_gabung_suku_tidak_sejenis",
-     "reason": "Fails to fully combine like terms, leaving 6x separate from -20x, and writes the expression with a dangling term."
+     "reason": "Fails to fully combine like terms, leaving \\(6x\\) separate from \\(-20x\\), and writes the expression with a dangling term."
     },
     {
      "text": "x^2 - 14x + 28",
      "correct": false,
      "misconception": "miskonsepsi_kuadrat_jumlah",
-     "reason": "Expands (2x-5)^2 as 4x^2 + 25, dropping the middle term -20x, then subtracts 3x^2 - 3 to get x^2 + 28, and adds -14x from misreading."
+     "reason": "Expands \\((2x-5)^2\\) as \\(4x^2 + 25\\), dropping the middle term \\(-20x\\), then subtracts \\(3x^2 - 3\\) to get \\(x^2 + 28\\), and adds \\(-14x\\) from misreading."
     },
     {
      "text": "x^2 - 20x + 22",
      "correct": false,
      "misconception": "miskonsepsi_distribusi",
-     "reason": "When distributing -3 to (x+1)(x-1) = x^2 - 1, only multiplies the first term: -3x^2 - 1, then combines with 4x^2 - 20x + 25 to get x^2 - 20x + 24, then further errs to 22."
+     "reason": "When distributing -3 to \\((x+1)(x-1) = x^2 - 1\\), only multiplies the first term: \\(-3x^2 - 1\\), then combines with \\(4x^2 - 20x + 25\\) to get \\(x^2 - 20x + 24\\), then further errs to 22."
     }
    ],
    "solution": "Expand: $(4x^2 - 20x + 25) - 3(x^2 - 1) = 4x^2 - 20x + 25 - 3x^2 + 3$. Combine like terms: $x^2 - 20x + 28$.",
@@ -1414,7 +1414,7 @@
      "text": "-8x^2 + 32x - 25",
      "correct": false,
      "misconception": "miskonsepsi_kuadrat_jumlah",
-     "reason": "Expands (a+b)^2 as a^2+b^2 and drops the middle term."
+     "reason": "Expands \\((a+b)^2\\) as \\(a^2+b^2\\) and drops the middle term."
     },
     {
      "text": "-12x^2 + 92x - 75",
@@ -1426,13 +1426,13 @@
      "text": "-8x^2 + 88x - 75",
      "correct": false,
      "misconception": "miskonsepsi_gabung_koefisien",
-     "reason": "When combining like terms, incorrectly added 60x and 28x as 88x instead of subtracting: 60x - 28x = 32x."
+     "reason": "When combining like terms, incorrectly added \\(60x\\) and \\(28x\\) as \\(88x\\) instead of subtracting: \\(60x - 28x = 32x\\)."
     },
     {
      "text": "-8x^2 - 88x - 75",
      "correct": false,
      "misconception": "miskonsepsi_gabung_suku_tidak_sejenis",
-     "reason": "Combines terms that are not like terms, e.g. 2x + 3 = 5x."
+     "reason": "Combines terms that are not like terms, e.g. \\(2x + 3 = 5x\\)."
     },
     {
      "text": "-12x^2 + 60x - 75 + 4x^2 - 28x = -8x^2 + 32x - 75",
@@ -1456,7 +1456,7 @@
      "text": "x = 2, \\, x = 3",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "The student incorrectly factors as (x-2)(x-3)=0 because -2 and -3 multiply to 6 but sum to -5, not -1."
+     "reason": "The student incorrectly factors as \\((x-2)(x-3)=0\\) because -2 and -3 multiply to 6 but sum to -5, not -1."
     },
     {
      "text": "x = -2, \\, x = 3",
@@ -1468,19 +1468,19 @@
      "text": "x = 2, \\, x = -3",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "The student factors correctly as (x+2)(x-3)=0 but flips the signs when solving, giving x=2 and x=-3."
+     "reason": "The student factors correctly as \\((x+2)(x-3)=0\\) but flips the signs when solving, giving \\(x=2\\) and \\(x=-3\\)."
     },
     {
      "text": "x = -2",
      "correct": false,
      "misconception": "miskonsepsi_tidak_paham_konsep_akar",
-     "reason": "The student stops after finding only the first root from (x+2)=0 and does not solve (x-3)=0."
+     "reason": "The student stops after finding only the first root from \\((x+2)=0\\) and does not solve \\((x-3)=0\\)."
     },
     {
      "text": "x = -6, \\, x = 1",
      "correct": false,
      "misconception": "miskonsepsi_lupa_ruas_nol",
-     "reason": "The student incorrectly applies the zero-product property to x(x-1)=6, setting each factor equal to 6 instead of moving all terms to one side."
+     "reason": "The student incorrectly applies the zero-product property to \\(x(x-1)=6\\), setting each factor equal to 6 instead of moving all terms to one side."
     }
    ],
    "solution": "Factor as $(x+2)(x-3)=0$. By the zero-product property, $x+2=0$ gives $x=-2$ and $x-3=0$ gives $x=3$.",
@@ -1496,19 +1496,19 @@
      "text": "x = \\frac{1}{2}, \\, x = 3",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "The student incorrectly factors as (2x-1)(x-3)=0, where the product of -1 and -3 gives +3 instead of -3."
+     "reason": "The student incorrectly factors as \\((2x-1)(x-3)=0\\), where the product of -1 and -3 gives \\(+3\\) instead of -3."
     },
     {
      "text": "x = -\\frac{1}{2}, \\, x = 3",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "The student computes the roots correctly but writes the opposite signs, giving -1/2 and 3 instead of 1/2 and -3."
+     "reason": "The student computes the roots correctly but writes the opposite signs, giving \\(-1/2\\) and 3 instead of \\(1/2\\) and -3."
     },
     {
      "text": "x = \\frac{1}{2}",
      "correct": false,
      "misconception": "miskonsepsi_tidak_paham_konsep_akar",
-     "reason": "The student finds only the positive root from the quadratic formula and forgets that the ± symbol gives a second root at x=-3."
+     "reason": "The student finds only the positive root from the quadratic formula and forgets that the ± symbol gives a second root at \\(x=-3\\)."
     },
     {
      "text": "x = \\frac{-5 \\pm \\sqrt{1}}{4}",
@@ -1536,19 +1536,19 @@
      "text": "x = -4, \\ x = \\frac{3}{5}",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "The student guesses factors (x+4)(5x-3)=0 which expand to 5x^2+17x-12, matching the constant but not the middle coefficient."
+     "reason": "The student guesses factors \\((x+4)(5x-3)=0\\) which expand to \\(5x^2+17x-12\\), matching the constant but not the middle coefficient."
     },
     {
      "text": "x = -3",
      "correct": false,
      "misconception": "miskonsepsi_tidak_paham_konsep_akar",
-     "reason": "The student finds the integer root x=-3 from (x+3)=0 and overlooks the fractional root from the other factor (5x-4)=0."
+     "reason": "The student finds the integer root \\(x=-3\\) from \\((x+3)=0\\) and overlooks the fractional root from the other factor \\((5x-4)=0\\)."
     },
     {
      "text": "x = 3, \\ x = -\\frac{4}{5}",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "The student factors correctly as (x+3)(5x-4)=0 but solves each factor with the opposite sign, giving x=3 and x=4/5."
+     "reason": "The student factors correctly as \\((x+3)(5x-4)=0\\) but solves each factor with the opposite sign, giving \\(x=3\\) and \\(x=4/5\\)."
     },
     {
      "text": "x = -3, \\ x = \\frac{4}{5}",
@@ -1560,7 +1560,7 @@
      "text": "x = \\frac{11 \\pm \\sqrt{361}}{10}",
      "correct": false,
      "misconception": "miskonsepsi_rumus_abc",
-     "reason": "The student uses the quadratic formula with a=5, b=11, c=12 but forgets to move 12 to the left side, so c is taken as +12 instead of -12."
+     "reason": "The student uses the quadratic formula with \\(a=5\\), \\(b=11\\), \\(c=12\\) but forgets to move 12 to the left side, so \\(c\\) is taken as \\(+12\\) instead of -12."
     }
    ],
    "solution": "Rewrite as $5x^2+11x-12=0$. Factor to $(x+3)(5x-4)=0$. Then $x+3=0$ gives $x=-3$, and $5x-4=0$ gives $x=\\frac{4}{5}$.",
@@ -1576,7 +1576,7 @@
      "text": "x = \\frac{2}{3}, \\ x = -\\frac{3}{2}",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "The student finds the correct factor pair (3x+2)(2x-3)=0 but solves with wrong signs, giving x=2/3 and x=-3/2."
+     "reason": "The student finds the correct factor pair \\((3x+2)(2x-3)=0\\) but solves with wrong signs, giving \\(x=2/3\\) and \\(x=-3/2\\)."
     },
     {
      "text": "x = -\\frac{2}{3}, \\ x = \\frac{3}{2}",
@@ -1588,19 +1588,19 @@
      "text": "x = -\\frac{1}{2}, \\ x = 2",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "The student incorrectly factors as (2x+1)(3x-6)=0, which gives a middle term of -9x instead of -5x while matching the constant -6."
+     "reason": "The student incorrectly factors as \\((2x+1)(3x-6)=0\\), which gives a middle term of \\(-9x\\) instead of \\(-5x\\) while matching the constant -6."
     },
     {
      "text": "x = \\frac{5 \\pm \\sqrt{169}}{12}",
      "correct": false,
      "misconception": "miskonsepsi_rumus_abc",
-     "reason": "The student applies the quadratic formula but writes -b as 5 instead of -(-5), making the first term positive 5/12 instead of -5/12."
+     "reason": "The student applies the quadratic formula but writes \\(-b\\) as 5 instead of -(-5), making the first term positive \\(5/12\\) instead of \\(-5/12\\)."
     },
     {
      "text": "x = \\frac{3}{2}",
      "correct": false,
      "misconception": "miskonsepsi_tidak_paham_konsep_akar",
-     "reason": "The student solves only (2x-3)=0 to get x=3/2 and forgets to solve the other factor (3x+2)=0."
+     "reason": "The student solves only \\((2x-3)=0\\) to get \\(x=3/2\\) and forgets to solve the other factor \\((3x+2)=0\\)."
     }
    ],
    "solution": "Factor into $(3x+2)(2x-3)=0$. Set each factor to zero: $3x+2=0$ yields $x=-\\frac{2}{3}$, and $2x-3=0$ yields $x=\\frac{3}{2}$.",
@@ -1622,25 +1622,25 @@
      "text": "x = 0, \\ x = -\\frac{7}{2}",
      "correct": false,
      "misconception": "miskonsepsi_lupa_ruas_nol",
-     "reason": "The student applies the zero-product property directly to x(2x+7)=15, incorrectly setting x=0 and 2x+7=15, then solving the latter as 2x=15-7."
+     "reason": "The student applies the zero-product property directly to \\(x(2x+7)=15\\), incorrectly setting \\(x=0\\) and \\(2x+7=15\\), then solving the latter as \\(2x=15-7\\)."
     },
     {
      "text": "x = 5, \\ x = -\\frac{3}{2}",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "The student correctly expands and factors to (x+5)(2x-3)=0 but solves each factor with the opposite sign, giving x=5 and x=-3/2."
+     "reason": "The student correctly expands and factors to \\((x+5)(2x-3)=0\\) but solves each factor with the opposite sign, giving \\(x=5\\) and \\(x=-3/2\\)."
     },
     {
      "text": "x = \\frac{-7 \\pm \\sqrt{169}}{4}",
      "correct": false,
      "misconception": "miskonsepsi_rumus_abc",
-     "reason": "The student expands to 2x^2+7x-15=0 and uses the formula but writes -b as -7 instead of -(7), giving -7/4 instead of 7/4 for the first term."
+     "reason": "The student expands to \\(2x^2+7x-15=0\\) and uses the formula but writes \\(-b\\) as -7 instead of -(7), giving \\(-7/4\\) instead of \\(7/4\\) for the first term."
     },
     {
      "text": "x = -5",
      "correct": false,
      "misconception": "miskonsepsi_tidak_paham_konsep_akar",
-     "reason": "The student finds only the integer root x=-5 from (x+5)=0 and neglects the fractional root from (2x-3)=0."
+     "reason": "The student finds only the integer root \\(x=-5\\) from \\((x+5)=0\\) and neglects the fractional root from \\((2x-3)=0\\)."
     }
    ],
    "solution": "Expand and set to zero: $2x^2+7x-15=0$. Factor as $(x+5)(2x-3)=0$. The roots are $x=-5$ and $x=\\frac{3}{2}$.",
@@ -1662,7 +1662,7 @@
      "text": "x = 3, x = -\\frac{2}{5}",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Used factors (3x-1)(2x+5) incorrectly by setting each factor equal to 1 instead of 0."
+     "reason": "Used factors \\((3x-1)(2x+5)\\) incorrectly by setting each factor equal to 1 instead of 0."
     },
     {
      "text": "x = -\\frac{1}{3}, x = \\frac{5}{2}",
@@ -1680,7 +1680,7 @@
      "text": "x = -\\frac{1}{3}, x = -\\frac{5}{2}",
      "correct": false,
      "misconception": "miskonsepsi_rumus_abc",
-     "reason": "Made a sign error in the quadratic formula by writing -13 instead of +13 in the numerator."
+     "reason": "Made a sign error in the quadratic formula by writing -13 instead of \\(+13\\) in the numerator."
     }
    ],
    "solution": "Find two numbers that multiply to $6 \\times (-5) = -30$ and add to $13$: these are $15$ and $-2$. Rewrite as $6x^2 + 15x - 2x - 5 = 0$, factor by grouping: $3x(2x+5) - 1(2x+5) = 0$, so $(3x-1)(2x+5)=0$. Set each factor to zero: $x = \\frac{1}{3}$ or $x = -\\frac{5}{2}$.",
@@ -1696,7 +1696,7 @@
      "text": "x = \\frac{2}{3}, x = -\\frac{5}{4}",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Chose factors (5x+4)(2x-3)=0 which give product -12 but an incorrect sum of -7x."
+     "reason": "Chose factors \\((5x+4)(2x-3)=0\\) which give product -12 but an incorrect sum of \\(-7x\\)."
     },
     {
      "text": "x = -\\frac{3}{2}, x = \\frac{4}{5}",
@@ -1720,7 +1720,7 @@
      "text": "x = \\frac{4}{3}, x = -\\frac{9}{10}",
      "correct": false,
      "misconception": "miskonsepsi_rumus_abc",
-     "reason": "Used the quadratic formula but calculated the discriminant incorrectly as 49 - 4(10)(-12) = 49 - 480."
+     "reason": "Used the quadratic formula but calculated the discriminant incorrectly as \\(49 - 4(10)(-12) = 49 - 480\\)."
     }
    ],
    "solution": "Find factors of $10 \\times (-12) = -120$ that add to $-7$: these are $-15$ and $8$. Rewrite: $10x^2 - 15x + 8x - 12 = 0$, factor by grouping: $5x(2x-3) + 4(2x-3) = 0$, so $(2x-3)(5x+4)=0$. Thus $x = \\frac{3}{2}$ or $x = -\\frac{4}{5}$.",
@@ -1729,14 +1729,14 @@
   {
    "concept": "Persamaan Kuadrat",
    "level": "medium",
-   "stem": "Find the values of x that satisfy the equation.",
+   "stem": "Find the values of \\(x\\) that satisfy the equation.",
    "math": "3x^2 - 10x = 8",
    "options": [
     {
      "text": "x = \\frac{2}{3}, \\, x = -4",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Found the correct factors but incorrectly assigned the signs, giving (3x+2)(x-4)=0 instead of (3x+2)(x-4)=0 with opposite roots."
+     "reason": "Found the correct factors but incorrectly assigned the signs, giving \\((3x+2)(x-4)=0\\) instead of \\((3x+2)(x-4)=0\\) with opposite roots."
     },
     {
      "text": "x = -\\frac{2}{3}, \\, x = 4",
@@ -1748,19 +1748,19 @@
      "text": "x = -\\frac{4}{3}, \\, x = 2",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Incorrectly factored as (3x+4)(x-2)=0, which gives product -8 instead of -8 after moving terms, and wrong sum."
+     "reason": "Incorrectly factored as \\((3x+4)(x-2)=0\\), which gives product -8 instead of -8 after moving terms, and wrong sum."
     },
     {
      "text": "x = -\\frac{2}{3}",
      "correct": false,
      "misconception": "miskonsepsi_tidak_paham_konsep_akar",
-     "reason": "Stopped after finding one root from the factor (3x+2)=0 and forgot to set (x-4)=0."
+     "reason": "Stopped after finding one root from the factor \\((3x+2)=0\\) and forgot to set \\((x-4)=0\\)."
     },
     {
      "text": "x = 0, \\, x = \\frac{10}{3}",
      "correct": false,
      "misconception": "miskonsepsi_lupa_ruas_nol",
-     "reason": "Factored the left side as x(3x-10)=0 without moving 8, then applied the zero-product property to x(3x-10)=8."
+     "reason": "Factored the left side as \\(x(3x-10)=0\\) without moving 8, then applied the zero-product property to \\(x(3x-10)=8\\)."
     }
    ],
    "solution": "Rewrite as $3x^2 - 10x - 8 = 0$, factor into $(3x+2)(x-4)=0$, yielding $x = -\\frac{2}{3}$ or $x = 4$.",
@@ -1769,7 +1769,7 @@
   {
    "concept": "Persamaan Kuadrat",
    "level": "medium",
-   "stem": "Solve the equation for x.",
+   "stem": "Solve the equation for \\(x\\).",
    "math": "4x^2 + 23x = 35",
    "options": [
     {
@@ -1782,25 +1782,25 @@
      "text": "x = -\\frac{35}{4}, \\, x = 0",
      "correct": false,
      "misconception": "miskonsepsi_lupa_ruas_nol",
-     "reason": "Factored out x as x(4x+23)=35 and incorrectly set each factor equal to 35."
+     "reason": "Factored out \\(x\\) as \\(x(4x+23)=35\\) and incorrectly set each factor equal to 35."
     },
     {
      "text": "x = \\frac{-23 \\pm \\sqrt{1089}}{8}",
      "correct": false,
      "misconception": "miskonsepsi_rumus_abc",
-     "reason": "Used the quadratic formula with c=35 instead of c=-35, computing discriminant b^2 - 4ac = 529 - 560 = -31 incorrectly, then miscalculated."
+     "reason": "Used the quadratic formula with \\(c=35\\) instead of \\(c=-35\\), computing discriminant \\(b^2 - 4ac = 529 - 560 = -31\\) incorrectly, then miscalculated."
     },
     {
      "text": "x = \\frac{5}{4}",
      "correct": false,
      "misconception": "miskonsepsi_tidak_paham_konsep_akar",
-     "reason": "Only reported the positive fractional root and omitted the integer root x = -7."
+     "reason": "Only reported the positive fractional root and omitted the integer root \\(x = -7\\)."
     },
     {
      "text": "x = 7, \\, x = -\\frac{5}{4}",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Found the correct factors but wrote the signs backwards, using (4x+5)(x-7)=0 instead of (4x-5)(x+7)=0."
+     "reason": "Found the correct factors but wrote the signs backwards, using \\((4x+5)(x-7)=0\\) instead of \\((4x-5)(x+7)=0\\)."
     }
    ],
    "solution": "Bring all terms to one side: $4x^2 + 23x - 35 = 0$. Factor as $(4x-5)(x+7)=0$, so $x = \\frac{5}{4}$ or $x = -7$.",
@@ -1809,32 +1809,32 @@
   {
    "concept": "Persamaan Kuadrat",
    "level": "medium",
-   "stem": "Find the solutions for x.",
+   "stem": "Find the solutions for \\(x\\).",
    "math": "6x^2 = 19x + 20",
    "options": [
     {
      "text": "x = \\frac{19 \\pm \\sqrt{841}}{12}",
      "correct": false,
      "misconception": "miskonsepsi_rumus_abc",
-     "reason": "Applied the quadratic formula to $6x^2 - 19x - 20 = 0$ but used c=20 instead of c=-20, getting an incorrect discriminant of $361 - 480 = -119$ and then miscalculated the expression shown."
+     "reason": "Applied the quadratic formula to $6x^2 - 19x - 20 = 0$ but used \\(c=20\\) instead of \\(c=-20\\), getting an incorrect discriminant of $361 - 480 = -119$ and then miscalculated the expression shown."
     },
     {
      "text": "x = \\frac{5}{6}, \\, x = -4",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Found the correct factor pair but assigned opposite signs, using (6x-5)(x+4)=0 instead of (6x+5)(x-4)=0."
+     "reason": "Found the correct factor pair but assigned opposite signs, using \\((6x-5)(x+4)=0\\) instead of \\((6x+5)(x-4)=0\\)."
     },
     {
      "text": "x = -\\frac{20}{19}, \\, x = 0",
      "correct": false,
      "misconception": "miskonsepsi_lupa_ruas_nol",
-     "reason": "Factored the left side as x(6x)=0 and the right side as 19x+20, then set x=19x+20 incorrectly."
+     "reason": "Factored the left side as \\(x(6x)=0\\) and the right side as \\(19x+20\\), then set \\(x=19x+20\\) incorrectly."
     },
     {
      "text": "x = -\\frac{4}{3}, \\, x = \\frac{5}{2}",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Incorrectly factored as (3x+4)(2x-5)=0, which expands to $6x^2 -7x -20$ and does not match the original equation."
+     "reason": "Incorrectly factored as \\((3x+4)(2x-5)=0\\), which expands to $6x^2 -7x -20$ and does not match the original equation."
     },
     {
      "text": "x = -\\frac{5}{6}, \\, x = 4",
@@ -1856,25 +1856,25 @@
      "text": "x = -\\frac{3}{4}",
      "correct": false,
      "misconception": "miskonsepsi_tidak_paham_konsep_akar",
-     "reason": "Correctly factored as (4x+3)(2x-5)=0 but only solved 4x+3=0 and forgot to solve the second factor."
+     "reason": "Correctly factored as \\((4x+3)(2x-5)=0\\) but only solved \\(4x+3=0\\) and forgot to solve the second factor."
     },
     {
      "text": "x = -\\frac{5}{4}, \\, x = \\frac{3}{2}",
      "correct": false,
      "misconception": "miskonsepsi_rumus_abc",
-     "reason": "In the quadratic formula, swapped the a and c values under the square root, computing discriminant as (-14)^2 - 4(8)(-15) incorrectly."
+     "reason": "In the quadratic formula, swapped the \\(a\\) and \\(c\\) values under the square root, computing discriminant as \\((-14)^2 - 4(8)(-15)\\) incorrectly."
     },
     {
      "text": "x = \\frac{3}{4}, \\, x = -\\frac{5}{2}",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Obtained the correct numbers 3 and 10 for the factors (4x+3)(2x-5) but wrote the binomial signs backward, giving opposite roots."
+     "reason": "Obtained the correct numbers 3 and 10 for the factors \\((4x+3)(2x-5)\\) but wrote the binomial signs backward, giving opposite roots."
     },
     {
      "text": "x = \\frac{4}{3}, \\, x = -\\frac{2}{5}",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Used (4x-3)(2x+5) as the factorization, which gives a middle term of +14x instead of -14x."
+     "reason": "Used \\((4x-3)(2x+5)\\) as the factorization, which gives a middle term of \\(+14x\\) instead of \\(-14x\\)."
     },
     {
      "text": "x = -\\frac{3}{4}, \\, x = \\frac{5}{2}",
@@ -1904,25 +1904,25 @@
      "text": "10",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Subtracted 4 from 2 first, then multiplied by 3: 3 × (2 − 4) = 3 × (−2) = −6, or more likely added 4 instead of subtracting: 3 × 2 + 4 = 10."
+     "reason": "Subtracted 4 from 2 first, then multiplied by 3: 3 × (2 − 4) \\(= 3\\) × (−2) = −6, or more likely added 4 instead of subtracting: \\(3 \\times 2 + 4 = 10\\)."
     },
     {
      "text": "1",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Replaced x with 2 incorrectly as f(2) = 3 + 2 − 4 = 1, confusing the coefficient 3x with 3 + x."
+     "reason": "Replaced \\(x\\) with 2 incorrectly as \\(f(2) = 3 + 2\\) − \\(4 = 1\\), confusing the coefficient \\(3x\\) with \\(3 + x\\)."
     },
     {
      "text": "-2",
      "correct": false,
      "misconception": "miskonsepsi_lupa_konstanta",
-     "reason": "Multiplied 3 × 2 = 6 but forgot to subtract the constant 4, or incorrectly subtracted: 4 − 6 = −2."
+     "reason": "Multiplied \\(3 \\times 2 = 6\\) but forgot to subtract the constant 4, or incorrectly subtracted: 4 − 6 = −2."
     },
     {
      "text": "-10",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Evaluated as 3 × (2 − 4) = 3 × (−2) = −6, or mistakenly computed 3 × (−2) − 4 = −10 after a sign error."
+     "reason": "Evaluated as 3 × (2 − 4) \\(= 3\\) × (−2) = −6, or mistakenly computed 3 × (−2) − 4 = −10 after a sign error."
     }
    ],
    "solution": "Substitute $x=2$ into $f(x)=3x-4$: $f(2)=3(2)-4=6-4=2$.",
@@ -1944,25 +1944,25 @@
      "text": "18",
      "correct": false,
      "misconception": "miskonsepsi_lupa_konstanta",
-     "reason": "Computed g(3)=9, then multiplied by 2 but forgot to add 1: 2 × 9 = 18."
+     "reason": "Computed \\(g(3)=9\\), then multiplied by 2 but forgot to add 1: \\(2 \\times 9 = 18\\)."
     },
     {
      "text": "13",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Substituted g(3) incorrectly as 3²=6 (not 9), then evaluated f(6)=2(6)+1=13."
+     "reason": "Substituted \\(g(3)\\) incorrectly as \\(3^2=6\\) (not 9), then evaluated \\(f(6)=2(6)+1=13\\)."
     },
     {
      "text": "37",
      "correct": false,
      "misconception": "miskonsepsi_komposisi_fungsi",
-     "reason": "Multiplied the functions instead of composing: f(3) × g(3) = 7 × 9 = 63, or incorrectly added: 2(3²) + 1 = 19, but mistakenly added an extra term."
+     "reason": "Multiplied the functions instead of composing: \\(f(3) \\times g(3) = 7 \\times 9 = 63\\), or incorrectly added: \\(2(3^2) + 1 = 19\\), but mistakenly added an extra term."
     },
     {
      "text": "49",
      "correct": false,
      "misconception": "miskonsepsi_komposisi_fungsi",
-     "reason": "Applied functions in the wrong order: computed g(f(3)) instead of f(g(3)). First f(3)=7, then g(7)=7²=49."
+     "reason": "Applied functions in the wrong order: computed \\(g(f(3))\\) instead of \\(f(g(3))\\). First \\(f(3)=7\\), then \\(g(7)=7^2=49\\)."
     }
    ],
    "solution": "First find $g(3)=3^2=9$. Then $f(g(3))=f(9)=2(9)+1=18+1=19$.",
@@ -1978,19 +1978,19 @@
      "text": "-39",
      "correct": false,
      "misconception": "miskonsepsi_lupa_konstanta",
-     "reason": "Computes -2(16) + 5(-4) correctly as -32 - 20 = -52 but forgets to subtract the constant 3."
+     "reason": "Computes \\(-2(16) + 5(-4)\\) correctly as \\(-32 - 20 = -52\\) but forgets to subtract the constant 3."
     },
     {
      "text": "9",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Treats -4^2 as -(4^2) = -16, computing -2(-16) + 5(-4) - 3 = 32 - 20 - 3 = 9."
+     "reason": "Treats \\(-4^2\\) as \\(-(4^2) = -16\\), computing \\(-2(-16) + 5(-4) - 3 = 32 - 20 - 3 = 9\\)."
     },
     {
      "text": "-15",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Treats -4^2 as -(4^2) = -16 then computes -2(-16) + 5(-4) - 3 = 32 - 20 - 3 = 9, but also makes an arithmetic error to get -15."
+     "reason": "Treats \\(-4^2\\) as \\(-(4^2) = -16\\) then computes \\(-2(-16) + 5(-4) - 3 = 32 - 20 - 3 = 9\\), but also makes an arithmetic error to get -15."
     },
     {
      "text": "-55",
@@ -2002,7 +2002,7 @@
      "text": "-71",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Computes f(-4) as -2(-4)^2 + 5(-4 - 3), combining the last two terms first: -2(16) + 5(-7) = -32 - 35 = -67, then adjusts incorrectly to -71."
+     "reason": "Computes \\(f(-4)\\) as \\(-2(-4)^2 + 5(-4 - 3)\\), combining the last two terms first: \\(-2(16) + 5(-7) = -32 - 35 = -67\\), then adjusts incorrectly to -71."
     }
    ],
    "solution": "Substitute $x = -4$: $f(-4) = -2(-4)^2 + 5(-4) - 3 = -2(16) - 20 - 3 = -32 - 20 - 3 = -55$.",
@@ -2018,13 +2018,13 @@
      "text": "-14",
      "correct": false,
      "misconception": "miskonsepsi_komposisi_fungsi",
-     "reason": "Multiplies the functions instead of composing: f(-2) * g(-2) = (-7) * (2) = -14."
+     "reason": "Multiplies the functions instead of composing: \\(f(-2) \\cdot g(-2) = (-7) \\cdot (2) = -14\\)."
     },
     {
      "text": "11",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Multiplies the functions: f(-2) * g(-2) = (-7) * (2) = -14, but miswrites the sign and gets 11."
+     "reason": "Multiplies the functions: \\(f(-2) \\cdot g(-2) = (-7) \\cdot (2) = -14\\), but miswrites the sign and gets 11."
     },
     {
      "text": "5",
@@ -2036,13 +2036,13 @@
      "text": "42",
      "correct": false,
      "misconception": "miskonsepsi_komposisi_fungsi",
-     "reason": "Computes the composition in reverse order: finds f(-2) = -7 first, then g(-7) = 49 - 7 = 42."
+     "reason": "Computes the composition in reverse order: finds \\(f(-2) = -7\\) first, then \\(g(-7) = 49 - 7 = 42\\)."
     },
     {
      "text": "-7",
      "correct": false,
      "misconception": "miskonsepsi_komposisi_fungsi",
-     "reason": "Computes (g ∘ f)(-2) instead: f(-2) = -7, then g(-7) = 49 - 7 = 42, but makes an error and gets -7."
+     "reason": "Computes \\((g \\circ f)(-2)\\) instead: \\(f(-2) = -7\\), then \\(g(-7) = 49 - 7 = 42\\), but makes an error and gets -7."
     }
    ],
    "solution": "First compute $g(-2) = (-2)^2 + (-2) = 4 - 2 = 2$. Then $f(g(-2)) = f(2) = 3(2) - 1 = 6 - 1 = 5$.",
@@ -2058,13 +2058,13 @@
      "text": "47",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Treats -t^2 as (-t)^2, computing (-5)^2 + 6(5) - 8 = 25 + 30 - 8 = 47."
+     "reason": "Treats \\(-t^2\\) as \\((-t)^2\\), computing \\((-5)^2 + 6(5) - 8 = 25 + 30 - 8 = 47\\)."
     },
     {
      "text": "27",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Treats -t^2 as (-t)^2, computing (-5)^2 + 6(5) - 8 = 25 + 30 - 8 = 47, then makes an error to get 27."
+     "reason": "Treats \\(-t^2\\) as \\((-t)^2\\), computing \\((-5)^2 + 6(5) - 8 = 25 + 30 - 8 = 47\\), then makes an error to get 27."
     },
     {
      "text": "-3",
@@ -2076,13 +2076,13 @@
      "text": "5",
      "correct": false,
      "misconception": "miskonsepsi_lupa_konstanta",
-     "reason": "Computes -25 + 30 = 5 but forgets to subtract the constant 8."
+     "reason": "Computes \\(-25 + 30 = 5\\) but forgets to subtract the constant 8."
     },
     {
      "text": "-33",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Adds 6 + (-8) first to get -2, then computes -25 + 5(-2) = -25 - 10 = -35, adjusting incorrectly to -33."
+     "reason": "Adds \\(6 + (-8)\\) first to get -2, then computes \\(-25 + 5(-2) = -25 - 10 = -35\\), adjusting incorrectly to -33."
     }
    ],
    "solution": "Substitute $t = 5$: $h(5) = -(5)^2 + 6(5) - 8 = -25 + 30 - 8 = -3$.",
@@ -2104,25 +2104,25 @@
      "text": "13",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Combines terms incorrectly: -3(-6) + 4 = 22, then (1/2)(-6)^2 = 18, but adds them as 18 + 22 = 40 then miscomputes to 13."
+     "reason": "Combines terms incorrectly: \\(-3(-6) + 4 = 22\\), then \\((1/2)(-6)^2 = 18\\), but adds them as \\(18 + 22 = 40\\) then miscomputes to 13."
     },
     {
      "text": "22",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Treats -6^2 as -(6^2) = -36, computing (1/2)(-36) - 3(-6) + 4 = -18 + 18 + 4 = 4, but makes an error to get 22."
+     "reason": "Treats \\(-6^2\\) as \\(-(6^2) = -36\\), computing \\((1/2)(-36) - 3(-6) + 4 = -18 + 18 + 4 = 4\\), but makes an error to get 22."
     },
     {
      "text": "4",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Treats -6^2 as -(6^2) = -36, computing (1/2)(-36) - 3(-6) + 4 = -18 + 18 + 4 = 4."
+     "reason": "Treats \\(-6^2\\) as \\(-(6^2) = -36\\), computing \\((1/2)(-36) - 3(-6) + 4 = -18 + 18 + 4 = 4\\)."
     },
     {
      "text": "36",
      "correct": false,
      "misconception": "miskonsepsi_lupa_konstanta",
-     "reason": "Computes (1/2)(36) - 3(-6) = 18 + 18 = 36 but forgets to add the constant 4."
+     "reason": "Computes \\((1/2)(36) - 3(-6) = 18 + 18 = 36\\) but forgets to add the constant 4."
     }
    ],
    "solution": "Substitute $x = -6$: $p(-6) = \\frac{1}{2}(-6)^2 - 3(-6) + 4 = \\frac{1}{2}(36) + 18 + 4 = 18 + 18 + 4 = 40$.",
@@ -2138,13 +2138,13 @@
      "text": "6",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Treats -3(-2)^2 as (-3 \\times -2)^2 = 36, then adds 2(-2) - 10 = -4 - 10 = -14, resulting in 36 - 14 = 22, but adjusts to 6."
+     "reason": "Treats \\(-3(-2)^2\\) as (-3 \\times -2)^\\(2 = 36\\), then adds \\(2(-2) - 10 = -4 - 10 = -14\\), resulting in \\(36 - 14 = 22\\), but adjusts to 6."
     },
     {
      "text": "-16",
      "correct": false,
      "misconception": "miskonsepsi_lupa_konstanta",
-     "reason": "Computes -3(4) + 2(-2) = -12 - 4 = -16 but forgets to subtract the constant 10."
+     "reason": "Computes \\(-3(4) + 2(-2) = -12 - 4 = -16\\) but forgets to subtract the constant 10."
     },
     {
      "text": "-26",
@@ -2156,13 +2156,13 @@
      "text": "-18",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Treats -3z^2 as -3(-z)^2, computing -3(4) + 2(-2) - 10 = -12 - 4 - 10 = -26, but makes an error and gets -18."
+     "reason": "Treats \\(-3z^2\\) as \\(-3(-z)^2\\), computing \\(-3(4) + 2(-2) - 10 = -12 - 4 - 10 = -26\\), but makes an error and gets -18."
     },
     {
      "text": "-30",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Adds 2(-2) and -10 first to get -14, then squares -2 to get 4, and computes -3(4) + (-14) = -12 - 14 = -26, but makes an error to get -30."
+     "reason": "Adds 2(-2) and -10 first to get -14, then squares -2 to get 4, and computes \\(-3(4) + (-14) = -12 - 14 = -26\\), but makes an error to get -30."
     }
    ],
    "solution": "Substitute $z = -2$: $q(-2) = -3(-2)^2 + 2(-2) - 10 = -3(4) - 4 - 10 = -12 - 4 - 10 = -26$.",
@@ -2178,7 +2178,7 @@
      "text": "-12",
      "correct": false,
      "misconception": "miskonsepsi_komposisi_fungsi",
-     "reason": "Applied the functions in the wrong order: computed (g \\circ f)(-1) = g(5(-1)-2) = g(-7) = -(-7)^2 + 3(-7) = -49 - 21 = -70, then misapplied a step, or directly multiplied f(-1) and g(-1)."
+     "reason": "Applied the functions in the wrong order: computed (\\(g\\) \\circ \\(f)(-1) = g(5(-1)-2) = g(-7) = -(-7)^2 + 3(-7) = -49 - 21 = -70\\), then misapplied a step, or directly multiplied \\(f(-1)\\) and \\(g(-1)\\)."
     },
     {
      "text": "-22",
@@ -2190,19 +2190,19 @@
      "text": "-18",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Made a sign error when evaluating g(-1): calculated -(-1)^2 + 3(-1) as -1 - 3 = -4, then f(-4) = 5(-4) - 2 = -20 - 2 = -22, but miscalculated -1 + 3 instead of -1 - 3."
+     "reason": "Made a sign error when evaluating \\(g(-1)\\): calculated \\(-(-1)^2 + 3(-1)\\) as \\(-1 - 3 = -4\\), then \\(f(-4) = 5(-4) - 2 = -20 - 2 = -22\\), but miscalculated \\(-1 + 3\\) instead of \\(-1 - 3\\)."
     },
     {
      "text": "-28",
      "correct": false,
      "misconception": "miskonsepsi_lupa_konstanta",
-     "reason": "Forgot to subtract the constant in f(x): after correctly finding g(-1) = -4, computed f(-4) = 5(-4) = -20, omitting the -2."
+     "reason": "Forgot to subtract the constant in \\(f(x)\\): after correctly finding \\(g(-1) = -4\\), computed \\(f(-4) = 5(-4) = -20\\), omitting the -2."
     },
     {
      "text": "-8",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "In g(-1), added before squaring: -(-1+3)^2 = -(2)^2 = -4, then f(-4) = -22, but miscalculated the linear term as 3(-1) = -3 and added to -1 incorrectly, or mishandled the negative sign in f(x)."
+     "reason": "In \\(g(-1)\\), added before squaring: \\(-(-1+3)^2 = -(2)^2 = -4\\), then \\(f(-4) = -22\\), but miscalculated the linear term as \\(3(-1) = -3\\) and added to -1 incorrectly, or mishandled the negative sign in \\(f(x)\\)."
     }
    ],
    "solution": "First evaluate $g(-1) = -(-1)^2 + 3(-1) = -1 - 3 = -4$. Then $f(-4) = 5(-4) - 2 = -20 - 2 = -22$.",
@@ -2218,7 +2218,7 @@
      "text": "\\frac{22}{3}",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Multiplied before squaring: treated -3t^2 as (-3 \\times 2/3)^2 = (-2)^2 = 4, then 4 - 8/3 + 6 = 10 - 8/3 = 22/3."
+     "reason": "Multiplied before squaring: treated \\(-3t^2\\) as \\((-3 \\times 2/3)^2 = (-2)^2 = 4\\), then \\(4 - 8/3 + 6 = 10 - 8/3 = 22/3\\)."
     },
     {
      "text": "2",
@@ -2230,19 +2230,19 @@
      "text": "-\\frac{2}{3}",
      "correct": false,
      "misconception": "miskonsepsi_lupa_konstanta",
-     "reason": "Forgot to add the constant 6 after computing the other terms: -3(4/9) - 8/3 = -12/9 - 24/9 = -36/9 = -4, then omitted +6."
+     "reason": "Forgot to add the constant 6 after computing the other terms: \\(-3(4/9) - 8/3 = -12/9 - 24/9 = -36/9 = -4\\), then omitted \\(+6\\)."
     },
     {
      "text": "\\frac{14}{3}",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Substituted the fraction incorrectly: squared only the numerator, getting -3(4/3) - 4(2/3) + 6 = -4 - 8/3 + 6 = 2 - 8/3 = -2/3, or made a sign error in the linear term."
+     "reason": "Substituted the fraction incorrectly: squared only the numerator, getting \\(-3(4/3) - 4(2/3) + 6 = -4 - 8/3 + 6 = 2 - 8/3 = -2/3\\), or made a sign error in the linear term."
     },
     {
      "text": "-2",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Misapplied the negative sign in the quadratic term: computed -3(2/3)^2 as +3(4/9) = 12/9 = 4/3, then 4/3 - 8/3 + 6 = -4/3 + 6 = 14/3, or incorrectly handled the sign of the squared fraction."
+     "reason": "Misapplied the negative sign in the quadratic term: computed \\(-3(2/3)^2\\) as \\(+3(4/9) = 12/9 = 4/3\\), then \\(4/3 - 8/3 + 6 = -4/3 + 6 = 14/3\\), or incorrectly handled the sign of the squared fraction."
     }
    ],
    "solution": "Substitute $t = \\frac{2}{3}$: $h\\left(\\frac{2}{3}\\right) = -3\\left(\\frac{2}{3}\\right)^2 - 4\\left(\\frac{2}{3}\\right) + 6 = -3\\left(\\frac{4}{9}\\right) - \\frac{8}{3} + 6 = -\\frac{4}{3} - \\frac{8}{3} + 6 = -4 + 6 = 2$.",
@@ -2264,25 +2264,25 @@
      "text": "30",
      "correct": false,
      "misconception": "miskonsepsi_komposisi_fungsi",
-     "reason": "Applied the functions in the wrong order: computed (p \\circ q)(2) = p(3(4)-2) = p(10) = -2(10)+7 = -13, or multiplied p(2) and q(2) to get (3)(10)=30."
+     "reason": "Applied the functions in the wrong order: computed (\\(p\\) \\circ \\(q)(2) = p(3(4)-2) = p(10) = -2(10)+7 = -13\\), or multiplied \\(p(2)\\) and \\(q(2)\\) to get \\((3)(10)=30\\)."
     },
     {
      "text": "18",
      "correct": false,
      "misconception": "miskonsepsi_lupa_konstanta",
-     "reason": "Forgot the constant in p(x): computed p(2) as -2(2) = -4, then q(-4) = 3(16) - (-4) = 48 + 4 = 52, or omitted the +7 and incorrectly adjusted the composition."
+     "reason": "Forgot the constant in \\(p(x)\\): computed \\(p(2)\\) as \\(-2(2) = -4\\), then \\(q(-4) = 3(16) - (-4) = 48 + 4 = 52\\), or omitted the \\(+7\\) and incorrectly adjusted the composition."
     },
     {
      "text": "33",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "In q(p(2)), added before squaring: p(2)=3, then q(3) = (3 \\times 3)^2 - 3 = 81 - 3 = 78, or misapplied the order as 3(3-1)^2 = 3(4)=12, or similar misstep with parentheses."
+     "reason": "In \\(q(p(2))\\), added before squaring: \\(p(2)=3\\), then \\(q(3)\\) = (3 \\times 3)^\\(2 - 3 = 81 - 3 = 78\\), or misapplied the order as \\(3(3-1)^2 = 3(4)=12\\), or similar misstep with parentheses."
     },
     {
      "text": "27",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Substituted incorrectly into q(x): after finding p(2)=3, computed q(3) = 3(3)^2 - 3 = 27 - 3 = 24, but added 3 instead of subtracting, getting 27+3=30, or mishandled the sign in p(x)."
+     "reason": "Substituted incorrectly into \\(q(x)\\): after finding \\(p(2)=3\\), computed \\(q(3) = 3(3)^2 - 3 = 27 - 3 = 24\\), but added 3 instead of subtracting, getting \\(27+3=30\\), or mishandled the sign in \\(p(x)\\)."
     }
    ],
    "solution": "First evaluate $p(2) = -2(2) + 7 = 3$. Then $q(3) = 3(3)^2 - 3 = 3(9) - 3 = 27 - 3 = 24$.",
@@ -2298,13 +2298,13 @@
      "text": "-\\frac{49}{9}",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Substitutes -2/3 incorrectly by squaring -2/3 as -4/9 instead of 4/9."
+     "reason": "Substitutes \\(-2/3\\) incorrectly by squaring \\(-2/3\\) as \\(-4/9\\) instead of \\(4/9\\)."
     },
     {
      "text": "-\\frac{11}{3}",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Treats x^2 as x*2 and incorrectly computes -3/4 * (-4/3) + 5*(-2/3) - 2."
+     "reason": "Treats \\(x^2\\) as \\(x\\cdot 2\\) and incorrectly computes \\(-3/4 \\cdot (-4/3) + 5\\cdot (-2/3) - 2\\)."
     },
     {
      "text": "-\\frac{16}{3}",
@@ -2316,7 +2316,7 @@
      "text": "\\frac{1}{3}",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Computes -3/4 * (-2/3) first, then squares the result, ignoring that squaring applies only to x."
+     "reason": "Computes \\(-3/4 \\cdot (-2/3)\\) first, then squares the result, ignoring that squaring applies only to \\(x\\)."
     },
     {
      "text": "-\\frac{17}{3}",
@@ -2338,7 +2338,7 @@
      "text": "-50",
      "correct": false,
      "misconception": "miskonsepsi_urutan_operasi",
-     "reason": "Evaluates g(-2) = 14, then mistakenly computes f(14) as -3(14) - 8 = -42 - 8 = -50, subtracting 8 instead of adding."
+     "reason": "Evaluates \\(g(-2) = 14\\), then mistakenly computes \\(f(14)\\) as \\(-3(14) - 8 = -42 - 8 = -50\\), subtracting 8 instead of adding."
     },
     {
      "text": "-34",
@@ -2350,13 +2350,13 @@
      "text": "26",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_salah",
-     "reason": "Evaluates g(-2) incorrectly as 2(-2)^2 - 5(-2) - 4 = 8 - 10 - 4 = -6, then f(-6) = -3(-6) + 8 = 18 + 8 = 26."
+     "reason": "Evaluates \\(g(-2)\\) incorrectly as \\(2(-2)^2 - 5(-2) - 4 = 8 - 10 - 4 = -6\\), then \\(f(-6) = -3(-6) + 8 = 18 + 8 = 26\\)."
     },
     {
      "text": "-42",
      "correct": false,
      "misconception": "miskonsepsi_lupa_konstanta",
-     "reason": "Correctly evaluates g(-2) = 14, but then forgets to add the constant 8, computing f(14) = -3(14) = -42."
+     "reason": "Correctly evaluates \\(g(-2) = 14\\), but then forgets to add the constant 8, computing \\(f(14) = -3(14) = -42\\)."
     },
     {
      "text": "-22",
@@ -2380,7 +2380,7 @@
      "text": "-4",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Factors correctly as (x-2)(x+2) but cancels to get x-2, then substitutes x=2 to get 0, or flips a sign to get -4."
+     "reason": "Factors correctly as \\((x-2)(x+2)\\) but cancels to get \\(x-2\\), then substitutes \\(x=2\\) to get 0, or flips a sign to get -4."
     },
     {
      "text": "4",
@@ -2392,19 +2392,19 @@
      "text": "0",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_langsung",
-     "reason": "Substitutes x=2 directly to get (4-4)/(2-2)=0/0 and incorrectly assumes this equals 0."
+     "reason": "Substitutes \\(x=2\\) directly to get \\((4-4)/(2-2)=0/0\\) and incorrectly assumes this equals 0."
     },
     {
      "text": "\\text{undefined}",
      "correct": false,
      "misconception": "miskonsepsi_bentuk_tak_tentu",
-     "reason": "Recognizes the 0/0 form but does not know how to simplify, so answers 'undefined'."
+     "reason": "Recognizes the \\(0/0\\) form but does not know how to simplify, so answers 'undefined'."
     },
     {
      "text": "x + 2",
      "correct": false,
      "misconception": "miskonsepsi_coret_salah",
-     "reason": "Incorrectly cancels x^2 with x to get x, and -4 with -2 to get +2, leaving x+2 without evaluating the limit."
+     "reason": "Incorrectly cancels \\(x^2\\) with \\(x\\) to get \\(x\\), and -4 with -2 to get \\(+2\\), leaving \\(x+2\\) without evaluating the limit."
     }
    ],
    "solution": "Factor the numerator: $x^2-4=(x-2)(x+2)$. Cancel the common factor $(x-2)$ to get $x+2$. Substitute $x=2$: $2+2=4$.",
@@ -2420,25 +2420,25 @@
      "text": "0",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_langsung",
-     "reason": "Substitutes x=-1 directly to get (1+1-2)/(-1+1)=0/0 and incorrectly assumes this equals 0."
+     "reason": "Substitutes \\(x=-1\\) directly to get \\((1+1-2)/(-1+1)=0/0\\) and incorrectly assumes this equals 0."
     },
     {
      "text": "1",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Factors numerator incorrectly as (x-1)(x+2) because -1 and +2 sum to 1 but product is -2, then cancels and substitutes to get 1."
+     "reason": "Factors numerator incorrectly as \\((x-1)(x+2)\\) because -1 and \\(+2\\) sum to 1 but product is -2, then cancels and substitutes to get 1."
     },
     {
      "text": "\\text{undefined}",
      "correct": false,
      "misconception": "miskonsepsi_bentuk_tak_tentu",
-     "reason": "Recognizes the 0/0 form but does not know how to simplify, so answers 'undefined'."
+     "reason": "Recognizes the \\(0/0\\) form but does not know how to simplify, so answers 'undefined'."
     },
     {
      "text": "3",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Factors correctly as (x-2)(x+1), cancels to get x-2, but substitutes x=-1 to get -3 and drops the negative sign, answering 3."
+     "reason": "Factors correctly as \\((x-2)(x+1)\\), cancels to get \\(x-2\\), but substitutes \\(x=-1\\) to get -3 and drops the negative sign, answering 3."
     },
     {
      "text": "-3",
@@ -2460,25 +2460,25 @@
      "text": "1",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Factors the numerator as (x - 3)(x + 4) but then incorrectly cancels only the -3 from (x - 3) with the denominator, leaving x + 4, and evaluates x=3 to get 1 after further sign errors."
+     "reason": "Factors the numerator as \\((x - 3)(x + 4)\\) but then incorrectly cancels only the -3 from \\((x - 3)\\) with the denominator, leaving \\(x + 4\\), and evaluates \\(x=3\\) to get 1 after further sign errors."
     },
     {
      "text": "x + 4",
      "correct": false,
      "misconception": "miskonsepsi_coret_salah",
-     "reason": "Cancels the x term in the numerator with the x term in the denominator, leaving (x - 12)/(-3) = x + 4."
+     "reason": "Cancels the \\(x\\) term in the numerator with the \\(x\\) term in the denominator, leaving \\((x - 12)/(-3) = x + 4\\)."
     },
     {
      "text": "\\text{undefined}",
      "correct": false,
      "misconception": "miskonsepsi_bentuk_tak_tentu",
-     "reason": "Recognizes the 0/0 form upon substitution but does not know how to resolve it and concludes the limit is undefined."
+     "reason": "Recognizes the \\(0/0\\) form upon substitution but does not know how to resolve it and concludes the limit is undefined."
     },
     {
      "text": "0",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_langsung",
-     "reason": "Directly substitutes x=3, obtaining (9+3-12)/(0) = 0/0, and mistakenly treats 0/0 as 0."
+     "reason": "Directly substitutes \\(x=3\\), obtaining \\((9+3-12)/(0) = 0/0\\), and mistakenly treats \\(0/0\\) as 0."
     },
     {
      "text": "7",
@@ -2500,7 +2500,7 @@
      "text": "\\frac{4}{5}",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Factors the denominator incorrectly as (x - 2)(x - 4), giving a cancelled limit of (x + 4)/(x - 2), which evaluates to 0/(-6) = 0, but then mistakenly picks a number near 4/5 from a sign mix-up."
+     "reason": "Factors the denominator incorrectly as \\((x - 2)(x - 4)\\), giving a cancelled limit of \\((x + 4)/(x - 2)\\), which evaluates to \\(0/(-6) = 0\\), but then mistakenly picks a number near \\(4/5\\) from a sign mix-up."
     },
     {
      "text": "\\frac{4}{3}",
@@ -2512,13 +2512,13 @@
      "text": "\\frac{0}{0}",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_langsung",
-     "reason": "Substitutes x = -4 directly to get (16 - 16)/(16 - 8 - 8) = 0/0 and leaves the answer as that indeterminate form."
+     "reason": "Substitutes \\(x = -4\\) directly to get \\((16 - 16)/(16 - 8 - 8) = 0/0\\) and leaves the answer as that indeterminate form."
     },
     {
      "text": "-\\frac{4}{3}",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Correctly factors and cancels but makes a sign error when evaluating (-4 + 4)/(-4 - 2) or simplifies (x + 4)/(x - 2) to give the wrong sign."
+     "reason": "Correctly factors and cancels but makes a sign error when evaluating \\((-4 + 4)/(-4 - 2)\\) or simplifies \\((x + 4)/(x - 2)\\) to give the wrong sign."
     },
     {
      "text": "\\frac{8}{3}",
@@ -2558,7 +2558,7 @@
      "text": "\\text{undefined}",
      "correct": false,
      "misconception": "miskonsepsi_bentuk_tak_tentu",
-     "reason": "Sees that substitution gives 0/0 and incorrectly concludes the limit does not exist."
+     "reason": "Sees that substitution gives \\(0/0\\) and incorrectly concludes the limit does not exist."
     },
     {
      "text": "-1",
@@ -2580,25 +2580,25 @@
      "text": "2",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_langsung",
-     "reason": "Substitutes x = -2 directly to get (4 + 4 - 8)/(4 - 6 + 2) = 0/0, then mistakenly simplifies 0/0 to 0 and adds 2 from a misread."
+     "reason": "Substitutes \\(x = -2\\) directly to get \\((4 + 4 - 8)/(4 - 6 + 2) = 0/0\\), then mistakenly simplifies \\(0/0\\) to 0 and adds 2 from a misread."
     },
     {
      "text": "-6",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Factors the denominator as $(x - 1)(x - 2)$ or makes a sign error when subtracting: evaluates $(x - 4)/(x + 1)$ at -2 as (-6)/(-1) = 6 but adds a negative sign."
+     "reason": "Factors the denominator as $(x - 1)(x - 2)$ or makes a sign error when subtracting: evaluates $(x - 4)/(x + 1)$ at -2 as \\((-6)/(-1) = 6\\) but adds a negative sign."
     },
     {
      "text": "\\frac{2}{1}",
      "correct": false,
      "misconception": "miskonsepsi_coret_salah",
-     "reason": "Cancels the $x^2$ terms across numerator and denominator, leaving $(-2x - 8)/(3x + 2)$, which evaluates to (-4 - 8)/(-6 + 2) = -12/-4 = 3, but writes it as 2/1 due to a further arithmetic error."
+     "reason": "Cancels the $x^2$ terms across numerator and denominator, leaving $(-2x - 8)/(3x + 2)$, which evaluates to \\((-4 - 8)/(-6 + 2) = -12/-4 = 3\\), but writes it as \\(2/1\\) due to a further arithmetic error."
     },
     {
      "text": "\\frac{1}{2}",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Factors the numerator as $(x + 4)(x - 2)$ instead of $(x - 4)(x + 2)$, leading to a different cancelled expression that evaluates to 1/2."
+     "reason": "Factors the numerator as $(x + 4)(x - 2)$ instead of $(x - 4)(x + 2)$, leading to a different cancelled expression that evaluates to \\(1/2\\)."
     },
     {
      "text": "6",
@@ -2620,7 +2620,7 @@
      "text": "0",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_langsung",
-     "reason": "Substitutes x = 1 to get (1 - 1)/(1 - 1) = 0/0 and treats this as 0."
+     "reason": "Substitutes \\(x = 1\\) to get \\((1 - 1)/(1 - 1) = 0/0\\) and treats this as 0."
     },
     {
      "text": "\\frac{2}{3}",
@@ -2632,7 +2632,7 @@
      "text": "\\frac{0}{0}",
      "correct": false,
      "misconception": "miskonsepsi_bentuk_tak_tentu",
-     "reason": "Plugs in x = 1 and leaves the answer as the indeterminate form 0/0 without further simplification."
+     "reason": "Plugs in \\(x = 1\\) and leaves the answer as the indeterminate form \\(0/0\\) without further simplification."
     },
     {
      "text": "\\frac{3}{2}",
@@ -2644,7 +2644,7 @@
      "text": "1",
      "correct": false,
      "misconception": "miskonsepsi_coret_salah",
-     "reason": "Cancels the $x^3$ with $x^2$ to get $x - 1/(-1)$, then substitutes x = 1 to get 0/-1 = 0, but misinterprets the result as 1."
+     "reason": "Cancels the $x^3$ with $x^2$ to get $x - 1/(-1)$, then substitutes \\(x = 1\\) to get \\(0/-1 = 0\\), but misinterprets the result as 1."
     }
    ],
    "solution": "Factor using difference of cubes and squares: $\\frac{(x - 1)(x^2 + x + 1)}{(x - 1)(x + 1)}$. Cancel $(x - 1)$ to get $\\frac{x^2 + x + 1}{x + 1}$. Substitute $x = 1$: $\\frac{3}{2}$.",
@@ -2672,19 +2672,19 @@
      "text": "\\frac{1}{2}",
      "correct": false,
      "misconception": "miskonsepsi_coret_salah",
-     "reason": "Cancels the $x^2$ terms, leaving $(-6x + 8)/(-8x + 16)$, simplifies to $(3x - 4)/(4x - 8)$, and evaluates at x=4 to get 8/8 = 1, but makes an arithmetic slip to get 1/2."
+     "reason": "Cancels the $x^2$ terms, leaving $(-6x + 8)/(-8x + 16)$, simplifies to $(3x - 4)/(4x - 8)$, and evaluates at \\(x=4\\) to get \\(8/8 = 1\\), but makes an arithmetic slip to get \\(1/2\\)."
     },
     {
      "text": "1",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Factors correctly as $(x - 2)(x - 4)/(x - 4)^2$, cancels one $(x - 4)$ to get $(x - 2)/(x - 4)$, substitutes x = 4 to get 2/0, but misinterprets the infinite limit as 1."
+     "reason": "Factors correctly as $(x - 2)(x - 4)/(x - 4)^2$, cancels one $(x - 4)$ to get $(x - 2)/(x - 4)$, substitutes \\(x = 4\\) to get \\(2/0\\), but misinterprets the infinite limit as 1."
     },
     {
      "text": "0",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_langsung",
-     "reason": "Substitutes x = 4 to get (16 - 24 + 8)/(16 - 32 + 16) = 0/0, then treats 0/0 as 0."
+     "reason": "Substitutes \\(x = 4\\) to get \\((16 - 24 + 8)/(16 - 32 + 16) = 0/0\\), then treats \\(0/0\\) as 0."
     }
    ],
    "solution": "Factor: $\\frac{(x - 2)(x - 4)}{(x - 4)^2}$. Cancel one $(x - 4)$ to get $\\frac{x - 2}{x - 4}$. As $x \\to 4$, the denominator approaches 0 while the numerator approaches 2, so the limit does not exist (it is undefined, tending to $\\pm\\infty$).",
@@ -2700,7 +2700,7 @@
      "text": "\\frac{0}{0}",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_langsung",
-     "reason": "Substitutes x = -3 directly, obtaining 0/0, and stops without simplifying."
+     "reason": "Substitutes \\(x = -3\\) directly, obtaining \\(0/0\\), and stops without simplifying."
     },
     {
      "text": "\\frac{3}{2}",
@@ -2712,19 +2712,19 @@
      "text": "\\text{undefined}",
      "correct": false,
      "misconception": "miskonsepsi_bentuk_tak_tentu",
-     "reason": "Recognizes the 0/0 form but incorrectly concludes the limit does not exist."
+     "reason": "Recognizes the \\(0/0\\) form but incorrectly concludes the limit does not exist."
     },
     {
      "text": "\\frac{1}{2}",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Chooses incorrect factors for the numerator, such as (2x+3)(x-3), which expands to 2x²-3x-9."
+     "reason": "Chooses incorrect factors for the numerator, such as \\((2x+3)(x-3)\\), which expands to \\(2x^2-3x-9\\)."
     },
     {
      "text": "\\frac{5}{6}",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Factors numerator correctly as (2x-3)(x+3) but makes a sign error in the denominator factor (x-3), giving (2(-3)-3)/((-3)-3) = -9/-6 ≠ 5/6, or similar sign slip in cancellation."
+     "reason": "Factors numerator correctly as \\((2x-3)(x+3)\\) but makes a sign error in the denominator factor \\((x-3)\\), giving \\((2(-3)-3)/((-3)-3) = -9/-6\\) ≠ \\(5/6\\), or similar sign slip in cancellation."
     }
    ],
    "solution": "Factor numerator and denominator: $\\frac{(2x-3)(x+3)}{(x-3)(x+3)}$. Cancel the common factor $(x+3)$, then substitute $x=-3$: $\\frac{2(-3)-3}{-3-3} = \\frac{-9}{-6} = \\frac{3}{2}$.",
@@ -2740,13 +2740,13 @@
      "text": "\\text{undefined}",
      "correct": false,
      "misconception": "miskonsepsi_bentuk_tak_tentu",
-     "reason": "Sees 0/0 after substitution and wrongly claims the limit is undefined."
+     "reason": "Sees \\(0/0\\) after substitution and wrongly claims the limit is undefined."
     },
     {
      "text": "\\frac{11}{8}",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Factors numerator incorrectly as (3x+4)(x-2), which gives the middle term -2x instead of -10x."
+     "reason": "Factors numerator incorrectly as \\((3x+4)(x-2)\\), which gives the middle term \\(-2x\\) instead of \\(-10x\\)."
     },
     {
      "text": "\\frac{7}{4}",
@@ -2780,25 +2780,25 @@
      "text": "\\frac{9}{2}",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Gets the correct factors but drops a negative sign when substituting x = -2 into (2x-5)/(x+4)."
+     "reason": "Gets the correct factors but drops a negative sign when substituting \\(x = -2\\) into \\((2x-5)/(x+4)\\)."
     },
     {
      "text": "\\frac{3}{2}",
      "correct": false,
      "misconception": "miskonsepsi_pemilihan_faktor",
-     "reason": "Factors numerator as (2x+5)(x-2), which expands to 2x² + x - 10 (incorrect middle sign)."
+     "reason": "Factors numerator as \\((2x+5)(x-2)\\), which expands to \\(2x^2 + x - 10\\) (incorrect middle sign)."
     },
     {
      "text": "\\frac{5x}{6x}",
      "correct": false,
      "misconception": "miskonsepsi_coret_salah",
-     "reason": "Cancels leading terms and constants separately: removes x² from both, then subtracts remaining terms to get ( -x-10)/(6x+8) and substitutes x=-2."
+     "reason": "Cancels leading terms and constants separately: removes \\(x^2\\) from both, then subtracts remaining terms to get \\(( -x-10)/(6x+8)\\) and substitutes \\(x=-2\\)."
     },
     {
      "text": "\\frac{0}{0}",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_langsung",
-     "reason": "Substitutes x = -2, gets 0/0, and leaves it as the final answer."
+     "reason": "Substitutes \\(x = -2\\), gets \\(0/0\\), and leaves it as the final answer."
     },
     {
      "text": "-\\frac{9}{2}",
@@ -2820,25 +2820,25 @@
      "text": "\\text{undefined}",
      "correct": false,
      "misconception": "miskonsepsi_bentuk_tak_tentu",
-     "reason": "Substitutes x = -3, obtains 0/0, and concludes the limit is undefined rather than resolving the indeterminate form by factoring."
+     "reason": "Substitutes \\(x = -3\\), obtains \\(0/0\\), and concludes the limit is undefined rather than resolving the indeterminate form by factoring."
     },
     {
      "text": "\\frac{1}{3}",
      "correct": false,
      "misconception": "miskonsepsi_coret_salah",
-     "reason": "Cancels the leading 2x^2 with 3x^2 to get 2/3, then cancels the 7x with 10x and 3 with 3 incorrectly, or simply cancels individual terms instead of factoring first."
+     "reason": "Cancels the leading \\(2x^2\\) with \\(3x^2\\) to get \\(2/3\\), then cancels the \\(7x\\) with \\(10x\\) and 3 with 3 incorrectly, or simply cancels individual terms instead of factoring first."
     },
     {
      "text": "0",
      "correct": false,
      "misconception": "miskonsepsi_substitusi_langsung",
-     "reason": "Substitutes x = -3 directly into numerator and denominator and erroneously simplifies the resulting 0/0 to 0 instead of recognizing it as an indeterminate form."
+     "reason": "Substitutes \\(x = -3\\) directly into numerator and denominator and erroneously simplifies the resulting \\(0/0\\) to 0 instead of recognizing it as an indeterminate form."
     },
     {
      "text": "-\\frac{5}{8}",
      "correct": false,
      "misconception": "miskonsepsi_tanda_negatif",
-     "reason": "Factors correctly but makes a sign error when simplifying, such as writing (x+3) as (x-3) or mishandling a negative during cancellation."
+     "reason": "Factors correctly but makes a sign error when simplifying, such as writing \\((x+3)\\) as \\((x-3)\\) or mishandling a negative during cancellation."
     },
     {
      "text": "\\frac{5}{8}",
