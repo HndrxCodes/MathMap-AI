@@ -25,6 +25,11 @@ try:  # bank soal per topik, terpisah dari bank baseline
     TOPIC = _load("topic_bank_v2.json")
 except Exception:
     TOPIC = {}
+try:  # soal tambahan per topik (Patch 0035): ikut kolam "Master a topic" dan latihan topik lemah
+    for _c, _qs in _load("topic_bank_v3.json").items():
+        TOPIC.setdefault(_c, []).extend(_qs)
+except Exception:
+    pass
 QBY.update({q["id"]: q for qs in TOPIC.values() for q in qs})
 
 ORDER = ["Operasi Bilangan Bulat", "Aljabar Dasar", "Faktorisasi", "Fungsi", "Persamaan Kuadrat", "Limit"]
@@ -77,9 +82,14 @@ if _TAX3 and _BANK3:
 
 
 def _tpool(concept):
-    """Soal untuk 'Master a topic': bank topik khusus ditambah soal v3 konsep yang sama (kosong jika tidak ada bank khusus)."""
-    t = TOPIC.get(concept)
-    return (list(t) + [q for q in BANK.get(concept, []) if q["id"] in V3_IDS]) if t else []
+    """Semua soal satu topik (bank topik khusus + bank baseline), tanpa duplikat. Dipakai 'Master a topic'
+    dan latihan topik lemah, jadi memilih topik benar-benar memilih materinya."""
+    seen, out = set(), []
+    for q in list(TOPIC.get(concept, [])) + list(BANK.get(concept, [])):
+        if q["id"] not in seen:
+            seen.add(q["id"])
+            out.append(q)
+    return out
 
 # Fakta ujian dari sumber resmi; "covers" hanya keterampilan dasar yang ada di bank soal MathMap.
 EXAMS = {
@@ -159,9 +169,26 @@ def _pick_topic(topics, seen, n=15):
     return out
 
 
-def _public(items):
-    return [{"id": QBY[i["id"]]["id"], "stem": QBY[i["id"]]["stem"], "math": QBY[i["id"]]["math"],
-             "options": [QBY[i["id"]]["options"][k]["text"] for k in i["order"]]} for i in items]
+def _public(items, levels=True):
+    out = []
+    for i in items:
+        q = QBY[i["id"]]
+        d = {"id": q["id"], "stem": q["stem"], "math": q["math"],
+             "options": [q["options"][k]["text"] for k in i["order"]]}
+        if levels:  # bendera tingkat kesulitan; Baseline Test tidak memakainya
+            d["level"] = q["level"]
+        if q.get("figure"):
+            d["figure"] = q["figure"]
+        out.append(d)
+    return out
+
+
+def _payload(sid, p, extra=None):
+    out = {"session_id": sid, "questions": _public(p["items"], p["mode"] != "gaps"),
+           "progress": p.get("progress")}
+    if extra:
+        out.update(extra)
+    return out
 
 
 def _unpack(raw):
@@ -283,6 +310,68 @@ def save_goal(req: GoalReq):
     return {"ok": True}
 
 
+def _drop_open(cur, owner):
+    """Hapus sesi tes (topik/ujian/pemindaian) milik murid yang belum selesai. Latihan dan baseline adaptif tidak disentuh."""
+    cur.execute("SELECT session_id, plan FROM baseline_sessions WHERE student_id=? AND submitted_at IS NULL", (owner,))
+    for sid, raw in cur.fetchall():
+        try:
+            if _unpack(raw).get("mode") in ("topic", "exam", "gaps"):
+                cur.execute("DELETE FROM baseline_sessions WHERE session_id=?", (sid,))
+        except Exception:
+            pass
+
+
+class ProgressReq(BaseModel):
+    session_id: str
+    answers: dict = {}
+    i: int = 0
+    review: bool = False
+
+
+@router.post("/baseline/progress")
+def baseline_progress(req: ProgressReq, request: Request):
+    """Simpan jawaban dan posisi soal di server, supaya tes bisa dilanjutkan setelah refresh, keluar, atau ganti perangkat."""
+    cur = conn.cursor()
+    cur.execute("SELECT student_id, plan, result, submitted_at FROM baseline_sessions WHERE session_id=?", (req.session_id,))
+    row = cur.fetchone()
+    if not row:
+        raise HTTPException(404, "Session not found")
+    must_own(request, row[0])
+    if row[2] or row[3]:
+        return {"ok": False}
+    p = _unpack(row[1])
+    if p.get("mode") not in ("topic", "exam", "gaps", "practice") or not p.get("items"):
+        return {"ok": False}
+    sizes = {it["id"]: len(it["order"]) for it in p["items"]}
+    clean = {}
+    for k, v in (req.answers or {}).items():
+        if k in sizes and (v is None or (isinstance(v, int) and not isinstance(v, bool) and 0 <= v < sizes[k])):
+            clean[k] = v
+    p["progress"] = {"answers": clean, "i": max(0, min(int(req.i), len(p["items"]) - 1)), "review": bool(req.review)}
+    cur.execute("UPDATE baseline_sessions SET plan=? WHERE session_id=? AND submitted_at IS NULL",
+                (json.dumps(p), req.session_id))
+    conn.commit()
+    return {"ok": True, "answered": len(clean)}
+
+
+@router.get("/baseline/active/{student_id}")
+def baseline_active(student_id: str):
+    """Tes topik/ujian/latihan yang belum selesai (paling baru), untuk kartu 'Continue' di menu."""
+    cur = conn.cursor()
+    cur.execute("SELECT session_id, student_id, plan FROM baseline_sessions WHERE student_id IN (?,?) "
+                "AND submitted_at IS NULL ORDER BY created_at DESC, rowid DESC LIMIT 8", (student_id, student_id + _PS))
+    for sid, owner, raw in cur.fetchall():
+        p = _unpack(raw)
+        if p.get("mode") not in ("topic", "exam", "practice") or not p.get("items"):
+            continue
+        prog = p.get("progress") or {}
+        return {"active": True, "mode": p["mode"], "topics": p["topics"], "exam": p.get("exam", ""),
+                "practice": p["mode"] == "practice", "total": len(p["items"]),
+                "answered": len(prog.get("answers") or {}), "focus": p.get("focus", []),
+                **_payload(sid, p)}
+    return {"active": False}
+
+
 @router.post("/baseline/start")
 def baseline_start(req: StartReq):
     topics = [t for t in req.topics if t in PREREQ]
@@ -294,7 +383,7 @@ def baseline_start(req: StartReq):
     if row:  # lanjutkan sesi yang sama (tahan reload)
         p = _unpack(row[1])
         if p["mode"] == mode and p["topics"] == topics and (not req.exam or p.get("exam", "") == req.exam):
-            return {"session_id": row[0], "questions": _public(p["items"])}
+            return _payload(row[0], p)
     seen = _seen(req.student_id)
     if mode in ("topic", "exam") and all(_tpool(t) for t in topics):
         picked = _pick_topic(topics, seen)  # bank topik terpisah, urut per topik lalu tingkat kesulitan
@@ -306,10 +395,12 @@ def baseline_start(req: StartReq):
         random.shuffle(order)
         items.append({"id": q["id"], "order": order})
     sid = uuid.uuid4().hex
+    _drop_open(cur, req.student_id)  # satu tes terbuka per murid: mulai yang baru = ganti yang lama
+    plan = {"mode": mode, "topics": topics, "items": items, "exam": req.exam}
     cur.execute("INSERT INTO baseline_sessions (session_id, student_id, plan) VALUES (?,?,?)",
-                (sid, req.student_id, json.dumps({"mode": mode, "topics": topics, "items": items, "exam": req.exam})))
+                (sid, req.student_id, json.dumps(plan)))
     conn.commit()
-    return {"session_id": sid, "questions": _public(items)}
+    return _payload(sid, plan)
 
 
 # --- Baseline adaptif: graf prasyarat (bukan LLM) yang menentukan soal berikutnya --------------------
@@ -571,20 +662,28 @@ def _ts(v):
     return (str(v).replace(" ", "T") + "Z") if v else None
 
 
-def _practice_pick(student_id, concept, n=5):
+def _practice_pick(student_id, concept, n=10):
+    """Latihan topik lemah: jalur yang sama dengan 'Master a topic' (seluruh bank topik), tapi n=10, soal baru
+    dan soal yang menguji kesalahanmu didahulukan, dengan sebaran easy/medium/hard."""
     seen = _seen(student_id)
     cur = conn.cursor()
     cur.execute("SELECT misconception_code, COUNT(*) FROM attempt_log WHERE student_id=? AND concept=? "
                 "AND misconception_code IS NOT NULL GROUP BY misconception_code", (student_id, concept))
     mis = {c: k for c, k in cur.fetchall()}
-    pool = list(BANK.get(concept, [])) + list(TOPIC.get(concept, []))
+    pool = _tpool(concept)
     random.shuffle(pool)
 
     def weight(q):
         return sum(mis.get(o.get("misconception"), 0) for o in q["options"] if not o.get("correct"))
 
     pool.sort(key=lambda q: (q["id"] in seen, -weight(q)))  # soal baru dulu, lalu yang menguji kesalahanmu
-    picked = sorted(pool[:n], key=lambda q: LEVEL_ORDER[q["level"]])
+    quota = {"easy": round(n * 0.2), "hard": round(n * 0.3)}
+    quota["medium"] = n - quota["easy"] - quota["hard"]
+    picked = []
+    for lv, k in quota.items():
+        picked += [q for q in pool if q["level"] == lv][:k]
+    picked += [q for q in pool if q not in picked][:n - len(picked)]
+    picked.sort(key=lambda q: LEVEL_ORDER[q["level"]])
     codes = {o.get("misconception") for q in picked for o in q["options"] if not o.get("correct")} & set(mis)
     focus = [MISC.get(c, {}).get("label", c) for c in sorted(codes, key=lambda c: -mis[c])][:3]
     return picked, focus
@@ -603,7 +702,7 @@ def practice_start(req: PracticeReq):
     if row:
         p = _unpack(row[1])
         if p["topics"] == [concept]:
-            return {"session_id": row[0], "questions": _public(p["items"]), "focus": p.get("focus", [])}
+            return _payload(row[0], p, {"focus": p.get("focus", [])})
     picked, focus = _practice_pick(req.student_id, concept)
     if not picked:
         return {"error": "No practice questions for this topic yet"}
@@ -616,7 +715,7 @@ def practice_start(req: PracticeReq):
     cur.execute("INSERT INTO baseline_sessions (session_id, student_id, plan) VALUES (?,?,?)",
                 (sid, owner, json.dumps({"mode": "practice", "topics": [concept], "items": items, "focus": focus})))
     conn.commit()
-    return {"session_id": sid, "questions": _public(items), "focus": focus}
+    return _payload(sid, {"mode": "practice", "items": items}, {"focus": focus})
 
 
 @router.post("/practice/submit")

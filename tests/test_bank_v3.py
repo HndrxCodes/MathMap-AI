@@ -123,7 +123,8 @@ def test_old_questions_are_kept():
         have = {q["id"] for q in B.BANK[concept]}
         assert {q["id"] for q in qs} <= have, concept
     topic = json.load(open(os.path.join(_DIR, "topic_bank_v2.json"), encoding="utf-8"))
-    assert {k: len(v) for k, v in B.TOPIC.items()} == {k: len(v) for k, v in topic.items()}
+    for k, v in topic.items():
+        assert {q["id"] for q in v} <= {q["id"] for q in B.TOPIC[k]}, k
 
 
 def test_ready_topics_and_gap_plan():
@@ -143,20 +144,47 @@ def test_gap_scan_uses_new_questions():
     assert len(res["path"]) == len(B.ORDER)
 
 
-def test_topic_mode_traces_prerequisites_for_new_topic():
+def test_topic_mode_uses_only_the_chosen_topic_for_every_concept():
+    """Patch 0035: memilih topik benar-benar memilih materinya, bukan soal campuran."""
+    for concept in B.ORDER:
+        st = c.post("/api/baseline/start", json={"student_id": sid(), "mode": "topic", "topics": [concept]}).json()
+        assert len(st["questions"]) == 15, concept
+        assert {B.QBY[q["id"]]["concept"] for q in st["questions"]} == {concept}, concept
+        assert all(q["level"] in ("easy", "medium", "hard") for q in st["questions"])
+        assert len({q["id"] for q in st["questions"]}) == 15
+
+
+def test_topic_mode_difficulty_is_spread():
+    st = c.post("/api/baseline/start", json={"student_id": sid(), "mode": "topic", "topics": ["Logaritma"]}).json()
+    lv = Counter(q["level"] for q in st["questions"])
+    assert lv["easy"] >= 2 and lv["medium"] >= 5 and lv["hard"] >= 3, lv
+
+
+def test_topic_result_still_traces_prerequisites():
     s = sid()
     st = c.post("/api/baseline/start", json={"student_id": s, "mode": "topic", "topics": ["Eksponen dan Akar"]}).json()
-    concepts = Counter(B.QBY[q["id"]]["concept"] for q in st["questions"])
-    assert concepts["Eksponen dan Akar"] >= 6
-    assert set(concepts) <= {"Eksponen dan Akar", *B.PREREQ["Eksponen dan Akar"]} and len(concepts) > 1
+    res = c.post("/api/baseline/submit", json={"session_id": st["session_id"], "answers": answer(st["questions"], False)}).json()
+    assert res["mode"] == "topic" and res["path"]
+
+
+def test_baseline_gaps_hides_the_level_flag():
+    st = c.post("/api/baseline/start", json={"student_id": sid(), "mode": "gaps"}).json()
+    assert all("level" not in q for q in st["questions"])
 
 
 def test_dedicated_topic_banks_also_use_v3():
-    s = sid()
-    st = c.post("/api/baseline/start", json={"student_id": s, "mode": "topic", "topics": ["Limit"]}).json()
+    st = c.post("/api/baseline/start", json={"student_id": sid(), "mode": "topic", "topics": ["Limit"]}).json()
     assert len(st["questions"]) == 15
     assert {B.QBY[q["id"]]["concept"] for q in st["questions"]} == {"Limit"}
-    assert len(B._tpool("Limit")) == len(B.TOPIC["Limit"]) + sum(1 for q in B.BANK["Limit"] if q["id"] in B.V3_IDS)
+    ids = [q["id"] for q in B._tpool("Limit")]
+    assert len(ids) == len(set(ids)) and set(q["id"] for q in B.TOPIC["Limit"]) <= set(ids)
+
+
+def test_practice_has_ten_questions_with_flags():
+    st = c.post("/api/practice/start", json={"student_id": sid(), "concept": "Persamaan Kuadrat"}).json()
+    assert len(st["questions"]) == 10
+    lv = Counter(q["level"] for q in st["questions"])
+    assert lv["easy"] >= 1 and lv["hard"] >= 2, lv
 
 
 def test_practice_for_new_concept_prefers_unseen_and_mistakes():
@@ -196,3 +224,52 @@ def test_frontend_wiring_for_adaptive_quit_and_tutor_history():
     assert 'id="quit"' in a0 and "qhead(" in a13 and "qyes" in a13
     a14 = open(os.path.join(root, "app14.js"), encoding="utf-8").read()
     assert "localStorage" in a14 and "window.tutorSheet" in a14 and "window.ask" in a14
+
+
+# ---- progres tersimpan di server (tahan refresh / keluar di tengah jalan) ----
+def _start_topic(sid, topic="Logaritma"):
+    r = c.post("/api/baseline/start", json={"student_id": sid, "mode": "topic", "topics": [topic]})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def test_progress_is_saved_and_returned_on_restart():
+    sid_ = sid()
+    s = _start_topic(sid_)
+    qs = s["questions"]
+    ans = {qs[0]["id"]: 1, qs[1]["id"]: None}
+    r = c.post("/api/baseline/progress", json={"session_id": s["session_id"], "student_id": sid_, "answers": ans, "i": 2})
+    assert r.json()["ok"]
+    again = _start_topic(sid_)
+    assert again["session_id"] == s["session_id"]
+    assert again["progress"]["answers"] == ans and again["progress"]["i"] == 2
+
+
+def test_progress_ignores_invalid_answers_and_foreign_sessions():
+    sid_ = sid()
+    s = _start_topic(sid_)
+    q = s["questions"][0]
+    r = c.post("/api/baseline/progress", json={"session_id": s["session_id"], "student_id": sid_,
+                                                "answers": {q["id"]: 99, "nope": 1}, "i": 999})
+    assert r.json()["answered"] == 0
+    assert _start_topic(sid_)["progress"]["i"] == len(s["questions"]) - 1
+    other = TestClient(app)
+    oid = other.get("/api/me").json()["student_id"]
+    bad = other.post("/api/baseline/progress", json={"session_id": s["session_id"], "student_id": oid, "answers": {}, "i": 0})
+    assert bad.status_code in (401, 403, 404)
+
+
+def test_active_endpoint_lists_open_topic_test():
+    sid_ = sid()
+    assert c.get(f"/api/baseline/active/{sid_}").json()["active"] is False
+    s = _start_topic(sid_)
+    a = c.get(f"/api/baseline/active/{sid_}").json()
+    assert a["active"] and a["session_id"] == s["session_id"] and a["total"] == 15 and a["topics"] == ["Logaritma"]
+
+
+def test_starting_another_topic_replaces_the_open_one():
+    sid_ = sid()
+    first = _start_topic(sid_)
+    second = _start_topic(sid_, "Limit")
+    assert second["session_id"] != first["session_id"]
+    assert c.get(f"/api/baseline/active/{sid_}").json()["session_id"] == second["session_id"]

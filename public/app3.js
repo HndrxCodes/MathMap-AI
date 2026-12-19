@@ -27,7 +27,7 @@ async function startPractice(k){
   const s=await api('/practice/start',{student_id:SID,concept:k});
   if(s.error){alert(s.error);return}
   S.practice=k;S.fromHist=false;S.sess=s.session_id;S.qs=s.questions;S.i=0;S.review=false;
-  S.ans=JSON.parse(localStorage['mm_ans_'+S.sess]||'{}');
+  applyProg(s);
   const f=s.focus||[];
   show(`<h1 style="margin-top:18px">Practice: ${esc(cdisp(k))}</h1><p class="mut">${S.qs.length} fresh questions to sharpen this topic.</p>${f.length?`<div class="card"><b>Focused on your mistakes</b><div class="mut">${f.map(esc).join(' · ')}</div></div>`:'<div class="card mut">No specific mistakes recorded yet, so this is a general check.</div>'}<div class="bar"><button class="btn ghost" id="pback">Back</button><button class="btn" id="pgo">Start</button></div>`);
 }

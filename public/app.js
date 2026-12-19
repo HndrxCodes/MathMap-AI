@@ -70,17 +70,27 @@ function goalScreen(anim){
 async function startTest(){
   const s=await api('/baseline/start',{student_id:SID,mode:S.start.mode,topics:S.start.topics,exam:S.start.mode==='exam'?(S.exam||''):''});
   S.practice=null;S.fromHist=false;S.sess=s.session_id;S.qs=s.questions;S.i=0;S.review=false;
-  S.ans=JSON.parse(localStorage['mm_ans_'+S.sess]||'{}');
+  applyProg(s);
   testScreen();
 }
+// Gabungkan jawaban tersimpan di server dengan yang ada di perangkat (perangkat menang bila beda), lanjut ke soal terakhir.
+function applyProg(s){
+  let loc={};try{loc=JSON.parse(localStorage['mm_ans_'+S.sess]||'{}')}catch(e){}
+  const p=(s&&s.progress)||{};
+  S.ans=Object.assign({},p.answers||{},loc);
+  S.i=Math.max(0,Math.min(+(p.i||0),S.qs.length-1));
+  try{localStorage['mm_ans_'+S.sess]=JSON.stringify(S.ans)}catch(e){}
+}
+// Gambar vektor soal (SVG dari bank soal, tanpa script) dan bendera tingkat kesulitan.
+const qfig=q=>q.figure&&q.figure.svg?`<div class="xfig" role="img" aria-label="${esc(q.figure.alt||'Figure')}">${q.figure.svg}</div>`:'';
 // Kepala layar soal: nomor dalam lingkaran, bendera tingkat kesulitan (hanya latihan ujian), tombol keluar di kanan.
 const qhead=(n,of,lv,right)=>`<div class="top row">${/^of \d/.test(of)?`<button class="num" id="qnum" aria-haspopup="dialog" aria-label="Question ${n}. Open the list of questions">${n}</button>`:`<span class="num">${n}</span>`}${lv?`<span class="flag ${esc(String(lv).toLowerCase())}">${esc(String(lv).toLowerCase())}</span>`:''}<span class="of mut">${esc(of)}</span><span class="sp"></span>${right||''}<button class="x" id="quit" aria-label="Quit test">✕</button></div>`;
 // Navigasi nomor soal di atas: loncat langsung ke soal yang dilewati tanpa menekan Next berulang kali.
 const qstrip=(n,i,attr,done)=>0?`<div class="qstrip" role="navigation" aria-label="Jump to question">${Array.from({length:n},(_,k)=>`<button class="jb ${k===i?'c':done(k)?'d':''}" ${attr}="${k}" aria-label="Question ${k+1}, ${done(k)?'answered':'not answered'}"${k===i?' aria-current="true"':''}>${k+1}</button>`).join('')}</div>`:'';
 function testScreen(){
   const q=S.qs[S.i],n=S.qs.length,a=S.ans[q.id];
-  show(qhead(S.i+1,'of '+n)+qstrip(n,S.i,'data-j',k=>S.ans[S.qs[k].id]!==undefined)+`
-  <div class="qa"><section class="qpane"><div class="stem">${esc(q.stem)}</div><div class="math" id="m"></div></section><section class="opts">`+
+  show(qhead(S.i+1,'of '+n,q.level)+qstrip(n,S.i,'data-j',k=>S.ans[S.qs[k].id]!==undefined)+`
+  <div class="qa"><section class="qpane"><div class="stem">${esc(q.stem)}</div><div class="math" id="m"></div>${qfig(q)}</section><section class="opts">`+
   q.options.map((o,k)=>`<button class="opt ${a===k?'on':''}" data-o="${k}"><b>${'ABCDE'[k]}</b><span class="t" id="o${k}"></span></button>`).join('')+
   `<button class="opt idk ${a===null?'on':''}" data-o="-1"><b>?</b><span>I don't know</span></button></section></div>
   <div class="bar"><button class="btn ghost" id="prev" ${S.i?'':'disabled'}>Back</button><button class="btn" id="next">${S.i===n-1?'Review':'Next'}</button></div>`);
