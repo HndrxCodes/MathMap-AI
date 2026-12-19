@@ -16,9 +16,10 @@ window.goalScreen=function(){
   const tok=window.__c22=(window.__c22||0)+1;
   api('/baseline/active/'+SID).then(a=>{
     if(tok!==window.__c22||!a||!a.active||!a.questions||!a.questions.length)return;
-    const host=document.querySelector('.mleft')||document.getElementById('app');if(!host||document.getElementById('cont22')||!host.querySelector('h1'))return;
+    if(document.querySelector('.menu'))return; // tidak di menu utama; sudah ada di History dan di halaman topik
+    const host=document.getElementById('app');if(!host||document.getElementById('cont22')||!host.querySelector('h1'))return;
     const n=(a.progress&&a.progress.answers)?Object.keys(a.progress.answers).length:0;
-    const b=document.createElement('button');b.className='card pick';b.id='cont22';
+    const b=document.createElement('button');b.className='card pick';b.id='cont22';b.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left';
     b.innerHTML=`<span class="gcc"><span class="gtt">Continue where you left off</span><span class="gd">${esc(name(a))} · ${n} of ${a.questions.length} answered</span></span><span class="gch">${chev}</span>`;
     b.addEventListener('click',()=>cont(a));
     const h1=host.querySelector('h1');h1.parentNode.insertBefore(b,h1.nextSibling);
