@@ -76,7 +76,7 @@ app.onclick=async e=>{
     if(d.pr)return startPractice(d.pr);
     if(d.pask!==undefined)return tutorSheet('question',S.pres.review[+d.pask]);
     if(d.h!==undefined){const h=S.hist[+d.h];
-      if(!h.done){if(h.kind==='practice')return startPractice(h.topics[0]);S.start={mode:h.kind,topics:h.topics};return startTest()}
+      if(!h.done){if(h.kind==='practice')return startPractice(h.topics[0]);S.start={mode:(h.kind==='adaptive'||h.kind==='gaps')?'gaps':h.kind,topics:h.kind==='adaptive'||h.kind==='gaps'?[]:h.topics};return startTest()}  // baseline: jalur adaptif yang sama dengan tombol aslinya
       S.fromHist=true;const r=await api('/history/session/'+h.session_id);
       if(r.kind==='practice'){S.pres=r;return practiceScreen()}
       S.res=r;return resultScreen()}

@@ -15,7 +15,7 @@ window.goalScreen=function(){
   const r=_g.apply(this,arguments);
   const tok=window.__c22=(window.__c22||0)+1;
   api('/baseline/active/'+SID).then(a=>{
-    if(tok!==window.__c22||!a||!a.active||!a.questions||!a.questions.length)return;
+    if(tok!==window.__c22||!a||!a.active||a.mode!=='topic'||S.goal!=='mastery'||!a.questions||!a.questions.length)return;  // hanya di halaman Master a topic
     if(document.querySelector('.menu'))return; // tidak di menu utama; sudah ada di History dan di halaman topik
     const host=document.getElementById('app');if(!host||document.getElementById('cont22')||!host.querySelector('h1'))return;
     const n=(a.progress&&a.progress.answers)?Object.keys(a.progress.answers).length:0;
