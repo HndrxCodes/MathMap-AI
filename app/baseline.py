@@ -833,8 +833,6 @@ def history(student_id: str):
     out, open_seen = [], set()
     for sid, owner, plan, result, created, submitted in cur.fetchall():
         p = _unpack(plan)
-        if p["mode"] == "examprep" and not result:
-            continue  # sesi latihan ujian yang belum selesai tidak ditampilkan di riwayat
         item = {"session_id": sid, "kind": p["mode"], "topics": p["topics"], "total": len(p["items"]), "exam": p.get("exam", ""),
                 "done": bool(result), "when": _ts(submitted or created)}
         if result:
@@ -843,9 +841,10 @@ def history(student_id: str):
             if p["mode"] == "practice":
                 item.update(before=r.get("before"), after=r.get("after"))
         else:
-            if owner in open_seen:  # hanya satu sesi "in progress" per jenis (tes / latihan)
+            key = (owner, p["mode"] == "examprep")
+            if key in open_seen:  # hanya satu sesi "in progress" per jenis (tes / latihan / latihan ujian)
                 continue
-            open_seen.add(owner)
+            open_seen.add(key)
         out.append(item)
     return out
 

@@ -45,12 +45,14 @@ from fastapi.staticfiles import StaticFiles
 from app.baseline import router as baseline_router
 from app.examprep import router as examprep_router
 from app.navigator import router as navigator_router
+from app.readings import router as readings_router
 from app.navchats import router as navchats_router
 from app.reports import router as reports_router
 app.include_router(auth_router)
 app.include_router(baseline_router)
 app.include_router(examprep_router)
 app.include_router(navigator_router)
+app.include_router(readings_router)
 app.include_router(navchats_router)
 app.include_router(reports_router)
 app.include_router(usage_router)

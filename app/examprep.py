@@ -1,7 +1,7 @@
 """Latihan soal ala ujian (SAT sekarang, SNBT menyusul): bank terpisah, label tingkat kesulitan, jumlah soal dan
 tingkat kesulitan dipilih siswa, timer per soal, gambar vektor (SVG) bila soal membutuhkannya, dan estimasi
 kemampuan (theta) dari model IRT 3PL dengan parameter prior. Belum ada UI; endpoint ini yang disiapkan untuk UI."""
-import json, math, os, random, uuid
+import json, math, os, random, time, uuid
 from collections import Counter
 from typing import Optional
 from fastapi import APIRouter, HTTPException, Request
@@ -176,14 +176,97 @@ def start(req: ExamStartReq, request: Request):
         random.shuffle(order)
         items.append({"id": q["id"], "order": order})
     sid = uuid.uuid4().hex
-    cfg = {"mode": "examprep", "exam": req.exam, "topics": [], "items": items, "levels": levels, "domains": req.domains}
+    qs_out = [_public(QBY[i["id"]], i["order"]) for i in items]
+    limit = sum(q["seconds"] for q in qs_out)
+    cfg = {"mode": "examprep", "exam": req.exam, "topics": [], "items": items, "levels": levels, "domains": req.domains,
+           "started_at": time.time(), "time_limit": limit}
     cur = conn.cursor()
+    _drop_open_exam(cur, req.student_id)  # satu latihan ujian terbuka per murid: mulai yang baru = ganti yang lama
     cur.execute("INSERT INTO baseline_sessions (session_id, student_id, plan) VALUES (?,?,?)",
                 (sid, req.student_id + _PS, json.dumps(cfg)))
     conn.commit()
-    qs_out = [_public(QBY[i["id"]], i["order"]) for i in items]
-    return {"session_id": sid, "exam": req.exam, "questions": qs_out,
-            "language": QBY[items[0]["id"]].get("lang", "en"), "time_limit": sum(q["seconds"] for q in qs_out), "mix": dict(Counter(q["level"] for q in qs_out))}
+    return {"session_id": sid, "exam": req.exam, "questions": qs_out, "remaining": limit, "progress": None,
+            "language": QBY[items[0]["id"]].get("lang", "en"), "time_limit": limit, "mix": dict(Counter(q["level"] for q in qs_out))}
+
+
+def _drop_open_exam(cur, student_id):
+    cur.execute("SELECT session_id, plan FROM baseline_sessions WHERE student_id=? AND submitted_at IS NULL", (student_id + _PS,))
+    for sid, raw in cur.fetchall():
+        try:
+            if json.loads(raw).get("mode") == "examprep":
+                cur.execute("DELETE FROM baseline_sessions WHERE session_id=?", (sid,))
+        except Exception:
+            pass
+
+
+def _open_payload(sid, p):
+    """Sesi latihan ujian yang masih terbuka, dengan sisa waktu yang dihitung server (timer tetap jalan saat refresh/keluar)."""
+    items = p["items"]
+    qs = [_public(QBY[i["id"]], i["order"]) for i in items]
+    limit = int(p.get("time_limit") or sum(q["seconds"] for q in qs))
+    left = max(0, int(round(float(p.get("started_at") or time.time()) + limit - time.time())))
+    return {"session_id": sid, "exam": p["exam"], "questions": qs, "time_limit": limit, "remaining": left,
+            "progress": p.get("progress"), "language": QBY[items[0]["id"]].get("lang", "en")}
+
+
+def _load_open(request, session_id):
+    cur = conn.cursor()
+    cur.execute("SELECT student_id, plan, result, submitted_at FROM baseline_sessions WHERE session_id=?", (session_id,))
+    row = cur.fetchone()
+    if not row:
+        raise HTTPException(404, "Session not found")
+    must_own(request, row[0])
+    p = json.loads(row[1])
+    if not isinstance(p, dict) or p.get("mode") != "examprep":
+        raise HTTPException(400, "Not an exam practice session")
+    return cur, p, bool(row[2] or row[3])
+
+
+@router.get("/session/{session_id}")
+def open_session(session_id: str, request: Request):
+    """Muat ulang sesi yang belum disubmit (soal, jawaban tersimpan, posisi, sisa waktu). 409 bila sudah selesai."""
+    _, p, done = _load_open(request, session_id)
+    if done:
+        raise HTTPException(409, "Already submitted")
+    return _open_payload(session_id, p)
+
+
+class ExamProgressReq(BaseModel):
+    session_id: str
+    answers: dict = {}
+    i: int = 0
+    secs: dict = {}
+
+
+@router.post("/progress")
+def progress(req: ExamProgressReq, request: Request):
+    """Simpan jawaban, posisi soal, dan detik per soal di server, supaya aman dari refresh atau keluar sebelum submit."""
+    cur, p, done = _load_open(request, req.session_id)
+    if done:
+        return {"ok": False}
+    ids = {it["id"]: len(it["order"]) for it in p["items"]}
+    clean = {k: v for k, v in (req.answers or {}).items()
+             if k in ids and (v is None or (isinstance(v, int) and not isinstance(v, bool) and 0 <= v < ids[k]))}
+    secs = {k: round(float(v), 1) for k, v in (req.secs or {}).items()
+            if k in ids and isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v < 36000}
+    p["progress"] = {"answers": clean, "i": max(0, min(int(req.i), len(p["items"]) - 1)), "secs": secs}
+    cur.execute("UPDATE baseline_sessions SET plan=? WHERE session_id=? AND submitted_at IS NULL", (json.dumps(p), req.session_id))
+    conn.commit()
+    return {"ok": True, "answered": len(clean)}
+
+
+@router.get("/active/{student_id}")
+def active(student_id: str, request: Request):
+    """Latihan ujian terakhir yang belum disubmit milik murid ini (untuk memulihkan halaman setelah refresh)."""
+    must_own(request, student_id)
+    cur = conn.cursor()
+    cur.execute("SELECT session_id, plan FROM baseline_sessions WHERE student_id=? AND submitted_at IS NULL AND result IS NULL "
+                "ORDER BY created_at DESC, rowid DESC LIMIT 8", (student_id + _PS,))
+    for sid, raw in cur.fetchall():
+        p = json.loads(raw)
+        if isinstance(p, dict) and p.get("mode") == "examprep" and p.get("items"):
+            return {"active": True, **_open_payload(sid, p)}
+    return {"active": False}
 
 
 class ExamSubmitReq(BaseModel):
@@ -228,6 +311,8 @@ def submit(req: ExamSubmitReq, request: Request):
         pairs.append((q, ok))
         logs.append((q["concept"], int(ok), code, q["id"]))
         sec = (req.seconds or {}).get(it["id"])
+        if sec is None:
+            sec = ((plan.get("progress") or {}).get("secs") or {}).get(it["id"])
         review.append({"id": q["id"], "level": q["difficulty"], "flag": FLAGS[q["difficulty"]], "domain": q["domain"],
                        "stem": q["stem"], "math": q["math"], "figure": q.get("figure"),
                        "options": [q["options"][i]["text"] for i in it["order"]], "chosen": chosen,

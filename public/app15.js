@@ -6,7 +6,8 @@ const LBL={easy:'Easy',medium:'Medium',hard:'Hard'};
 const SUB={PK:['Quantitative Knowledge (PK)','Calculation and problem solving. About 60 s per question. Questions are in Indonesian.'],
            PM:['Mathematical Reasoning (PM)','Real-life context problems. About 90 s per question. Questions are in Indonesian.']};
 const MAXQ=30;
-let CFG={},X=null,EX=null,TM=null;
+let CFG={},X=null,EX=null,TM=null,PT=null;
+const XK='mm_exa';
 window.__exq=()=>{const q=EX&&EX.qs&&EX.qs[EX.i];return q?{id:q.id,stem:q.stem||''}:null};   // dipakai tombol Report (app19.js)
 const isBank=()=>S.goal==='test_prep'&&BANK.includes(S.exam);
 const css=document.createElement('style');
@@ -59,6 +60,19 @@ const tog=(arr,v)=>arr.includes(v)?(arr.length>1?arr.filter(x=>x!==v):arr):[...a
 // ---------- sesi soal ----------
 function leave(){if(EX&&EX.q){const id=EX.qs[EX.i].id;EX.secs[id]=(EX.secs[id]||0)+(Date.now()-EX.q)/1000;EX.q=0}}
 function stopTimer(){if(TM){clearInterval(TM);TM=null}}
+// Simpan jawaban, posisi, dan detik per soal: di perangkat (seketika) dan di server (tertunda 400 ms). Batas waktu dihitung server.
+const secsNow=()=>{const m={...EX.secs};if(EX.q&&EX.qs[EX.i]){const id=EX.qs[EX.i].id;m[id]=(m[id]||0)+(Date.now()-EX.q)/1000}const o={};Object.keys(m).forEach(k=>o[k]=Math.round(m[k]*10)/10);return o};
+function persist(now){
+  if(!EX||!EX.sess)return;
+  const body={session_id:EX.sess,answers:EX.ans,i:EX.i,secs:secsNow()};
+  try{localStorage.setItem(XK,JSON.stringify({sess:EX.sess,exam:EX.exam,i:EX.i,ans:EX.ans,secs:body.secs}))}catch(e){}
+  clearTimeout(PT);
+  const go=()=>{try{fetch('/api/exam-bank/progress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true,credentials:'same-origin'}).catch(()=>{})}catch(e){}};
+  if(now)go();else PT=setTimeout(go,400);
+}
+const forget=()=>{clearTimeout(PT);try{localStorage.removeItem(XK)}catch(e){}};
+addEventListener('pagehide',()=>persist(true));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist(true)});
 function startTimer(){stopTimer();TM=setInterval(()=>{if(!EX){stopTimer();return}
   const left=(EX.deadline-Date.now())/1000,el=document.getElementById('tm');
   if(el){el.textContent=fmt(left);el.classList.toggle('low',left<60)}
@@ -66,6 +80,7 @@ function startTimer(){stopTimer();TM=setInterval(()=>{if(!EX){stopTimer();return
 function exScreen(){
   const q=EX.qs[EX.i],n=EX.qs.length,a=EX.ans[q.id];EX.q=Date.now();
   const letters='ABCDE';
+  persist();
   show(qhead(EX.i+1,'of '+n,q.level,`<span class="xtm" id="tm">${fmt((EX.deadline-Date.now())/1000)}</span>`)+qstrip(n,EX.i,'data-xj',k=>EX.ans[EX.qs[k].id]!==undefined)+`
   <div class="meta mut">About ${q.seconds} s${q.subtest?' · '+q.subtest:''} · ${esc(q.domain)}</div>
   <div class="qa"><section class="qpane"><div class="stem">${esc(q.stem)}</div>${q.math?'<div class="math" id="m"></div>':''}${q.figure?`<div class="xfig" role="img" aria-label="${esc(q.figure.alt)}">${q.figure.svg}</div>`:''}</section><section class="opts">`+
@@ -75,7 +90,7 @@ function exScreen(){
   if(q.math)texLines(document.getElementById('m'),q.math);q.options.forEach((o,k)=>putOpt(document.getElementById('o'+k),o));
 }
 function exReview(){
-  leave();const un=EX.qs.filter(q=>EX.ans[q.id]===undefined).length;
+  leave();persist();const un=EX.qs.filter(q=>EX.ans[q.id]===undefined).length;
   show(`<div class="row"><button class="x" id="quit">✕</button><span class="xtm" id="tm">${fmt((EX.deadline-Date.now())/1000)}</span></div><h1>Ready to submit?</h1><p class="mut">${un?`${un} unanswered. They count as “I don't know”.`:'All questions answered.'}</p>
   <div class="dots">`+EX.qs.map((q,i)=>`<button class="btn ghost" data-xj="${i}" style="${EX.ans[q.id]===undefined?'':'border-color:'+FL[q.level]}">${i+1}</button>`).join('')+
   `</div><div class="bar"><button class="btn ghost" id="xback">Back</button><button class="btn" id="xsubmit">Submit</button></div>`);
@@ -83,7 +98,7 @@ function exReview(){
 async function submit(){
   if(!EX)return;leave();stopTimer();const a={};EX.qs.forEach(q=>a[q.id]=EX.ans[q.id]===undefined?null:EX.ans[q.id]);
   const sec={};Object.entries(EX.secs).forEach(([k,v])=>sec[k]=Math.round(v));
-  const r=await api('/exam-bank/submit',{session_id:EX.sess,answers:a,seconds:sec});EX=null;S.res=r;S.sess=null;resultScreen();
+  const r=await api('/exam-bank/submit',{session_id:EX.sess,answers:a,seconds:sec});EX=null;forget();S.res=r;S.sess=null;resultScreen();
 }
 async function begin(){
   const c=await cfg(S.exam);
@@ -93,6 +108,17 @@ async function begin(){
   const s=await api('/exam-bank/start',body);
   EX={exam:S.exam,sess:s.session_id,qs:s.questions,i:0,ans:{},secs:{},deadline:Date.now()+s.time_limit*1000};
   S.practice=null;exScreen();startTimer();
+}
+// Lanjutkan sesi yang belum disubmit (dari refresh atau History). Sisa waktu dari server; jawaban lokal yang lebih baru menang.
+function resume(r,loc){
+  const pr=r.progress||{},l=loc&&loc.sess===r.session_id?loc:{};
+  const ans={...(pr.answers||{}),...(l.ans||{})},secs={...(pr.secs||{}),...(l.secs||{})};
+  const n=r.questions.length,i=Math.max(0,Math.min(n-1,l.i!=null?l.i:(pr.i||0)));
+  stopTimer();
+  S.goal='test_prep';S.exam=r.exam;S.topics=[];S.practice=null;S.fromHist=false;S.sess=null;S.review=false;
+  EX={exam:r.exam,sess:r.session_id,qs:r.questions,i,ans,secs,deadline:Date.now()+r.remaining*1000};
+  if(r.remaining<=0){return submit()}   // waktu habis saat pergi: kirim jawaban tersimpan
+  exScreen();startTimer();
 }
 
 // ---------- hasil ----------
@@ -159,6 +185,6 @@ app.addEventListener('click',async e=>{
     if(t.id==='exagain'){stop();return goalScreen()}
   }catch(x){if(t.disabled)t.disabled=false}
 },true);
-ov.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('button');if(t&&t.id==='qyes'&&EX){stopTimer();EX=null}},true);
-window.__exam={cur:()=>EX&&EX.qs?EX:null,jump:j=>{leave();EX.i=j;exScreen()}};
+ov.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('button');if(t&&t.id==='qyes'&&EX){stopTimer();persist(true);forget();EX=null}},true);
+window.__exam={resume,cur:()=>EX&&EX.qs?EX:null,jump:j=>{leave();EX.i=j;exScreen()}};
 })();
