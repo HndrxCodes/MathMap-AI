@@ -11,16 +11,18 @@ const FLAG='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="
 const OKI='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5be6d2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>';
 const REASONS={
   question:['Wrong answer key','Unclear question','Math looks broken','Other'],
-  tutor:['Incorrect explanation','Confusing','Off topic','Other']
+  tutor:['Incorrect explanation','Confusing','Off topic','Other'],
+  lesson:['Math error','Unclear explanation','Tool not working','Other']
 };
-const TITLES={question:'Report this question',tutor:'Report this answer',bug:'Report a problem',idea:'Send feedback'};
+const TITLES={lesson:'Report this lesson',question:'Report this question',tutor:'Report this answer',bug:'Report a problem',idea:'Send feedback'};
 const HINTS={
+  lesson:'Tell us what is wrong on this page. We check every report.',
   question:'Tell us what is wrong. We check every report.',
   tutor:'What was wrong with the tutor answer?',
   bug:'What went wrong? Tell us what you did and what you saw.',
   idea:'What would make MathMap better for you?'
 };
-const PH={question:'Add details (optional)',tutor:'Add details (optional)',bug:'Describe the problem',idea:'Your idea or feedback'};
+const PH={lesson:'Add details (optional)',question:'Add details (optional)',tutor:'Add details (optional)',bug:'Describe the problem',idea:'Your idea or feedback'};
 const esc2=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let R=null,lastFocus=null;
 

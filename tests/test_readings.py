@@ -33,7 +33,7 @@ def test_limit_reading_math_is_balanced():
                     yield b[k]
             yield from b.get("items", []) + b.get("steps", [])
             yield from texts(b.get("blocks", []))
-    for pg in READINGS["Limit"]["pages"]:
+    for pg in [pg for r in READINGS.values() for pg in r["pages"]]:
         for t in texts(pg["blocks"]):
             assert t.replace("$$", "").count("$") % 2 == 0, t
             assert t.count("{") == t.count("}"), t
@@ -62,3 +62,37 @@ def test_reading_endpoints():
 def test_reading_ui_is_wired():
     html = open("public/index.html", encoding="utf-8").read()
     assert html.index("mmexpr.js") < html.index("app24.js") and html.index("app23.js") < html.index("app24.js")
+
+
+def test_every_reading_is_well_formed():
+    assert {"Limit", "Persamaan Kuadrat"} <= set(READINGS)
+    for key, r in READINGS.items():
+        assert r["title"] and r["summary"] and len(r["pages"]) >= 4, key
+        for pg in r["pages"]:
+            assert pg["title"] and pg["blocks"], (key, pg["title"])
+            for b in pg["blocks"]:
+                if b["type"] == "widget":
+                    assert b["id"] in WIDGETS, (key, b["id"])
+                if b["type"] == "example":
+                    assert b["q"] and b["a"] and len(b["steps"]) >= 2, (key, pg["title"])
+
+
+def test_quadratic_reading_content():
+    r = READINGS["Persamaan Kuadrat"]
+    assert r["title"] == "Quadratic Equations" and len(r["pages"]) == 6
+    assert [pg["title"] for pg in r["pages"]][3] == "The quadratic formula and the discriminant"
+    ids = [b["id"] for pg in r["pages"] for b in pg["blocks"] if b["type"] == "widget"]
+    assert ids == ["hit", "factor", "square", "qf", "vieta", "qpractice"]
+    assert c.get("/api/reading/Persamaan Kuadrat").json()["pages"][0]["title"] == 'What does "solving" mean?'
+    assert c.get("/api/readings").json()["Persamaan Kuadrat"]["pages"] == 6
+
+
+def test_reading_page_has_no_floating_bar_and_has_test_and_report_buttons():
+    js = open("public/app24.js", encoding="utf-8").read()
+    assert "rdbar" not in js
+    assert 'id="rdtest"' in js and 'id="rdrep"' in js and "Start topic test" in js
+
+
+def test_lesson_report_kind_is_accepted():
+    r = c.post("/api/report", json={"kind": "lesson", "reason": "Math error", "message": "", "ref": "Persamaan Kuadrat#2", "ctx": {"screen": "reading"}})
+    assert r.status_code == 200 and r.json().get("ok")

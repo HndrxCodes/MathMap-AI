@@ -16,7 +16,7 @@ from app.ratelimit import client_ip
 
 router = APIRouter(prefix="/api", dependencies=[Depends(owner)])
 
-KINDS = {"question", "tutor", "bug", "idea"}
+KINDS = {"question", "tutor", "bug", "idea", "lesson"}
 PER_HOUR = 10
 
 

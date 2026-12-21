@@ -18,7 +18,14 @@ css.textContent=`
 body:has(.rdpage) #nvfab{display:none}
 .rdpage{animation:rdin .4s var(--eo,cubic-bezier(.2,.8,.2,1))}
 @keyframes rdin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.rdtop{align-items:center}.rdtop .rdc{font:600 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.rdtop{align-items:center;gap:10px}.rdtop .rdc{flex:1;min-width:0;margin-top:5px;font:600 10.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.07em;color:var(--mut);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rdacts{display:flex;gap:8px;flex:none}
+.x.rdtest{border:0;color:#fff;background:linear-gradient(135deg,var(--bl),var(--mg));box-shadow:0 4px 16px rgba(139,92,246,.35)}
+.x.rdtest:active{transform:scale(.94)}
+.rdtop .x svg{width:18px;height:18px}
+.card.rdhas{position:relative;padding-top:28px}
+.rdtag{position:absolute;top:8px;right:8px;margin:0;padding:2px 8px;border-radius:8px;font-size:9.5px;line-height:1.35;letter-spacing:.02em}
+#gobar .btn,#gobar .btn.ghost:not(:only-child){flex:1 1 0;min-width:0;padding-inline:10px;font-size:15px;font-weight:700}
 .rdseg{display:flex;gap:6px;margin:14px 0 4px}.rdseg button{flex:1;height:6px;padding:0;border:0;border-radius:4px;background:#23233a;cursor:pointer;position:relative}
 .rdseg button.d{background:linear-gradient(90deg,var(--bl),var(--mg))}.rdseg button.c{background:linear-gradient(90deg,var(--bl),var(--vi) 55%,var(--mg));box-shadow:0 0 12px rgba(139,92,246,.55)}
 .rdseg button::after{content:"";position:absolute;inset:-12px -2px}
@@ -38,9 +45,9 @@ body:has(.rdpage) #nvfab{display:none}
 .rdtk{margin:26px 0 10px;padding:16px 16px 6px;border-radius:16px;border:1.5px solid transparent;background:linear-gradient(#0b0a16,#0b0a16) padding-box,linear-gradient(135deg,var(--bl),var(--vi) 55%,var(--mg)) border-box;box-shadow:0 0 28px rgba(139,92,246,.14)}
 .rdtk .lrules{margin-bottom:10px}
 .rdw{margin:20px 0 24px;padding:14px;border-radius:18px;background:#0b0b14;border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 40px rgba(0,0,0,.35)}
-.rdw .wh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#c4b5fd}
+.rdw .wh{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:0 0 10px;font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#c4b5fd}
 .rdw .wh span:last-child{color:var(--mut);font-weight:500;letter-spacing:.04em;text-transform:none}
-.rdw svg{display:block;width:100%;height:auto;touch-action:pan-y;border-radius:12px;background:#07070d}
+.rdw svg:not(.katex *){display:block;width:100%;height:auto;touch-action:pan-y;border-radius:12px;background:#07070d}
 .rdw .wf{margin:2px 0 10px;color:#f3f3fc;font-size:1.02rem;overflow-x:auto;overflow-y:hidden}
 .wc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .wc button,.wbt{font:600 13px var(--fh,'Plus Jakarta Sans',system-ui,sans-serif);color:#d5d8f7;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 14px;cursor:pointer;transition:transform .12s,background .2s,border-color .2s}
@@ -60,7 +67,7 @@ body:has(.rdpage) #nvfab{display:none}
 .wsl::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;border:2px solid #fff;background:#0b0b14;box-shadow:0 0 14px rgba(139,92,246,.8)}
 .wsl::-moz-range-track{height:6px;border-radius:4px;background:linear-gradient(90deg,var(--bl),var(--vi) 55%,var(--mg))}
 .wsl::-moz-range-thumb{width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:#0b0b14}
-.wsl-l{display:flex;justify-content:space-between;font:500 11px 'JetBrains Mono',ui-monospace,monospace;color:var(--mut)}
+.wsl-l{margin-top:8px;display:flex;justify-content:space-between;font:500 11px 'JetBrains Mono',ui-monospace,monospace;color:var(--mut)}
 .wt{width:100%;border-collapse:collapse;margin:8px 0 2px;font:500 13px 'JetBrains Mono',ui-monospace,monospace}
 .wt th{padding:5px 8px;text-align:left;color:var(--mut);font-weight:500;border-bottom:1px solid rgba(255,255,255,.1)}.wt td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.05);color:#e8ebf7}
 .wt td:first-child{color:var(--mut)}
@@ -72,10 +79,7 @@ body:has(.rdpage) #nvfab{display:none}
 .wp{padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}.wp:first-of-type{border-top:0;padding-top:2px}
 .wp .pq{overflow-x:auto;overflow-y:hidden;margin:0 0 6px;color:#f3f3fc}
 .wp .pk{font:600 11px 'JetBrains Mono',ui-monospace,monospace;color:#c4b5fd;letter-spacing:.08em;text-transform:uppercase}
-.rdend{display:flex;gap:10px;margin:30px 0 0}.rdend .btn{flex:1 1 0;min-width:0}.rdend .btn.ghost:not(:only-child){flex:0 0 38%}
-.rdbar{transform:translate3d(0,calc((1 - var(--bp,0)) * 115%),0);will-change:transform;pointer-events:none}
-.rdbar.act{pointer-events:auto}
-.rdbar .btn{white-space:nowrap}
+.rdend{display:flex;gap:10px;margin:32px 0 0}.rdend .btn{flex:1 1 0;min-width:0;padding-inline:10px}
 @media(min-width:900px){.rdbody{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.rdpage{animation:none}}
 `;
@@ -244,30 +248,29 @@ W.lab=el=>{
   run();
 };
 
-/* ---------- alat 4: coba sendiri ---------- */
-const PRAC=[
-  {q:'\\lim_{x\\to 4}\\dfrac{x^2-16}{x-4}',ans:8,hint:'Substituting gives 0/0. Factor the top as a difference of squares.',sol:['Factor: $x^2-16=(x-4)(x+4)$.','Cancel $(x-4)$: we get $x+4$.','Substitute $x=4$: $4+4=8$.'],bad:{0:'0/0 is not the answer. Simplify first.',16:'It looks like you substituted only in the top. Factor first.'}},
-  {q:'\\lim_{x\\to 2}\\dfrac{x^2-5x+6}{x-2}',ans:-1,hint:'Factor the top into two brackets. One of them is (x − 2).',sol:['Factor: $x^2-5x+6=(x-2)(x-3)$.','Cancel $(x-2)$: we get $x-3$.','Substitute $x=2$: $2-3=-1$.'],bad:{0:'0/0 is not the answer. Factor and cancel first.'}},
-  {q:'\\lim_{x\\to 0}\\dfrac{\\sqrt{x+9}-3}{x}',ans:1/6,hint:'There is a square root. Multiply the top and the bottom by $\\sqrt{x+9}+3$.',sol:['Multiply by the conjugate: the top becomes $(x+9)-9=x$.','Cancel $x$: we get $\\dfrac{1}{\\sqrt{x+9}+3}$.','Substitute $x=0$: $\\dfrac{1}{3+3}=\\dfrac16$.'],bad:{0:'0/0 is not the answer. Use the conjugate.'}},
-  {q:'\\lim_{x\\to -1}\\dfrac{x^3+1}{x+1}',ans:3,hint:'Use $a^3+b^3=(a+b)(a^2-ab+b^2)$ with $a=x$ and $b=1$.',sol:['Factor: $x^3+1=(x+1)(x^2-x+1)$.','Cancel $(x+1)$: we get $x^2-x+1$.','Substitute $x=-1$: $1+1+1=3$.'],bad:{0:'0/0 is not the answer. Factor with the sum of cubes.'}},
-];
-W.practice=el=>{
+/* ---------- latihan (dipakai bersama): ketik jawaban, cek, petunjuk, solusi ---------- */
+const parseSet=str=>{const t=String(str).trim().toLowerCase();if(/^(none|no (real )?(solution|root)s?)$/.test(t))return [];
+  const parts=t.split(/\s*(?:,|;|\band\b|\bor\b)\s*/).filter(Boolean);if(!parts.length)throw 0;
+  const v=parts.map(q=>{const r=mmExpr.compile(q).f(0);if(!isFinite(r))throw 0;return Math.round(r*1e6)/1e6+0});
+  return [...new Set(v)].sort((p,q)=>p-q)};
+function mkPractice(PRAC,o){
+  return el=>{
   const st=PRAC.map(()=>({sol:false,hint:false,res:null}));
   const draw=()=>{
     el.querySelectorAll('[data-in]').forEach(inp=>{st[+inp.dataset.in].val=inp.value});
-    el.innerHTML=head('Your turn','Type the limit, then check')+PRAC.map((p,i)=>`<div class="wp" data-i="${i}"><div class="pk">Problem ${i+1}</div><div class="pq" data-q="${i}"></div>
-      <div class="wi"><label>= <input data-in="${i}" value="${E(st[i].val||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" aria-label="Answer to problem ${i+1}"></label><button class="wbt p" data-ck="${i}">Check</button></div>
+    el.innerHTML=head('Your turn',o.sub)+PRAC.map((p,i)=>`<div class="wp" data-i="${i}"><div class="pk">Problem ${i+1}</div><div class="pq" data-q="${i}"></div>
+      <div class="wi"><label>${o.lab}<input data-in="${i}" value="${E(st[i].val||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" aria-label="Answer to problem ${i+1}"></label><button class="wbt p" data-ck="${i}">Check</button></div>
       <div class="wc"><button class="wbt" data-hn="${i}">${st[i].hint?'Hide hint':'Hint'}</button><button class="wbt" data-sl="${i}">${st[i].sol?'Hide solution':'Show solution'}</button></div>
       ${st[i].res?`<div class="wv ${st[i].res.ok?'ok':'no'}">${st[i].res.msg}</div>`:''}
       ${st[i].hint?`<div class="wv am" data-ht="${i}">${inl(p.hint)}</div>`:''}
-      ${st[i].sol?`<ol class="lsteps" style="margin-top:10px">${p.sol.map((s,k)=>`<li><span class="ln">${k+1}</span><span class="lt">${inl(s)}</span></li>`).join('')}</ol><div class="lans"><span>Answer</span><div>$$${p.q}=${p.ans===1/6?'\\dfrac16':p.ans}$$</div></div>`:''}</div>`).join('');
-    PRAC.forEach((p,i)=>{const q=el.querySelector(`[data-q="${i}"]`);if(q){q.textContent='$$'+p.q+'$$'}});rich2(el);
+      ${st[i].sol?`<ol class="lsteps" style="margin-top:10px">${p.sol.map((s,k)=>`<li><span class="ln">${k+1}</span><span class="lt">${inl(s)}</span></li>`).join('')}</ol><div class="lans"><span>Answer</span><div data-at="${i}"></div></div>`:''}</div>`).join('');
+    PRAC.forEach((p,i)=>{const q=el.querySelector(`[data-q="${i}"]`);if(q)q.textContent='$$'+p.q+'$$';const a=el.querySelector(`[data-at="${i}"]`);if(a)a.textContent='$$'+p.ansTex+'$$'});rich2(el);
   };
   const check=i=>{const inp=el.querySelector(`[data-in="${i}"]`),p=PRAC[i];st[i].val=inp.value;let v;
-    try{v=mmExpr.compile(inp.value).f(0);if(!isFinite(v))throw 0}catch(e){st[i].res={ok:false,msg:'Please type a number, like <b>8</b> or <b>1/6</b>.'};return draw()}
-    const tol=Number.isInteger(p.ans)?1e-9:5e-4;
-    if(Math.abs(v-p.ans)<=tol)st[i].res={ok:true,msg:'<b>Correct.</b> '+(p.ans===1/6?'Nice work. The conjugate removed the root.':'Nice work.')};
-    else st[i].res={ok:false,msg:'<b>Not yet.</b> '+(p.bad[v]!==undefined?p.bad[v]:'Check your steps, or open the hint.')};
+    try{v=parseSet(inp.value)}catch(e){st[i].res={ok:false,msg:o.fmt};return draw()}
+    const ok=v.length===p.ans.length&&v.every((r,k)=>Math.abs(r-p.ans[k])<=5e-4);
+    if(ok)st[i].res={ok:true,msg:'<b>Correct.</b> '+(p.okMsg||'Nice work.')};
+    else{const key=v.join(',');st[i].res={ok:false,msg:'<b>Not yet.</b> '+(p.bad&&p.bad[key]!==undefined?inl(p.bad[key]):(o.count&&v.length!==p.ans.length?o.count(p,v):'Check your steps, or open the hint.'))}}
     draw()};
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
     if(d.ck!==undefined)return check(+d.ck);
@@ -275,7 +278,184 @@ W.practice=el=>{
     if(d.sl!==undefined){const i=+d.sl;st[i].val=el.querySelector(`[data-in="${i}"]`).value;st[i].sol=!st[i].sol;return draw()}});
   el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.in!==undefined)check(+e.target.dataset.in)});
   draw();
+  };
+}
+/* ---------- alat 4: coba sendiri (limit) ---------- */
+W.practice=mkPractice([
+  {q:'\\lim_{x\\to 4}\\dfrac{x^2-16}{x-4}',ans:[8],ansTex:'\\lim_{x\\to 4}\\dfrac{x^2-16}{x-4}=8',hint:'Substituting gives 0/0. Factor the top as a difference of squares.',sol:['Factor: $x^2-16=(x-4)(x+4)$.','Cancel $(x-4)$: we get $x+4$.','Substitute $x=4$: $4+4=8$.'],bad:{'0':'0/0 is not the answer. Simplify first.','16':'It looks like you substituted only in the top. Factor first.'}},
+  {q:'\\lim_{x\\to 2}\\dfrac{x^2-5x+6}{x-2}',ans:[-1],ansTex:'\\lim_{x\\to 2}\\dfrac{x^2-5x+6}{x-2}=-1',hint:'Factor the top into two brackets. One of them is (x − 2).',sol:['Factor: $x^2-5x+6=(x-2)(x-3)$.','Cancel $(x-2)$: we get $x-3$.','Substitute $x=2$: $2-3=-1$.'],bad:{'0':'0/0 is not the answer. Factor and cancel first.'}},
+  {q:'\\lim_{x\\to 0}\\dfrac{\\sqrt{x+9}-3}{x}',ans:[1/6],okMsg:'Nice work. The conjugate removed the root.',ansTex:'\\lim_{x\\to 0}\\dfrac{\\sqrt{x+9}-3}{x}=\\dfrac16',hint:'There is a square root. Multiply the top and the bottom by $\\sqrt{x+9}+3$.',sol:['Multiply by the conjugate: the top becomes $(x+9)-9=x$.','Cancel $x$: we get $\\dfrac{1}{\\sqrt{x+9}+3}$.','Substitute $x=0$: $\\dfrac{1}{3+3}=\\dfrac16$.'],bad:{'0':'0/0 is not the answer. Use the conjugate.'}},
+  {q:'\\lim_{x\\to -1}\\dfrac{x^3+1}{x+1}',ans:[3],ansTex:'\\lim_{x\\to -1}\\dfrac{x^3+1}{x+1}=3',hint:'Use $a^3+b^3=(a+b)(a^2-ab+b^2)$ with $a=x$ and $b=1$.',sol:['Factor: $x^3+1=(x+1)(x^2-x+1)$.','Cancel $(x+1)$: we get $x^2-x+1$.','Substitute $x=-1$: $1+1+1=3$.'],bad:{'0':'0/0 is not the answer. Factor with the sum of cubes.'}},
+],{sub:'Type the limit, then check',lab:'= ',fmt:'Please type a number, like <b>8</b> or <b>1/6</b>.'});
+
+/* ---------- grafik parabola (dipakai bersama) ---------- */
+const qpoly=(a,b,c)=>{const t=(k,sym,first)=>{if(k===0)return '';const m=Math.abs(k),body=(m===1&&sym)?sym:nf(m)+sym;return (k<0?'-':first?'':'+')+body};
+  const r=t(a,'x^2',true)+t(b,'x',!a)+t(c,'',!a&&!b);return r||'0'};
+const num=s=>{try{const v=mmExpr.compile(String(s)).f(0);return isFinite(v)?v:NaN}catch(e){return NaN}};
+function parab(svg,a,b,c,xr,marks,vline){
+  const f=x=>a*x*x+b*x+c;let lo=0,hi=0;for(let i=0;i<=80;i++){const y=f(xr[0]+(xr[1]-xr[0])*i/80);lo=Math.min(lo,y);hi=Math.max(hi,y)}
+  marks.forEach(m=>{lo=Math.min(lo,m.y);hi=Math.max(hi,m.y)});const pad=(hi-lo||2)*0.1;
+  const P=plot(320,230,xr[0],xr[1],lo-pad,hi+pad);
+  svg.innerHTML=P.axes()+(vline!==undefined?`<line x1="${P.sx(vline)}" x2="${P.sx(vline)}" y1="10" y2="206" stroke="${C.cy}" stroke-opacity=".55" stroke-dasharray="4 4"/>`:'')
+    +`<path d="${P.path(f,xr[0],xr[1],200)}" fill="none" stroke="${C.vi}" stroke-width="2.4"/>`+marks.map(m=>dot(P,m.x,m.y,m.col,m.r||6)).join('');
+  return P;
+}
+const chipRow=(list,on,attr)=>`<div class="wc">${list.map((q,i)=>`<button ${attr}="${i}" class="${i===on?'on':''}">${E(q)}</button>`).join('')}</div>`;
+
+/* ---------- alat Q1: di mana kurva memotong sumbu x ---------- */
+const HQ=[
+  {name:'Two roots',a:1,b:-5,c:6,x0:-1,x1:6,roots:[2,3]},
+  {name:'Other roots',a:1,b:2,c:-3,x0:-5,x1:3,roots:[-3,1]},
+  {name:'One root',a:1,b:-4,c:4,x0:-1,x1:5,roots:[2]},
+  {name:'No real root',a:1,b:0,c:1,x0:-4,x1:4,roots:[]},
+];
+W.hit=el=>{
+  let pi=0,x=0;const found=HQ.map(()=>new Set());
+  const q=()=>HQ[pi],f=v=>q().a*v*v+q().b*v+q().c;
+  const build=()=>{const e=q();x=Math.round((e.x0+0.6)*10)/10;
+    el.innerHTML=head('Try it · slide along the curve','Move x and watch y')+chipRow(HQ.map(h=>h.name),pi,'data-wp')
+      +`<div class="wf" id="hqf"></div><svg viewBox="0 0 320 230" role="img" aria-label="Parabola with a marker you can slide along it"></svg>`
+      +`<input class="wsl" type="range" min="${e.x0}" max="${e.x1}" step="0.1" aria-label="x value"><div class="wsl-l"><span>${e.x0}</span><span>x</span><span>${e.x1}</span></div>`
+      +`<div class="wc"><button class="wbt" data-hs="-1">− 0.1</button><button class="wbt" data-hs="1">+ 0.1</button></div>`
+      +`<div class="wr"><div><small>x</small><b data-r="x"></b></div><div><small>y = f(x)</small><b data-r="y"></b></div></div><div class="wv"></div><div class="wv am" id="hqn" style="margin-top:8px"></div>`;
+    texTo(el.querySelector('#hqf'),'y='+qpoly(e.a,e.b,e.c)+'\\quad\\text{(solve }'+qpoly(e.a,e.b,e.c)+'=0\\text{)}');draw()};
+  const draw=()=>{const e=q(),y=Math.round(f(x)*1e6)/1e6+0,isR=e.roots.some(r=>Math.abs(r-x)<1e-9);
+    if(isR)found[pi].add(x);
+    parab(el.querySelector('svg'),e.a,e.b,e.c,[e.x0,e.x1],[...e.roots.filter(r=>found[pi].has(r)).map(r=>({x:r,y:0,col:C.ok,r:8})),{x,y:f(x),col:C.mg,r:6.5}]);
+    el.querySelector('[data-r=x]').textContent=nf(Math.round(x*10)/10);el.querySelector('[data-r=y]').textContent=nf(y);
+    const v=el.querySelector('.wv');v.className='wv '+(isR?'ok':'');
+    v.innerHTML=isR?`<b>Root found.</b> At x = ${nf(x)} the curve touches the x-axis (y = 0), so x = ${nf(x)} solves the equation.`:y>0?'y is positive here: the curve is <b>above</b> the x-axis.':'y is negative here: the curve is <b>below</b> the x-axis.';
+    el.querySelector('#hqn').innerHTML=e.roots.length?`Roots found: <b>${found[pi].size} of ${e.roots.length}</b>${found[pi].size===e.roots.length?(e.roots.length===1?'. The curve only touches the axis, so there is just one root.':'. That is all of them.'):'. Keep sliding.'}`:'This equation has <b>no real root</b>. The curve stays above the axis, so no x gives y = 0.';
+    el.querySelector('.wsl').value=x};
+  el.addEventListener('input',e=>{if(e.target.classList.contains('wsl')){x=Math.round(+e.target.value*10)/10;draw()}});
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.wp!==undefined){pi=+b.dataset.wp;return build()}
+    if(b.dataset.hs!==undefined){const g=q();x=Math.min(g.x1,Math.max(g.x0,Math.round((x+(+b.dataset.hs)*0.1)*10)/10));draw()}});
+  build();
 };
+
+/* ---------- alat Q2: cari p dan q ---------- */
+const FQ=[[5,6],[-1,-12],[-6,9],[2,-15]];
+W.factor=el=>{
+  let ei=0,showT=false;
+  const sg=v=>v<0?'-'+nf(-v):'+'+nf(v);
+  const pairs=(c)=>{const o=[];for(let p=-Math.abs(c);p<=Math.abs(c);p++){if(p===0||c%p!==0)continue;const q=c/p;if(p<=q)o.push([p,q])}return o};
+  const build=()=>{const [b,c]=FQ[ei],prev=el.querySelector('#fp')?[el.querySelector('#fp').value,el.querySelector('#fq').value]:['',''];
+    el.innerHTML=head('Try it · find p and q','Match the sum and the product')+chipRow(FQ.map(z=>'x²'+(z[0]<0?'−':'+')+(Math.abs(z[0])===1?'':Math.abs(z[0]))+'x'+(z[1]<0?'−':'+')+Math.abs(z[1])),ei,'data-wp')
+      +`<div class="wf" id="fqf"></div><div class="wi"><label>p =<input id="fp" inputmode="decimal" autocomplete="off" aria-label="p" value="${E(prev[0])}"></label><label>q =<input id="fq" inputmode="decimal" autocomplete="off" aria-label="q" value="${E(prev[1])}"></label></div>`
+      +`<div class="wr"><div><small>p + q (need ${nf(b)})</small><b data-r="s">—</b></div><div><small>p × q (need ${nf(c)})</small><b data-r="m">—</b></div></div><div class="wv" id="fv"></div>`
+      +`<div class="wc" style="margin-top:10px"><button class="wbt" data-ft="1">${showT?'Hide factor pairs':'Show factor pairs of '+nf(c)}</button></div><div id="ft"></div>`;
+    texTo(el.querySelector('#fqf'),qpoly(1,b,c)+'=(x+p)(x+q)');draw()};
+  const draw=()=>{const [b,c]=FQ[ei],p=num(el.querySelector('#fp').value),q=num(el.querySelector('#fq').value),v=el.querySelector('#fv'),ok=isFinite(p)&&isFinite(q);
+    el.querySelector('[data-r=s]').textContent=ok?nf(p+q):'—';el.querySelector('[data-r=m]').textContent=ok?nf(p*q):'—';
+    el.querySelector('[data-r=s]').style.color=ok?(Math.abs(p+q-b)<1e-9?'#5be6d2':'#ff7497'):'';el.querySelector('[data-r=m]').style.color=ok?(Math.abs(p*q-c)<1e-9?'#5be6d2':'#ff7497'):'';
+    if(!ok){v.className='wv am';v.textContent='Type two numbers for p and q.'}
+    else{const sOK=Math.abs(p+q-b)<1e-9,mOK=Math.abs(p*q-c)<1e-9;
+      if(sOK&&mOK){v.className='wv ok';v.innerHTML=`<b>Yes.</b> $${qpoly(1,b,c)}=(x${sg(p)})(x${sg(q)})$, so the roots are $x=${nf(-p)}$ and $x=${nf(-q)}$.`;rich2(v)}
+      else{v.className='wv no';v.innerHTML=sOK?'The sum matches but the product does not.':mOK?'The product matches but the sum does not. Try changing the signs.':'Neither matches yet. Look at the product first, then fix the sum.'}}
+    el.querySelector('#ft').innerHTML=showT?`<table class="wt"><thead><tr><th>p</th><th>q</th><th>p × q</th><th>p + q</th></tr></thead><tbody>${pairs(c).map(z=>`<tr${z[0]+z[1]===b?' style="color:#5be6d2;font-weight:700"':''}><td>${nf(z[0])}</td><td>${nf(z[1])}</td><td>${nf(c)}</td><td>${nf(z[0]+z[1])}${z[0]+z[1]===b?' ✓':''}</td></tr>`).join('')}</tbody></table>`:''};
+  el.addEventListener('input',e=>{if(e.target.id==='fp'||e.target.id==='fq')draw()});
+  el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.dataset.wp!==undefined){ei=+t.dataset.wp;el.querySelector('#fp').value='';el.querySelector('#fq').value='';return build()}
+    if(t.dataset.ft!==undefined){showT=!showT;t.textContent=showT?'Hide factor pairs':'Show factor pairs of '+nf(FQ[ei][1]);draw()}});
+  build();
+};
+
+/* ---------- alat Q3: area model completing the square ---------- */
+W.square=el=>{
+  let X=4,B=6,corner=false;
+  const draw=()=>{const h=B/2,u=200/(X+h),ox=14,oy=10,s=X*u,t=h*u;
+    const svg=el.querySelector('svg');
+    svg.innerHTML=`<rect x="${ox}" y="${oy}" width="${s}" height="${s}" fill="${C.vi}" fill-opacity=".55" stroke="#fff" stroke-opacity=".5"/>`
+      +`<rect x="${ox+s}" y="${oy}" width="${t}" height="${s}" fill="${C.cy}" fill-opacity=".55" stroke="#fff" stroke-opacity=".5"/>`
+      +`<rect x="${ox}" y="${oy+s}" width="${s}" height="${t}" fill="${C.cy}" fill-opacity=".55" stroke="#fff" stroke-opacity=".5"/>`
+      +(corner?`<rect x="${ox+s}" y="${oy+s}" width="${t}" height="${t}" fill="${C.am}" fill-opacity=".85" stroke="#fff"/>`:`<rect x="${ox+s}" y="${oy+s}" width="${t}" height="${t}" fill="none" stroke="${C.am}" stroke-width="2" stroke-dasharray="5 4"/>`);
+    const x2=X*X,bx=B*X,cn=h*h,tot=(X+h)*(X+h);
+    el.querySelector('[data-r=a]').textContent=nf(x2);el.querySelector('[data-r=b]').textContent=nf(bx);el.querySelector('[data-r=c]').textContent=nf(cn);el.querySelector('[data-r=t]').textContent=nf(tot);
+    const v=el.querySelector('.wv');
+    v.className='wv '+(corner?'ok':'am');
+    v.innerHTML=corner?`With the corner added: ${nf(x2)} + ${nf(bx)} + ${nf(cn)} = <b>${nf(x2+bx+cn)}</b> and (x + ${nf(h)})² = (${nf(X+h)})² = <b>${nf(tot)}</b>. They are equal, for every x and b.`
+      :`Without the corner the area is x² + bx = ${nf(x2+bx)}, but the full square would be ${nf(tot)}. The gap is exactly the corner (b/2)² = <b>${nf(cn)}</b>.`;
+    el.querySelector('[data-cn]').textContent=corner?'Remove the corner':'Add the missing corner';
+    el.querySelector('[data-lx]').textContent=nf(X);el.querySelector('[data-lb]').textContent=nf(B);
+    texTo(el.querySelector('#sqf'),'x^2+'+nf(B)+'x+'+nf(cn)+'=(x+'+nf(h)+')^2')};
+  el.innerHTML=head('Try it · build the square','Move x and b, then add the corner')
+    +`<div class="wf" id="sqf"></div><svg viewBox="0 0 320 230" role="img" aria-label="Area model: a square of side x, two strips and a missing corner"></svg>`
+    +`<div class="wlg"><span><i style="background:${C.vi}"></i>x²</span><span><i style="background:${C.cy}"></i>two strips, b/2 by x</span><span><i style="background:${C.am}"></i>missing corner</span></div>`
+    +`<div class="wsl-l"><span>x = <b data-lx></b></span></div><input class="wsl" data-s="x" type="range" min="1" max="8" step="0.5" value="${X}" aria-label="x">`
+    +`<div class="wsl-l"><span>b = <b data-lb></b></span></div><input class="wsl" data-s="b" type="range" min="1" max="10" step="1" value="${B}" aria-label="b">`
+    +`<div class="wc"><button class="wbt p" data-cn="1"></button></div>`
+    +`<div class="wr"><div><small>x²</small><b data-r="a"></b></div><div><small>strips: bx</small><b data-r="b"></b></div><div><small>corner (b/2)²</small><b data-r="c"></b></div><div><small>(x + b/2)²</small><b data-r="t"></b></div></div><div class="wv"></div>`;
+  el.addEventListener('input',e=>{const s=e.target.dataset&&e.target.dataset.s;if(s==='x'){X=+e.target.value;draw()}else if(s==='b'){B=+e.target.value;draw()}});
+  el.addEventListener('click',e=>{const t=e.target.closest('button');if(t&&t.dataset.cn!==undefined){corner=!corner;draw()}});
+  draw();
+};
+
+/* ---------- alat Q4: rumus abc langkah demi langkah ---------- */
+const QFP=[['Two roots',2,-3,-5],['One root',1,-6,9],['No real root',1,2,5],['Opens down',-1,4,5]];
+W.qf=el=>{
+  let pi=0;
+  const par=v=>'('+nf(v)+')';
+  const val=v=>{const n=mmExpr.nice(v);return (n&&n.includes('/'))?n+' = '+nf(Math.round(v*1e4)/1e4):nf(Math.round(v*1e4)/1e4)};
+  const build=()=>{const z=QFP[pi];
+    el.innerHTML=head('Try it · the quadratic formula','Change a, b, c')+chipRow(QFP.map(q=>q[0]),pi,'data-wp')
+      +`<div class="wi"><label>a =<input id="qa" inputmode="decimal" autocomplete="off" value="${z[1]}" aria-label="a"></label><label>b =<input id="qb" inputmode="decimal" autocomplete="off" value="${z[2]}" aria-label="b"></label><label>c =<input id="qc" inputmode="decimal" autocomplete="off" value="${z[3]}" aria-label="c"></label></div><div id="qo"></div>`;draw()};
+  const draw=()=>{const A=num(el.querySelector('#qa').value),B=num(el.querySelector('#qb').value),Cc=num(el.querySelector('#qc').value),o=el.querySelector('#qo');
+    if(![A,B,Cc].every(isFinite)){o.innerHTML='<div class="wv am">Type a number for a, b and c. Fractions like 1/2 work too.</div>';return}
+    if(A===0){o.innerHTML='<div class="wv am">When a = 0 the x² term disappears, so it is not a quadratic any more. Choose a different a.</div>';return}
+    let D=B*B-4*A*Cc;if(Math.abs(D)<1e-12)D=0;const vx=-B/(2*A),vy=A*vx*vx+B*vx+Cc,sq=Math.sqrt(Math.max(D,0));
+    const r=D>0?[(-B-sq)/(2*A),(-B+sq)/(2*A)].sort((p,q)=>p-q):D===0?[vx]:[];
+    const eq=qpoly(A,B,Cc)+'=0';
+    let h=`<div class="wf" data-t="${E(eq)}"></div><ol class="lsteps"><li><span class="ln">1</span><span class="lt" data-t="a=${nf(A)},\\ b=${nf(B)},\\ c=${nf(Cc)}"></span></li>`
+      +`<li><span class="ln">2</span><span class="lt" data-t="D=b^2-4ac=${par(B)}^2-4${par(A)}${par(Cc)}=${nf(Math.round(D*1e6)/1e6)}"></span></li>`;
+    if(D>0)h+=`<li><span class="ln">3</span><span class="lt">D is positive, so there are <b>two</b> real roots.</span></li><li><span class="ln">4</span><span class="lt" data-t="x=\\dfrac{-${par(B)}\\pm\\sqrt{${nf(Math.round(D*1e6)/1e6)}}}{2${par(A)}}"></span></li>`;
+    else if(D===0)h+=`<li><span class="ln">3</span><span class="lt">D is zero, so there is <b>one</b> real root: the curve touches the axis.</span></li><li><span class="ln">4</span><span class="lt" data-t="x=\\dfrac{-${par(B)}}{2${par(A)}}"></span></li>`;
+    else h+=`<li><span class="ln">3</span><span class="lt">D is negative. A negative number has no real square root, so there are <b>no real roots</b>: the curve never meets the x-axis.</span></li>`;
+    h+='</ol>';
+    if(r.length){h+=`<div class="wr">${r.map((v,i)=>`<div class="${i?'r':'l'}"><small>${r.length>1?'x'+(i+1):'x'}</small><b>${val(v)}</b></div>`).join('')}</div><div class="wv ok">Check: put ${r.length>1?'each root':'the root'} back into the equation: ${r.map(v=>'f('+nf(Math.round(v*1e4)/1e4)+') = '+nf(Math.round((A*v*v+B*v+Cc)*1e6)/1e6+0)).join(' and ')}.</div>`}
+    else h+=`<div class="wv am">The lowest or highest point of the curve is at x = ${val(vx)}, y = ${val(vy)}. It never reaches y = 0.</div>`;
+    h+=`<svg viewBox="0 0 320 230" style="margin-top:10px" role="img" aria-label="Graph of the quadratic with its roots and vertex"></svg>`;
+    o.innerHTML=h;
+    o.querySelectorAll('[data-t]').forEach(n=>{n.textContent='$'+n.dataset.t+'$'});
+    const span=Math.max(3,sq/(2*Math.abs(A))+2);
+    parab(o.querySelector('svg'),A,B,Cc,[vx-span,vx+span],[...r.map(v=>({x:v,y:0,col:C.mg,r:7})),{x:vx,y:vy,col:C.cy,r:5}]);
+    rich2(o)};
+  el.addEventListener('input',e=>{if(/^q[abc]$/.test(e.target.id))draw()});
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.wp!==undefined){pi=+b.dataset.wp;build()}});
+  build();
+};
+
+/* ---------- alat Q5: dari akar ke persamaan ---------- */
+W.vieta=el=>{
+  let A=1,R=2,S=3;
+  const draw=()=>{const B=-A*(R+S),Cc=A*R*S,vx=(R+S)/2,vy=A*vx*vx+B*vx+Cc;
+    texTo(el.querySelector('#vf'),qpoly(A,B,Cc)+'=0');
+    el.querySelector('[data-r=b]').textContent=nf(B);el.querySelector('[data-r=c]').textContent=nf(Cc);
+    el.querySelector('[data-r=s]').textContent=nf(-B/A);el.querySelector('[data-r=p]').textContent=nf(Cc/A);el.querySelector('[data-r=v]').textContent=nf(-B/(2*A));
+    el.querySelector('[data-lr]').textContent=nf(R);el.querySelector('[data-ls]').textContent=nf(S);
+    const span=Math.max(3,Math.abs(R-S)/2+2.5);
+    parab(el.querySelector('svg'),A,B,Cc,[vx-span,vx+span],[{x:R,y:0,col:C.mg,r:7},{x:S,y:0,col:C.mg,r:7},{x:vx,y:vy,col:C.cy,r:5.5}],vx);
+    const v=el.querySelector('.wv');v.className='wv';
+    v.innerHTML=(R===S?'The two roots are the same, so the curve only touches the axis, and the vertex sits <b>on</b> the axis. ':`The vertex is halfway between the roots: (${nf(R)} + ${nf(S)}) ÷ 2 = <b>${nf(vx)}</b>, and −b ÷ 2a = <b>${nf(-B/(2*A))}</b>. `)+(A>0?'It opens up, so the vertex is the lowest point.':'It opens down, so the vertex is the highest point.')};
+  el.innerHTML=head('Try it · roots to equation','Pick the roots r and s')+chipRow(['a = 1','a = 2','a = −1'],0,'data-wa')
+    +`<div class="wf" id="vf"></div><svg viewBox="0 0 320 230" role="img" aria-label="Parabola through the chosen roots with its vertex"></svg>`
+    +`<div class="wsl-l"><span>r = <b data-lr></b></span></div><input class="wsl" data-s="r" type="range" min="-6" max="6" step="0.5" value="${R}" aria-label="root r">`
+    +`<div class="wsl-l"><span>s = <b data-ls></b></span></div><input class="wsl" data-s="s" type="range" min="-6" max="6" step="0.5" value="${S}" aria-label="root s">`
+    +`<div class="wr"><div><small>b</small><b data-r="b"></b></div><div><small>c</small><b data-r="c"></b></div><div class="l"><small>sum −b/a</small><b data-r="s"></b></div><div class="r"><small>product c/a</small><b data-r="p"></b></div><div><small>vertex x</small><b data-r="v"></b></div></div><div class="wv"></div>`;
+  el.addEventListener('input',e=>{const s=e.target.dataset&&e.target.dataset.s;if(s==='r'){R=+e.target.value;draw()}else if(s==='s'){S=+e.target.value;draw()}});
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.wa===undefined)return;A=[1,2,-1][+b.dataset.wa];el.querySelectorAll('[data-wa]').forEach(n=>n.classList.toggle('on',n===b));draw()});
+  draw();
+};
+
+/* ---------- latihan: persamaan kuadrat ---------- */
+W.qpractice=mkPractice([
+  {q:'x^2-7x+12=0',ans:[3,4],ansTex:'x=3\\ \\text{or}\\ x=4',hint:'Find two numbers with product 12 and sum −7. Then the roots are the opposites of those numbers.',sol:['We need $p+q=-7$ and $pq=12$. That gives $p=-3$ and $q=-4$.','So $x^2-7x+12=(x-3)(x-4)=0$.','Set each factor to 0: $x=3$ or $x=4$.'],bad:{'-4,-3':'The roots are the **opposites** of $p$ and $q$. Check by putting your numbers in.'}},
+  {q:'2x^2+5x-3=0',ans:[-3,0.5],ansTex:'x=-3\\ \\text{or}\\ x=\\dfrac12',hint:'Try the formula. First find $D=b^2-4ac$ with $a=2$, $b=5$, $c=-3$.',sol:['$D=5^2-4(2)(-3)=25+24=49$, so $\\sqrt D=7$.','$x=\\dfrac{-5\\pm7}{4}$.','$x=\\dfrac{2}{4}=\\dfrac12$ or $x=\\dfrac{-12}{4}=-3$.'],bad:{'-0.5,3':'The signs are flipped. Remember $-b=-5$, not $5$.','-3':'There are two roots here. Use the $\\pm$ to get both.'}},
+  {q:'(x-4)^2=25',ans:[-1,9],ansTex:'x=9\\ \\text{or}\\ x=-1',hint:'Take the square root of both sides. Do not forget the $\\pm$.',sol:['Take square roots: $x-4=\\pm5$.','$x-4=5$ gives $x=9$.','$x-4=-5$ gives $x=-1$.'],bad:{'9':'The negative square root also works: $x-4=-5$.','-9,1':'Add 4 to both sides: $x=4\\pm5$.'}},
+  {q:'x^2-6x+9=0',ans:[3],ansTex:'x=3',hint:'Notice that $x^2-6x+9$ is a perfect square. What is $D$?',sol:['$x^2-6x+9=(x-3)^2$.','$(x-3)^2=0$ means $x-3=0$.','Check: $D=36-36=0$, so there is exactly one root.'],bad:{'-3':'Check the sign: $(−3)^2−6(−3)+9=36$, not 0.'}},
+  {q:'x^2+x+3=0',ans:[],ansTex:'\\text{no real roots}',hint:'Calculate $D=b^2-4ac$. Is it positive, zero or negative?',sol:['$a=1$, $b=1$, $c=3$.','$D=1^2-4(1)(3)=1-12=-11$.','$D<0$, so there are no real roots.'],okMsg:'The discriminant is negative, so the curve never meets the x-axis.'},
+],{sub:'Type the roots, separated by commas',lab:'x = ',fmt:'Type numbers separated by commas, like <b>2, 5</b>. If there is no real root, type <b>none</b>.',
+  count:(p,v)=>p.ans.length?`This equation has ${p.ans.length} real ${p.ans.length>1?'roots':'root'}, but you gave ${v.length}. Check the discriminant.`:'Calculate D = b² − 4ac first. If D < 0 there is no real root, and you can type none.'});
 
 /* ---------- alat 5: x makin besar ---------- */
 const BIG=[
@@ -359,40 +539,27 @@ function block(b){
   return '';
 }
 
-/* tombol bawah: ditarik masuk oleh scroll, lalu benar-benar turun keluar layar setelah scroll berhenti */
-const REACH=110,EXIT_DELAY=700,EXIT_MS=800;
-const BM={cur:0,target:0,raf:0,idle:0,exit:null,lastY:0,still:false};
-const bar=()=>document.getElementById('rdbar');
-const bApply=()=>{const b=bar();if(!b)return;b.style.setProperty('--bp',BM.cur.toFixed(3));b.classList.toggle('act',BM.cur>0.6)};
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function bLoop(now){BM.raf=0;
-  if(BM.exit){const t=Math.min(1,(now-BM.exit.t0)/EXIT_MS);BM.cur=BM.exit.from*(1-ease(t));BM.target=BM.cur;bApply();if(t<1)bKick();else BM.exit=null;return}
-  const d=BM.target-BM.cur;BM.cur=Math.abs(d)<.003?BM.target:BM.cur+d*.3;bApply();if(BM.cur!==BM.target)bKick()}
-const bKick=()=>{if(!BM.raf)BM.raf=requestAnimationFrame(bLoop)};
-const bLater=ms=>{clearTimeout(BM.idle);BM.idle=setTimeout(bExit,ms)};
-function bExit(){BM.idle=0;if(!bar()||BM.still)return;if(red()){BM.cur=BM.target=0;bApply();return}BM.exit={from:BM.cur,t0:performance.now()};bKick()}
-function bReset(){clearTimeout(BM.idle);BM.exit=null;BM.lastY=scrollY;BM.still=false;BM.cur=BM.target=0;bApply();bCheck()}
-function bCheck(){   // a short page cannot scroll: keep the buttons in place
-  const b=bar();if(!b)return;const can=document.documentElement.scrollHeight-innerHeight>96;
-  BM.still=!can;if(!can){BM.cur=BM.target=1;BM.exit=null;bApply()}}
-addEventListener('scroll',()=>{if(!bar())return;const y=scrollY,dy=Math.abs(y-BM.lastY);BM.lastY=y;if(!dy||BM.still)return;
-  BM.exit=null;BM.target=red()?1:Math.min(1,Math.max(BM.target,BM.cur)+dy/REACH);bKick();bLater(EXIT_DELAY)},{passive:true});
-addEventListener('resize',()=>{if(bar())bCheck()});
-document.addEventListener('focusin',e=>{if(bar()&&e.target.closest&&e.target.closest('#rdbar')){clearTimeout(BM.idle);BM.exit=null;BM.target=1;bKick()}});
-
+const TESTI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5h6V3H9z"/><path d="M8.8 13l2.3 2.3 4.2-4.6"/></svg>';
+const FLAGI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>';
+async function topicTest(btn){
+  if(!RD)return;const c=RD.concept;if(btn)btn.disabled=true;
+  try{jdel(RK);S.goal='mastery';S.topics=[c];S.start={mode:'topic',topics:[c]};
+    await api('/goal',{student_id:SID,goal_type:'mastery',topics:[c],study_minutes:S.plan?S.plan.minutes:20,study_days:S.plan?S.plan.days:14,exam:S.exam||''});
+    return window.startTest()}
+  catch(e){alert('Something went wrong ('+e.message+'). Please try again.');if(btn)btn.disabled=false}
+}
 function readingScreen(){
   if(!RD||!RD.data){const s=jget(RK);if(s&&s.concept)return openReading(s.concept,s.page||0);return window.goalScreen&&window.goalScreen()}
   const d=RD.data,n=d.pages.length,i=Math.max(0,Math.min(n-1,RD.page)),pg=d.pages[i],last=i===n-1;RD.page=i;
   jset(RK,{concept:RD.concept,page:i});
-  const nav=(cls)=>`${i?`<button class="btn ghost" data-rdp="1">Back</button>`:''}<button class="btn" ${last?'data-rdprac="1"':'data-rdn="1"'}>${last?'Start practice':'Next'}</button>`;
-  show(`<div class="rdpage"><div class="row rdtop"><button class="x" id="rdx" aria-label="Back to topics">←</button><span class="rdc">${E(d.title)} · ${i+1} of ${n}</span><span style="width:34px"></span></div>
+  const nav=()=>`${i?`<button class="btn ghost" data-rdp="1">Back</button>`:''}<button class="btn" ${last?'data-rdtest="1"':'data-rdn="1"'}>${last?'Start topic test':'Next'}</button>`;
+  show(`<div class="rdpage"><div class="row rdtop"><button class="x" id="rdx" aria-label="Exit lesson" title="Exit lesson">←</button><span class="rdc">${E(d.title)} · ${i+1} of ${n}</span><span class="rdacts"><button class="x rdtest" id="rdtest" aria-label="Start topic test" title="Start topic test">${TESTI}</button><button class="x rptb" id="rdrep" aria-label="Report a problem with this lesson" title="Report a problem">${FLAGI}</button></span></div>
     <div class="rdseg" role="tablist" aria-label="Pages">${d.pages.map((p,k)=>`<button class="${k<i?'d':k===i?'c':''}" data-rdj="${k}" role="tab" aria-selected="${k===i}" aria-label="Page ${k+1}: ${E(p.title)}"></button>`).join('')}</div>
     <div class="rdkick">Page ${i+1} · about ${pg.minutes} min</div><h1 class="rdh">${E(pg.title)}</h1>
     <div class="les rdbody">${pg.blocks.map(block).join('')}</div>
-    <div class="rdend">${nav()}</div><div style="height:96px"></div>
-    <div class="bar rdbar" id="rdbar">${nav()}</div></div>`);
+    <div class="rdend">${nav()}</div><div style="height:40px"></div></div>`);
   app.querySelectorAll('.rdw[data-w]').forEach(el=>{const f=W[el.dataset.w];if(f){try{f(el)}catch(e){el.textContent='This interactive part could not load.'}}});
-  rich2(app);bReset();
+  rich2(app);window.scrollTo(0,0);
 }
 window.readingScreen=readingScreen;
 async function openReading(c,page){
@@ -412,7 +579,8 @@ app.addEventListener('click',e=>{
   if(b.dataset.rdp!==undefined){e.stopImmediatePropagation();return goPage(RD.page-1)}
   if(b.dataset.rdj!==undefined){e.stopImmediatePropagation();return goPage(+b.dataset.rdj)}
   if(b.id==='rdx'){e.stopImmediatePropagation();jdel(RK);S.goal='mastery';return window.goalScreen()}
-  if(b.dataset.rdprac!==undefined){e.stopImmediatePropagation();jdel(RK);S.cur={n:'readingScreen',fh:false};return window.startPractice(RD.concept)}
+  if(b.dataset.rdtest!==undefined||b.id==='rdtest'){e.stopImmediatePropagation();return topicTest(b)}
+  if(b.id==='rdrep'){e.stopImmediatePropagation();return window.openReport&&window.openReport({kind:'lesson',ref:RD.concept+'#'+(RD.page+1),ctx:{screen:'reading',concept:RD.concept,page:RD.page+1,title:RD.data.pages[RD.page].title}})}
 },true);
 
 /* ---------- pintu masuk dari "Master a topic" + pulih saat refresh ---------- */
@@ -420,7 +588,7 @@ const _g=window.goalScreen;let booted=false;
 const decorate=async()=>{
   if(S.goal!=='mastery'||!document.getElementById('gobar'))return;const ix=await index();
   if(S.goal!=='mastery'||!document.getElementById('gobar'))return;
-  app.querySelectorAll('[data-t]').forEach(c=>{if(ix[c.dataset.t]&&!c.querySelector('.rdtag')){const t=document.createElement('span');t.className='rec rdtag';t.textContent='Full lesson';t.style.cssText='margin-left:8px;vertical-align:middle';const bb=c.querySelector('b');if(bb)bb.appendChild(t)}});
+  app.querySelectorAll('[data-t]').forEach(c=>{if(ix[c.dataset.t]&&!c.querySelector('.rdtag')){const t=document.createElement('span');t.className='rec rdtag';t.textContent='Full lesson';c.classList.add('rdhas');c.appendChild(t)}});
   sync();
 };
 const sync=()=>{const bar0=document.getElementById('gobar');if(!bar0)return;const k=S.topics&&S.topics[0],has=!!(IDX&&k&&IDX[k]&&S.goal==='mastery'),b=document.getElementById('rdopen');

@@ -16,7 +16,7 @@ from fastapi import APIRouter, HTTPException
 
 router = APIRouter(prefix="/api")
 _DIR = os.path.join(os.path.dirname(__file__), "readings")
-WIDGETS = {"approach", "sides", "lab", "practice", "bigx", "trig"}   # harus sama dengan app24.js
+WIDGETS = {"approach", "sides", "lab", "practice", "bigx", "trig", "hit", "factor", "square", "qf", "vieta", "qpractice"}   # harus sama dengan app24.js
 BOXES = {"widget", "example", "mistake", "why", "takeaway"}
 
 
