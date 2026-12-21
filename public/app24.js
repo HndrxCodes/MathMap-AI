@@ -7,6 +7,10 @@ const NS='http://www.w3.org/2000/svg';
 const jget=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const jdel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const PK='mm_rdpos';   // posisi baca per topik: {topik:{page,y}}
+const posGet=c=>{const m=jget(PK);return m&&m[c]||null};
+const posSet=(c,page,y)=>{const m=jget(PK)||{};m[c]={page:page,y:Math.max(0,Math.round(y||0))};jset(PK,m)};
+const posLabel=c=>{const q=posGet(c);return q&&(q.page>0||q.y>40)?'Continue reading':'Read the lesson'};
 const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const inl=s=>E(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g,'$1<em>$2</em>');
 const C={bl:'#3d6bff',vi:'#8b5cf6',mg:'#d14bff',cy:'#22d3ee',ok:'#1fc9b2',no:'#f33a6a',am:'#fbbf24',mut:'#a5a9c9',line:'rgba(255,255,255,.14)'};
@@ -62,11 +66,11 @@ body:has(.rdpage) #nvfab{display:none}
 .wr .l b{color:var(--cy)}.wr .r b{color:#e879f9}
 .wv{margin:10px 0 0;padding:10px 12px;border-radius:12px;font-size:.95rem;line-height:1.5;color:#e8ebf7;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
 .wv.ok{background:rgba(31,201,178,.08);border-color:rgba(31,201,178,.4)}.wv.no{background:rgba(243,58,106,.08);border-color:rgba(243,58,106,.4)}.wv.am{background:rgba(251,191,36,.07);border-color:rgba(251,191,36,.38)}
-.wsl{display:block;width:100%;margin:6px 0 10px;accent-color:#8b5cf6;height:30px;background:none}
+.wsl{-webkit-appearance:none;appearance:none;display:block;width:100%;margin:6px 0 10px;accent-color:#d14bff;height:30px;background:none}
 .wsl::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:linear-gradient(90deg,var(--bl),var(--vi) 55%,var(--mg))}
-.wsl::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;border:2px solid #fff;background:#0b0b14;box-shadow:0 0 14px rgba(139,92,246,.8)}
+.wsl::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;border:2px solid #fff;background:#d14bff;box-shadow:0 0 14px rgba(209,75,255,.75)}
 .wsl::-moz-range-track{height:6px;border-radius:4px;background:linear-gradient(90deg,var(--bl),var(--vi) 55%,var(--mg))}
-.wsl::-moz-range-thumb{width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:#0b0b14}
+.wsl::-moz-range-thumb{width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:#d14bff;box-shadow:0 0 12px rgba(209,75,255,.75)}
 .wsl-l{margin-top:8px;display:flex;justify-content:space-between;font:500 11px 'JetBrains Mono',ui-monospace,monospace;color:var(--mut)}
 .wt{width:100%;border-collapse:collapse;margin:8px 0 2px;font:500 13px 'JetBrains Mono',ui-monospace,monospace}
 .wt th{padding:5px 8px;text-align:left;color:var(--mut);font-weight:500;border-bottom:1px solid rgba(255,255,255,.1)}.wt td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.05);color:#e8ebf7}
@@ -75,11 +79,12 @@ body:has(.rdpage) #nvfab{display:none}
 .wi label{display:flex;align-items:center;gap:6px;flex:1 1 150px;min-width:0;font:600 12px 'JetBrains Mono',ui-monospace,monospace;color:var(--mut)}
 .wi input{flex:1;min-width:0;min-height:42px;padding:0 12px;border-radius:12px;border:1px solid #2a2a40;background:#0f0f18;color:#fff;font:500 16px 'JetBrains Mono',ui-monospace,monospace;outline:none}
 .wi input:focus{border-color:rgba(139,92,246,.6)}
-.wlg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px;font:500 12px 'JetBrains Mono',ui-monospace,monospace;color:#d5d8f7}.wlg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.wlg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px;font:500 12px 'JetBrains Mono',ui-monospace,monospace;color:#d5d8f7}.wlg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}.wlg i.sw{width:16px;height:11px;border-radius:3px;vertical-align:-1px}
 .wp{padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}.wp:first-of-type{border-top:0;padding-top:2px}
 .wp .pq{overflow-x:auto;overflow-y:hidden;margin:0 0 6px;color:#f3f3fc}
 .wp .pk{font:600 11px 'JetBrains Mono',ui-monospace,monospace;color:#c4b5fd;letter-spacing:.08em;text-transform:uppercase}
-.rdend{display:flex;gap:10px;margin:32px 0 0}.rdend .btn{flex:1 1 0;min-width:0;padding-inline:10px}
+#rdask .legal{display:none}#rdask .acts{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}#rdask .acts .btn{box-sizing:border-box;width:100%;min-height:50px;font-size:15px;font-weight:700;padding-inline:10px}
+body:has(.rdpage){padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}.rdend{display:flex;gap:10px;margin:28px 0 0}.rdend .btn{flex:1 1 0;min-width:0;padding-inline:10px}
 @media(min-width:900px){.rdbody{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.rdpage{animation:none}}
 `;
@@ -362,14 +367,15 @@ W.factor=el=>{
 };
 
 /* ---------- alat Q3: area model completing the square ---------- */
+const SQ={a:[C.bl,C.vi,C.mg],b:[C.cy,C.bl],c:C.am};
 W.square=el=>{
   let X=4,B=6,corner=false;
   const draw=()=>{const h=B/2,u=200/(X+h),ox=14,oy=10,s=X*u,t=h*u;
     const svg=el.querySelector('svg');
-    svg.innerHTML=`<rect x="${ox}" y="${oy}" width="${s}" height="${s}" fill="${C.vi}" fill-opacity=".55" stroke="#fff" stroke-opacity=".5"/>`
-      +`<rect x="${ox+s}" y="${oy}" width="${t}" height="${s}" fill="${C.cy}" fill-opacity=".55" stroke="#fff" stroke-opacity=".5"/>`
-      +`<rect x="${ox}" y="${oy+s}" width="${s}" height="${t}" fill="${C.cy}" fill-opacity=".55" stroke="#fff" stroke-opacity=".5"/>`
-      +(corner?`<rect x="${ox+s}" y="${oy+s}" width="${t}" height="${t}" fill="${C.am}" fill-opacity=".85" stroke="#fff"/>`:`<rect x="${ox+s}" y="${oy+s}" width="${t}" height="${t}" fill="none" stroke="${C.am}" stroke-width="2" stroke-dasharray="5 4"/>`);
+    const bx2=(x,y,w,hh,fill,txt,tc)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${fill}" stroke="rgba(255,255,255,.4)" stroke-width="1"/>`+(txt&&w>=46&&hh>=26?`<text x="${x+w/2}" y="${y+hh/2+5}" text-anchor="middle" font-size="15" font-weight="700" fill="${tc||'#fff'}" font-family="Plus Jakarta Sans,system-ui,sans-serif">${txt}</text>`:'');
+    svg.innerHTML=`<defs><linearGradient id="sqA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${SQ.a[0]}"/><stop offset=".55" stop-color="${SQ.a[1]}"/><stop offset="1" stop-color="${SQ.a[2]}"/></linearGradient><linearGradient id="sqB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${SQ.b[0]}"/><stop offset="1" stop-color="${SQ.b[1]}"/></linearGradient></defs>`
+      +bx2(ox,oy,s,s,'url(#sqA)','x²')+bx2(ox+s,oy,t,s,'url(#sqB)','')+bx2(ox,oy+s,s,t,'url(#sqB)','')
+      +(corner?bx2(ox+s,oy+s,t,t,SQ.c,'(b/2)²','#2a1d00'):`<rect x="${ox+s}" y="${oy+s}" width="${t}" height="${t}" fill="none" stroke="${SQ.c}" stroke-width="2" stroke-dasharray="5 4"/>`);
     const x2=X*X,bx=B*X,cn=h*h,tot=(X+h)*(X+h);
     el.querySelector('[data-r=a]').textContent=nf(x2);el.querySelector('[data-r=b]').textContent=nf(bx);el.querySelector('[data-r=c]').textContent=nf(cn);el.querySelector('[data-r=t]').textContent=nf(tot);
     const v=el.querySelector('.wv');
@@ -381,7 +387,7 @@ W.square=el=>{
     texTo(el.querySelector('#sqf'),'x^2+'+nf(B)+'x+'+nf(cn)+'=(x+'+nf(h)+')^2')};
   el.innerHTML=head('Try it · build the square','Move x and b, then add the corner')
     +`<div class="wf" id="sqf"></div><svg viewBox="0 0 320 230" role="img" aria-label="Area model: a square of side x, two strips and a missing corner"></svg>`
-    +`<div class="wlg"><span><i style="background:${C.vi}"></i>x²</span><span><i style="background:${C.cy}"></i>two strips, b/2 by x</span><span><i style="background:${C.am}"></i>missing corner</span></div>`
+    +`<div class="wlg"><span><i class="sw" style="background:linear-gradient(90deg,${SQ.a[0]},${SQ.a[1]} 55%,${SQ.a[2]})"></i>x²</span><span><i class="sw" style="background:linear-gradient(90deg,${SQ.b[0]},${SQ.b[1]})"></i>two strips, b/2 by x</span><span><i class="sw" style="background:${SQ.c}"></i>missing corner</span></div>`
     +`<div class="wsl-l"><span>x = <b data-lx></b></span></div><input class="wsl" data-s="x" type="range" min="1" max="8" step="0.5" value="${X}" aria-label="x">`
     +`<div class="wsl-l"><span>b = <b data-lb></b></span></div><input class="wsl" data-s="b" type="range" min="1" max="10" step="1" value="${B}" aria-label="b">`
     +`<div class="wc"><button class="wbt p" data-cn="1"></button></div>`
@@ -539,47 +545,64 @@ function block(b){
   return '';
 }
 
-const TESTI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5h6V3H9z"/><path d="M8.8 13l2.3 2.3 4.2-4.6"/></svg>';
+const TESTI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-left:2px"><path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg>';
 const FLAGI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>';
 async function topicTest(btn){
-  if(!RD)return;const c=RD.concept;if(btn)btn.disabled=true;
+  if(!RD)return;const c=RD.concept;if(btn)btn.disabled=true;saveY();
   try{jdel(RK);S.goal='mastery';S.topics=[c];S.start={mode:'topic',topics:[c]};
     await api('/goal',{student_id:SID,goal_type:'mastery',topics:[c],study_minutes:S.plan?S.plan.minutes:20,study_days:S.plan?S.plan.days:14,exam:S.exam||''});
     return window.startTest()}
   catch(e){alert('Something went wrong ('+e.message+'). Please try again.');if(btn)btn.disabled=false}
 }
 function readingScreen(){
-  if(!RD||!RD.data){const s=jget(RK);if(s&&s.concept)return openReading(s.concept,s.page||0);return window.goalScreen&&window.goalScreen()}
+  if(!RD||!RD.data){const s=jget(RK);if(s&&s.concept)return openReading(s.concept);return window.goalScreen&&window.goalScreen()}
   const d=RD.data,n=d.pages.length,i=Math.max(0,Math.min(n-1,RD.page)),pg=d.pages[i],last=i===n-1;RD.page=i;
-  jset(RK,{concept:RD.concept,page:i});
+  jset(RK,{concept:RD.concept,page:i});const y0=RD.y||0;RD.y=0;posSet(RD.concept,i,y0);
   const nav=()=>`${i?`<button class="btn ghost" data-rdp="1">Back</button>`:''}<button class="btn" ${last?'data-rdtest="1"':'data-rdn="1"'}>${last?'Start topic test':'Next'}</button>`;
-  show(`<div class="rdpage"><div class="row rdtop"><button class="x" id="rdx" aria-label="Exit lesson" title="Exit lesson">←</button><span class="rdc">${E(d.title)} · ${i+1} of ${n}</span><span class="rdacts"><button class="x rdtest" id="rdtest" aria-label="Start topic test" title="Start topic test">${TESTI}</button><button class="x rptb" id="rdrep" aria-label="Report a problem with this lesson" title="Report a problem">${FLAGI}</button></span></div>
+  show(`<div class="rdpage"><div class="row rdtop"><button class="x" id="rdx" aria-label="Exit lesson" title="Exit lesson">✕</button><span class="rdc">${E(d.title)} · ${i+1} of ${n}</span><span class="rdacts"><button class="x rptb" id="rdrep" aria-label="Report a problem with this lesson" title="Report a problem">${FLAGI}</button><button class="x rdtest" id="rdtest" aria-label="Go to the topic test" title="Topic test">${TESTI}</button></span></div>
     <div class="rdseg" role="tablist" aria-label="Pages">${d.pages.map((p,k)=>`<button class="${k<i?'d':k===i?'c':''}" data-rdj="${k}" role="tab" aria-selected="${k===i}" aria-label="Page ${k+1}: ${E(p.title)}"></button>`).join('')}</div>
     <div class="rdkick">Page ${i+1} · about ${pg.minutes} min</div><h1 class="rdh">${E(pg.title)}</h1>
     <div class="les rdbody">${pg.blocks.map(block).join('')}</div>
-    <div class="rdend">${nav()}</div><div style="height:40px"></div></div>`);
+    <div class="rdend">${nav()}</div></div>`);
   app.querySelectorAll('.rdw[data-w]').forEach(el=>{const f=W[el.dataset.w];if(f){try{f(el)}catch(e){el.textContent='This interactive part could not load.'}}});
-  rich2(app);window.scrollTo(0,0);
+  rich2(app);window.scrollTo(0,y0);
+  if(y0>0){HOLD=Date.now()+800;const want=y0;[80,250,600].forEach(ms=>setTimeout(()=>{if(document.querySelector('.rdpage')&&RD&&RD.page===i&&Math.abs(scrollY-want)<=3||(document.querySelector('.rdpage')&&RD&&RD.page===i&&scrollY<=3))window.scrollTo(0,want)},ms))}
 }
 window.readingScreen=readingScreen;
 async function openReading(c,page){
   try{show('<p class="mut" style="margin-top:28px;text-align:center">Opening the lesson…</p>');const data=await book(c);
-    S.goal='mastery';S.topics=[c];RD={concept:c,data,page:page||0};S.cur={n:'readingScreen',fh:false};readingScreen()}
+    const sv=posGet(c)||{},pg=(typeof page==='number')?page:(sv.page||0),yy=(typeof page==='number')?0:(sv.y||0);
+    S.goal='mastery';S.topics=[c];RD={concept:c,data,page:Math.min(pg,data.pages.length-1),y:yy};S.cur={n:'readingScreen',fh:false};readingScreen()}
   catch(e){jdel(RK);S.goal='mastery';alert('This lesson could not be loaded. Please try again.');window.goalScreen&&window.goalScreen()}
 }
 window.openReading=openReading;
-const goPage=n=>{RD.page=n;readingScreen()};
+const goPage=n=>{RD.page=n;RD.y=0;readingScreen()};
+let HOLD=0;
+/* Header tidak sticky: untuk menekan X, user menggulir ke atas. Zona paling atas (< 160px) dianggap "sedang menuju header",
+   jadi tidak menimpa posisi baca terakhir pada halaman yang sama. */
+const saveY=()=>{if(!(RD&&RD.data&&document.querySelector('.rdpage'))||Date.now()<HOLD)return;
+  const q=posGet(RD.concept);if(scrollY<160&&q&&q.page===RD.page&&q.y>=160)return;posSet(RD.concept,RD.page,scrollY)};
+let sT=0;addEventListener('scroll',()=>{if(!sT)sT=setTimeout(()=>{sT=0;saveY()},250)},{passive:true});
+addEventListener('pagehide',saveY);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveY()});
+/* tanya dulu sebelum pindah ke tes: dua tombol sama besar, seperti bar di Master a topic */
+function askTest(){const o=document.getElementById('ov');if(!o)return;
+  o.innerHTML='<div class="pov still" id="pbk"><div class="pcard" id="rdask"><b style="font-size:1.1rem">Ready for the topic test?</b><p class="mut" style="margin:10px 0 18px">You can keep reading. Your place in the lesson is saved.</p><div class="acts" style="margin:0"><button class="btn ghost" id="rdcont">Continue reading</button><button class="btn" id="rdgo">Start topic test</button></div></div></div>'}
+const closeAsk=()=>{const o=document.getElementById('ov');if(o)o.innerHTML=''};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#rdask button');if(!b)return;e.stopImmediatePropagation();
+  if(b.id==='rdcont')return closeAsk();
+  if(b.id==='rdgo'){closeAsk();return topicTest(null)}},true);
 
 /* ---------- klik ---------- */
 app.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('button');if(!b)return;
-  if(b.id==='rdopen'){e.stopImmediatePropagation();return openReading(S.topics[0],0)}
+  if(b.id==='rdopen'){e.stopImmediatePropagation();return openReading(S.topics[0])}
   if(!document.querySelector('.rdpage')||!RD)return;
   if(b.dataset.rdn!==undefined){e.stopImmediatePropagation();return goPage(RD.page+1)}
   if(b.dataset.rdp!==undefined){e.stopImmediatePropagation();return goPage(RD.page-1)}
   if(b.dataset.rdj!==undefined){e.stopImmediatePropagation();return goPage(+b.dataset.rdj)}
-  if(b.id==='rdx'){e.stopImmediatePropagation();jdel(RK);S.goal='mastery';return window.goalScreen()}
-  if(b.dataset.rdtest!==undefined||b.id==='rdtest'){e.stopImmediatePropagation();return topicTest(b)}
+  if(b.id==='rdx'){e.stopImmediatePropagation();saveY();jdel(RK);S.goal='mastery';return window.goalScreen()}
+  if(b.id==='rdtest'){e.stopImmediatePropagation();return askTest()}
+  if(b.dataset.rdtest!==undefined){e.stopImmediatePropagation();return topicTest(b)}
   if(b.id==='rdrep'){e.stopImmediatePropagation();return window.openReport&&window.openReport({kind:'lesson',ref:RD.concept+'#'+(RD.page+1),ctx:{screen:'reading',concept:RD.concept,page:RD.page+1,title:RD.data.pages[RD.page].title}})}
 },true);
 
@@ -592,10 +615,10 @@ const decorate=async()=>{
   sync();
 };
 const sync=()=>{const bar0=document.getElementById('gobar');if(!bar0)return;const k=S.topics&&S.topics[0],has=!!(IDX&&k&&IDX[k]&&S.goal==='mastery'),b=document.getElementById('rdopen');
-  if(has&&!b){const x=document.createElement('button');x.className='btn ghost';x.id='rdopen';x.textContent='Read the lesson';bar0.insertBefore(x,bar0.firstChild)}
-  else if(!has&&b)b.remove()};
+  if(has&&!b){const x=document.createElement('button');x.className='btn ghost';x.id='rdopen';x.textContent=posLabel(k);bar0.insertBefore(x,bar0.firstChild)}
+  else if(!has&&b)b.remove();else if(b)b.textContent=posLabel(k)};
 window.goalScreen=function(){
-  if(!booted){booted=true;const s=jget(RK);if(s&&s.concept&&!jget('mm_exa')){openReading(s.concept,s.page||0);return}}
+  if(!booted){booted=true;const s=jget(RK);if(s&&s.concept&&!jget('mm_exa')){openReading(s.concept);return}}
   const r=_g.apply(this,arguments);decorate();return r;
 };
 app.addEventListener('click',()=>{setTimeout(sync,0)},true);

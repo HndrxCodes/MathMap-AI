@@ -96,3 +96,17 @@ def test_reading_page_has_no_floating_bar_and_has_test_and_report_buttons():
 def test_lesson_report_kind_is_accepted():
     r = c.post("/api/report", json={"kind": "lesson", "reason": "Math error", "message": "", "ref": "Persamaan Kuadrat#2", "ctx": {"screen": "reading"}})
     assert r.status_code == 200 and r.json().get("ok")
+
+
+def test_reading_ui_requirements_in_source():
+    js = open("public/app24.js", encoding="utf-8").read()
+    assert 'id="rdx"' in js and ">✕</button>" in js            # exit is an X
+    assert js.index('id="rdrep"') < js.index('id="rdtest"')     # report, then play
+    assert "mm_rdpos" in js and "Continue reading" in js         # exact resume
+    assert "-webkit-appearance:none" in js and "#d14bff" in js   # pink slider thumbs
+    assert "Ready for the topic test?" in js
+
+
+def test_reading_guide_exists():
+    t = open("docs/READING_PAGES.md", encoding="utf-8").read()
+    assert "mm_rdpos" in t and "Quadratic" in t
