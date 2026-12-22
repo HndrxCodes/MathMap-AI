@@ -90,7 +90,7 @@ const NV_TOPIC_RX=new RegExp('\\b('+NV_TOPICS.join('|')+')(?![\\w])','g');
 
 function nvDecor(s){
   s=s.replace(/\b(HIGH|MEDIUM|LOW)\b(?:[\s-]risk)?|\b(high|medium|low)[\s-]risk\b/g,(m,u,l)=>`<span class="${nvCls[(u||l).toLowerCase()]}">${m}</span>`);
-  s=s.replace(/\b(needs work|developing|strong)\b/gi,(m,k)=>`<span class="${nvCls[k.toLowerCase()]}">${m}</span>`);
+  s=s.replace(/(`?)\b(needs(?:[ _-]|\\_)?work|developing|strong)\b\1/gi,(m,t,k)=>{if(/^needs/i.test(k))k=(k[0]==='N'?'Needs':'needs')+' work';return `<span class="${nvCls[k.toLowerCase()]}">${k}</span>`});
   s=s.replace(NV_TOPIC_RX,'<span class="k-tp">$1</span>');
   return s.replace(/\b(\d+\s?(?:minutes|mins|min))\b/gi,'<span class="k-mn">$1</span>');
 }

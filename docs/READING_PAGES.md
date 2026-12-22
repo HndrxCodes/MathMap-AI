@@ -1,6 +1,6 @@
 # Reading Pages: technical guide
 
-Status: patch 0041 (branch `further-improvement`). Lessons written: **Limits** (7 pages), **Quadratic Equations** (6 pages). The other 13 topics have no reading yet. The owner reviews each lesson by hand to decide whether to extend the feature.
+Status: patch 0043 (branch `further-improvement`). Lessons written: **Limits** (7 pages), **Quadratic Equations** (6 pages), **Factoring** (7 pages). The other 12 topics have no reading yet. The owner reviews each lesson by hand to decide whether to extend the feature.
 
 This file explains how Reading pages are built, the techniques used, every requirement the owner asked for, and how to add the next lesson. Read it first when continuing in a new chat.
 
@@ -99,6 +99,7 @@ Each widget is a function in the `W` map: `W.<id> = el => {...}`. A widget build
 
 Current widgets
 - Limits: `approach`, `sides`, `lab`, `practice`, `bigx`, `trig`.
+- Factoring: `farea` (area model of (x+p)(x+q)), `fgcf` (greatest common factor), `fbox` (box method), `fsign` (signs of p and q), `fac` (ac method), `fdsq` (difference of squares, rearrange), `fpractice` (typed factored answers; rejects sums and incompletely factored answers). On desktop, `.fx2` puts the figure beside its controls.
 - Quadratics: `hit` (slide a point along the parabola, find roots), `factor` (find p and q, factor-pair table), `square` (area model for completing the square), `qf` (quadratic formula step by step with graph and check), `vieta` (roots to equation, sum, product, vertex), `qpractice`.
 
 Shared helpers

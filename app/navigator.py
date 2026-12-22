@@ -21,6 +21,11 @@ def _disp(c):
     return B.CONCEPTS.get(c, {}).get("display", c)
 
 
+def _lv(level):
+    """Nama level untuk dibaca model dan siswa: "needs work", bukan "needs_work"."""
+    return str(level).replace("_", " ")
+
+
 def _resolve(x):
     x = str(x or "").strip().lower()
     for c in B.ORDER:
@@ -61,7 +66,7 @@ def t_progress(sid, A, a):
     for c in B.ORDER:
         if c in mast:
             k, n = cnt.get(c, (0, 0))
-            topics.append({"name": _disp(c), "level": B._label(mast[c]), "answered": n, "correct": int(k)})
+            topics.append({"name": _disp(c), "level": _lv(B._label(mast[c])), "answered": n, "correct": int(k)})
         else:
             topics.append({"name": _disp(c), "level": "not tested"})
     if not mast:
@@ -81,7 +86,7 @@ def t_readiness(sid, A, a):
     dev = [_disp(c) for c in pre if known.get(c) == "developing"]
     unk = [_disp(c) for c in pre if c not in known]
     risk = "HIGH" if weak else ("MEDIUM" if dev or unk else "LOW")
-    return {"target": _disp(t), "target_level": known.get(t, "not tested"), "risk": risk,
+    return {"target": _disp(t), "target_level": _lv(known.get(t, "not tested")), "risk": risk,
             "weak_prerequisites": weak, "developing_prerequisites": dev, "unchecked_prerequisites": unk,
             "fix_first": (weak or dev or unk or [None])[0]}
 
@@ -116,7 +121,7 @@ def t_plan(sid, A, a):
             do, cost = "read the lesson", LESSON_MIN
         else:
             break
-        steps.append({"name": n["display"], "level": n["status"], "do": do, "minutes": cost})
+        steps.append({"name": n["display"], "level": _lv(n["status"]), "do": do, "minutes": cost})
         left -= cost
     return {"minutes_available": m, "minutes_source": src, "plan_day": g.get("day"),
             "goal_topic": _disp(t) if t else None, "steps": steps, "minutes_planned": m - left,
@@ -132,8 +137,8 @@ def t_history(sid, A, a):
         d = {"kind": h["kind"], "topics": [_disp(t) for t in h.get("topics", [])],
              "when": h.get("when"), "correct": h.get("correct"), "of": h.get("total")}
         if h["kind"] == "practice":
-            d["before"] = (h.get("before") or {}).get("level")
-            d["after"] = (h.get("after") or {}).get("level")
+            d["before"] = _lv((h.get("before") or {}).get("level") or "unknown")
+            d["after"] = _lv((h.get("after") or {}).get("level") or "unknown")
         out.append(d)
         if len(out) >= 6:
             break

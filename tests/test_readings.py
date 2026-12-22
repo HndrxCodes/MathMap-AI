@@ -110,3 +110,17 @@ def test_reading_ui_requirements_in_source():
 def test_reading_guide_exists():
     t = open("docs/READING_PAGES.md", encoding="utf-8").read()
     assert "mm_rdpos" in t and "Quadratic" in t
+
+
+def test_factoring_reading_content():
+    r = READINGS["Faktorisasi"]
+    assert r["title"] == "Factoring" and len(r["pages"]) == 7
+    ids = [b["id"] for pg in r["pages"] for b in pg["blocks"] if b["type"] == "widget"]
+    assert ids == ["farea", "fgcf", "fbox", "fsign", "fac", "fdsq", "fpractice"]
+    assert c.get("/api/readings").json()["Faktorisasi"]["pages"] == 7
+
+
+def test_navigator_levels_have_no_underscore():
+    from app.navigator import _lv
+    assert _lv("needs_work") == "needs work"
+    assert "needs(?:[ _-]" in open("public/app4.js", encoding="utf-8").read()

@@ -85,6 +85,14 @@ body:has(.rdpage) #nvfab{display:none}
 .wp .pk{font:600 11px 'JetBrains Mono',ui-monospace,monospace;color:#c4b5fd;letter-spacing:.08em;text-transform:uppercase}
 #rdask .legal{display:none}#rdask .acts{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}#rdask .acts .btn{box-sizing:border-box;width:100%;min-height:50px;font-size:15px;font-weight:700;padding-inline:10px}
 body:has(.rdpage){padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}.rdend{display:flex;gap:10px;margin:28px 0 0}.rdend .btn{flex:1 1 0;min-width:0;padding-inline:10px}
+.fx2>div{min-width:0}
+.fbx{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);grid-auto-rows:minmax(44px,auto);gap:3px;margin:0 0 12px;font:700 17px 'Plus Jakarta Sans',system-ui,sans-serif;text-align:center}
+.fbx>div{display:grid;place-items:center;border-radius:8px;color:#fff;padding:6px}.fbx>div:nth-child(n+5):not(.fh){min-height:74px}
+.fbx .fh{color:var(--mut);font:600 13px 'JetBrains Mono',ui-monospace,monospace}.fbx .fam{background:#fbbf24;color:#2a1d00}
+.fsm{display:block;font:500 10.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+:root.dsk .rdw .fx2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:center}
+:root.dsk .rdw .fpg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start}
+:root.dsk .rdw .fpg>.wp:nth-of-type(2){border-top:0;padding-top:2px}
 @media(min-width:900px){.rdbody{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.rdpage{animation:none}}
 `;
@@ -522,6 +530,198 @@ W.trig=el=>{
   el.addEventListener('input',e=>{if(e.target.classList.contains('wsl')){th=+e.target.value;draw()}else if(e.target.id==='ta'||e.target.id==='tb')pat()});
   el.addEventListener('click',e=>{const b=e.target.closest('button[data-wh]');if(!b)return;th=b.dataset.wh==='1'?Math.max(0.001,th/2):0.9;draw()});
   draw();pat();
+};
+
+/* ========== Faktorisasi: alat interaktif ========== */
+const FPINK=C.mg,FBLUE=C.bl,FAMB=C.am;
+const xp=(p)=>p===0?'x':p>0?'x+'+p:'x−'+(-p);
+const xt=(p)=>p===0?'x':p>0?'x+'+p:'x-'+(-p);
+const lin=(a,b)=>(a===1?'x':a===-1?'-x':a+'x')+(b>0?'+'+b:b<0?'-'+(-b):'');
+const two=(v,c)=>`<div class="fx2"><div class="fxv">${v}</div><div class="fxc">${c}</div></div>`;
+const slider=(k,label,min,max,val)=>`<div class="wsl-l"><span>${label} = <b data-l${k}></b></span></div><input class="wsl" data-s="${k}" type="range" min="${min}" max="${max}" step="1" value="${val}" aria-label="${label}">`;
+
+/* F1: model luas (x+p)(x+q) */
+W.farea=el=>{
+  let p=2,q=3;const X=4;
+  const rc=(x,y,w,h,fill,txt,tc)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="rgba(255,255,255,.45)" stroke-width="1"/>`+(txt&&w>=24&&h>=20?`<text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${tc||'#fff'}" font-family="Plus Jakarta Sans,system-ui,sans-serif">${txt}</text>`:'');
+  const draw=()=>{const u=Math.min(270/(X+p),190/(X+q)),W0=(X+p)*u,H0=(X+q)*u,ox=(320-W0)/2,oy=(230-H0)/2+8,a=X*u;
+    el.querySelector('svg').innerHTML=rc(ox,oy,a,a,FPINK,'x²')+rc(ox+a,oy,p*u,a,FBLUE,p+'x')+rc(ox,oy+a,a,q*u,FBLUE,q+'x')+rc(ox+a,oy+a,p*u,q*u,FAMB,String(p*q),'#2a1d00')
+      +`<text x="${ox+W0/2}" y="${oy-7}" text-anchor="middle" font-size="12" fill="#d5d8f7" font-family="JetBrains Mono,monospace">x + ${p}</text><text x="${ox-8}" y="${oy+H0/2}" text-anchor="middle" font-size="12" fill="#d5d8f7" font-family="JetBrains Mono,monospace" transform="rotate(-90 ${ox-8} ${oy+H0/2})">x + ${q}</text>`;
+    el.querySelector('[data-lp]').textContent=p;el.querySelector('[data-lq]').textContent=q;
+    el.querySelector('[data-r=s]').textContent=p+q;el.querySelector('[data-r=m]').textContent=p*q;
+    el.querySelector('.wv').innerHTML=`The two blue strips together are ${p}x + ${q}x = <b>${p+q}x</b>. The amber corner is ${p} × ${q} = <b>${p*q}</b>.`;
+    texTo(el.querySelector('#faf'),`(x+${p})(x+${q})=x^2+${p+q}x+${p*q}`)};
+  el.innerHTML=head('Try it · a product is an area','Change the two sides')+`<div class="wf" id="faf"></div>`
+    +two(`<svg viewBox="0 0 320 230" role="img" aria-label="Rectangle with sides x plus p and x plus q cut into four pieces"></svg><div class="wlg"><span><i class="sw" style="background:${FPINK}"></i>x²</span><span><i class="sw" style="background:${FBLUE}"></i>the two strips</span><span><i class="sw" style="background:${FAMB}"></i>corner p × q</span></div>`,
+      slider('p','p',1,6,p)+slider('q','q',1,6,q)+`<div class="wr"><div><small>middle term p + q</small><b data-r="s"></b></div><div><small>last term p × q</small><b data-r="m"></b></div></div><div class="wv"></div>`);
+  el.addEventListener('input',e=>{const s=e.target.dataset&&e.target.dataset.s;if(s==='p')p=+e.target.value;else if(s==='q')q=+e.target.value;else return;draw()});
+  draw();
+};
+
+/* F2: faktor persekutuan terbesar. [suku, pilihan [label, angka, pangkat x]] */
+const GCF=[
+  {t:[[6,2],[9,1]],o:[[3,0],[1,1],[3,1],[6,1]]},
+  {t:[[8,3],[-12,2]],o:[[4,0],[2,2],[4,2],[8,2]]},
+  {t:[[5,2],[5,1]],o:[[5,0],[1,1],[5,1],[5,2]]},
+  {t:[[10,3],[15,2],[-20,1]],o:[[5,1],[10,1],[5,2],[1,1]]},
+];
+const mono=(c,d)=>{const x=d===0?'':d===1?'x':'x^'+d;return (x&&c===1)?x:(x&&c===-1)?'-'+x:c+x};
+const poly=list=>list.map((t,i)=>{const s=mono(t[0],t[1]);return i&&s[0]!=='-'?'+'+s:s}).join('');
+W.fgcf=el=>{
+  let ei=0,pick=-1;
+  const build=()=>{const g=GCF[ei];
+    el.innerHTML=head('Try it · take out a factor','Which one is the greatest?')+chipRow(['Example 1','Example 2','Example 3','Example 4'],ei,'data-wp')+`<div class="wf" id="gf"></div>`
+      +`<div class="wc" role="group" aria-label="Factor to take out">${g.o.map((o,i)=>`<button data-wg="${i}" class="${i===pick?'on':''}" aria-pressed="${i===pick}">${E(o[1]===0?String(o[0]):(o[0]===1?'':o[0])+(o[1]===1?'x':'x²'))}</button>`).join('')}</div><div id="go"></div>`;
+    texTo(el.querySelector('#gf'),poly(g.t));
+    const out=el.querySelector('#go');
+    if(pick<0){out.innerHTML='<div class="wv am">Choose a factor above.</div>';return}
+    const [k,d]=g.o[pick],fits=g.t.every(t=>t[0]%k===0&&t[1]>=d);
+    if(!fits){out.innerHTML=`<div class="wv no">Not every term can be divided by ${E((k===1&&d?'':k)+(d===1?'x':d===2?'x²':''))}. A common factor must divide <b>all</b> terms.</div>`;return}
+    const rest=g.t.map(t=>[t[0]/k,t[1]-d]),gc=rest.map(t=>Math.abs(t[0])).reduce((a,b)=>{while(b)[a,b]=[b,a%b];return a}),low=Math.min(...rest.map(t=>t[1])),best=gc===1&&low===0;
+    out.innerHTML=`<div class="wf" id="gr"></div><div class="wv ${best?'ok':'am'}">${best?'<b>Greatest common factor.</b> Nothing else can be taken out of the bracket.':'<b>Allowed, but not the greatest.</b> The terms inside still share a factor.'}</div>`;
+    texTo(out.querySelector('#gr'),`${poly(g.t)}=${mono(k,d)}(${poly(rest)})`)};
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.wp!==undefined){ei=+b.dataset.wp;pick=-1;return build()}
+    if(b.dataset.wg!==undefined){pick=+b.dataset.wg;build();const n=el.querySelector(`[data-wg="${pick}"]`);if(n)n.focus({preventScroll:true})}});
+  build();
+};
+
+/* F3: metode kotak */
+const BX=[[5,6],[-7,12],[2,-15],[-3,-10]];
+W.fbox=el=>{
+  let ei=0,p=1,q=1;
+  const draw=()=>{const [b,c]=BX[ei],s=p+q,m=p*q,okS=s===b,okM=m===c;
+    const term=(k)=>k===0?'0':k===1?'x':k===-1?'−x':(k<0?'−'+(-k):k)+'x';
+    el.querySelector('[data-b]').innerHTML=`<div class="fh"></div><div class="fh">x</div><div class="fh">${p<0?'−'+(-p):'+'+p}</div><div class="fh">x</div><div style="background:${FPINK}">x²</div><div style="background:${FBLUE}">${term(p)}</div><div class="fh">${q<0?'−'+(-q):'+'+q}</div><div style="background:${FBLUE}">${term(q)}</div><div class="fam">${m<0?'−'+(-m):m}</div>`;
+    el.querySelector('[data-lp]').textContent=p;el.querySelector('[data-lq]').textContent=q;
+    const rs=el.querySelector('[data-r=s]'),rm=el.querySelector('[data-r=m]');rs.textContent=s;rm.textContent=m;rs.style.color=okS?'#5be6d2':'#ff7497';rm.style.color=okM?'#5be6d2':'#ff7497';
+    const v=el.querySelector('.wv');
+    if(okS&&okM){v.className='wv ok';v.innerHTML=`<b>Match.</b> $${qpoly(1,b,c)}=(${xt(p)})(${xt(q)})$`;rich2(v)}
+    else{v.className='wv no';v.textContent=okM?'The product is right. Now the sum must match too: try another pair with the same product.':okS?'The sum is right, but the product is not.':'Start with the product: which pairs multiply to '+c+'?'}};
+  const build=()=>{const [b,c]=BX[ei];
+    el.innerHTML=head('Try it · fill the box','Make the sum and the product match')+chipRow(BX.map(z=>'x²'+(z[0]<0?'−':'+')+Math.abs(z[0])+'x'+(z[1]<0?'−':'+')+Math.abs(z[1])),ei,'data-wp')+`<div class="wf" id="bxf"></div>`
+      +two(`<div class="fbx" data-b aria-label="Box of the four pieces of the product"></div>`,
+        slider('p','p',-8,8,p)+slider('q','q',-8,8,q)+`<div class="wr"><div><small>p + q (need ${b})</small><b data-r="s"></b></div><div><small>p × q (need ${c})</small><b data-r="m"></b></div></div><div class="wv" aria-live="polite"></div>`);
+    texTo(el.querySelector('#bxf'),qpoly(1,b,c)+'=(x+p)(x+q)');draw()};
+  el.addEventListener('input',e=>{const s=e.target.dataset&&e.target.dataset.s;if(s==='p')p=+e.target.value;else if(s==='q')q=+e.target.value;else return;draw()});
+  el.addEventListener('click',e=>{const t=e.target.closest('button[data-wp]');if(t){ei=+t.dataset.wp;p=1;q=1;build()}});
+  build();
+};
+
+/* F4: tebak tanda. [b,c,p,q] */
+const SG=[[7,10,2,5],[-9,14,-2,-7],[3,-18,6,-3],[-4,-21,3,-7],[-11,24,-3,-8],[5,-14,7,-2]];
+const SGO=['Both positive','Both negative','Different, larger is positive','Different, larger is negative'];
+W.fsign=el=>{
+  let i=0,pick=-1;
+  const build=()=>{const [b,c,p,q]=SG[i],right=c>0?(b>0?0:1):(b>0?2:3);
+    el.innerHTML=head('Try it · read the signs',`Question ${i+1} of ${SG.length}`)+`<div class="wf" id="sgf"></div><div class="wc" role="group" aria-label="Signs of p and q">${SGO.map((t,k)=>`<button data-wg="${k}" class="${k===pick?'on':''}" aria-pressed="${k===pick}">${t}</button>`).join('')}</div><div id="so" aria-live="polite"></div><div class="wc" style="margin-top:12px"><button class="wbt p" data-nx="1">Next expression</button></div>`;
+    texTo(el.querySelector('#sgf'),qpoly(1,b,c));
+    const o=el.querySelector('#so');
+    if(pick<0){o.innerHTML='<div class="wv am">What signs will p and q have?</div>';return}
+    if(pick!==right){o.innerHTML=`<div class="wv no">Look at c first: it is <b>${c>0?'positive':'negative'}</b>, so the signs are <b>${c>0?'the same':'different'}</b>. Then look at b.</div>`;return}
+    o.innerHTML=`<div class="wv ok"><b>Right.</b> $p=${p}$ and $q=${q}$, so $${qpoly(1,b,c)}=(${xt(p)})(${xt(q)})$</div>`;rich2(o)};
+  el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.dataset.wg!==undefined){pick=+t.dataset.wg;build();const n=el.querySelector(`[data-wg="${pick}"]`);if(n)n.focus({preventScroll:true})}
+    else if(t.dataset.nx!==undefined){i=(i+1)%SG.length;pick=-1;build()}});
+  build();
+};
+
+/* F5: metode ac. [a,b,c, m,n, pilihan pasangan] ; hasil (g x + h)(k x + l) */
+const AC=[
+  {a:2,b:7,c:3,m:1,n:6,f:[[2,1],[1,3]],o:[[2,3],[1,6],[3,4]]},
+  {a:3,b:-10,c:8,m:-6,n:-4,f:[[1,-2],[3,-4]],o:[[-3,-8],[-6,-4],[-2,-12]]},
+  {a:6,b:7,c:2,m:3,n:4,f:[[2,1],[3,2]],o:[[2,6],[1,12],[3,4]]},
+  {a:4,b:4,c:-3,m:-2,n:6,f:[[2,-1],[2,3]],o:[[-2,6],[-3,4],[1,3]]},
+];
+W.fac=el=>{
+  let ei=0,pick=-1;
+  const build=()=>{const z=AC[ei],ac=z.a*z.c;
+    el.innerHTML=head('Try it · split the middle term','Choose the pair')+chipRow(AC.map(y=>(y.a+'x²'+(y.b<0?'−':'+')+Math.abs(y.b)+'x'+(y.c<0?'−':'+')+Math.abs(y.c))),ei,'data-wp')+`<div class="wf" id="acf"></div>`
+      +`<div class="wr"><div><small>product a × c</small><b>${ac}</b></div><div><small>sum b</small><b>${z.b}</b></div></div><div class="wc" style="margin-top:10px" role="group" aria-label="Pairs">${z.o.map((o,i)=>`<button data-wg="${i}" class="${i===pick?'on':''}" aria-pressed="${i===pick}">${o[0]} and ${o[1]}</button>`).join('')}</div><div id="ao" aria-live="polite"></div>`;
+    texTo(el.querySelector('#acf'),qpoly(z.a,z.b,z.c));
+    const o=el.querySelector('#ao');
+    if(pick<0){o.innerHTML='<div class="wv am">Which pair has that product and that sum?</div>';return}
+    const [m,n]=z.o[pick],okM=m*n===ac,okS=m+n===z.b;
+    if(!(okM&&okS)){o.innerHTML=`<div class="wv no">${m} × ${n} = <b>${m*n}</b> and ${m} + ${n} = <b>${m+n}</b>. We need product ${ac} and sum ${z.b}.</div>`;return}
+    const [[g,h],[k,l]]=z.f,sg=v=>v<0?'-'+(-v):'+'+v,
+      /* kelompok: k x (g x + h) + l (g x + h) */
+      L=[`${qpoly(z.a,z.b,z.c)}`,`=${z.a}x^2${sg(k*h)}x${sg(l*g)}x${sg(z.c)}`,`=${k===1?'x':k+'x'}(${lin(g,h)})${sg(l)}(${lin(g,h)})`,`=(${lin(g,h)})(${lin(k,l)})`];
+    o.innerHTML=`<ol class="lsteps" style="margin-top:12px">${['Start','Split the middle term','Group and take out factors','Take out the shared bracket'].map((t,i)=>`<li><span class="ln">${i+1}</span><span class="lt"><small class="fsm">${t}</small><span data-a="${i}"></span></span></li>`).join('')}</ol>`;
+    L.forEach((t,i)=>{o.querySelector(`[data-a="${i}"]`).textContent='$'+t+'$'});rich2(o)};
+  el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.dataset.wp!==undefined){ei=+t.dataset.wp;pick=-1;return build()}
+    if(t.dataset.wg!==undefined){pick=+t.dataset.wg;build();const n=el.querySelector(`[data-wg="${pick}"]`);if(n)n.focus({preventScroll:true})}});
+  build();
+};
+
+/* F6: selisih kuadrat, potong dan susun ulang */
+W.fdsq=el=>{
+  let a=7,b=3,moved=false;
+  const r=(x,y,w,h,f,extra)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="rgba(255,255,255,.45)" ${extra||''}/>`;
+  const tx=(x,y,s)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="12" fill="#d5d8f7" font-family="JetBrains Mono,monospace">${s}</text>`;
+  const draw=()=>{const u=Math.min(270/(a+b),180/a),d=a-b,oy=28;let s='';
+    if(!moved){const ox=(320-a*u)/2;s=r(ox,oy,a*u,d*u,FPINK)+r(ox,oy+d*u,d*u,b*u,FBLUE)+r(ox+d*u,oy+d*u,b*u,b*u,'none','stroke-dasharray="5 4" stroke="'+FAMB+'"')
+      +tx(ox+a*u/2,oy-9,'a = '+a)+tx(ox+d*u+b*u/2,oy+d*u+b*u/2+4,'b²')}
+    else{const ox=(320-(a+b)*u)/2;s=r(ox,oy,a*u,d*u,FPINK)+r(ox+a*u,oy,b*u,d*u,FBLUE)+tx(ox+(a+b)*u/2,oy-9,'a + b = '+(a+b))+tx(ox+(a+b)*u/2,oy+d*u+18,'height a − b = '+d)}
+    el.querySelector('svg').innerHTML=s;
+    el.querySelector('[data-la]').textContent=a;el.querySelector('[data-lb]').textContent=b;
+    el.querySelector('[data-mv]').textContent=moved?'Put the pieces back':'Rearrange the pieces';
+    el.querySelector('.wv').innerHTML=moved?`One rectangle: (a − b)(a + b) = ${d} × ${a+b} = <b>${d*(a+b)}</b>.`:`Big square minus small square: a² − b² = ${a*a} − ${b*b} = <b>${a*a-b*b}</b>.`;
+    texTo(el.querySelector('#dsf'),`${a}^2-${b}^2=(${a}-${b})(${a}+${b})`)};
+  el.innerHTML=head('Try it · cut and rearrange','Change a and b, then move the piece')+`<div class="wf" id="dsf"></div>`
+    +two(`<svg viewBox="0 0 320 230" role="img" aria-label="A square with a smaller square removed, which can be rearranged into a rectangle"></svg><div class="wlg"><span><i class="sw" style="background:${FPINK}"></i>top piece</span><span><i class="sw" style="background:${FBLUE}"></i>side piece</span><span><i class="sw" style="background:${FAMB}"></i>removed square</span></div>`,
+      slider('a','a',5,9,a)+slider('b','b',1,4,b)+`<div class="wc"><button class="wbt p" data-mv="1"></button></div><div class="wv" aria-live="polite"></div>`);
+  el.addEventListener('input',e=>{const s=e.target.dataset&&e.target.dataset.s;if(s==='a')a=+e.target.value;else if(s==='b')b=+e.target.value;else return;draw()});
+  el.addEventListener('click',e=>{if(e.target.closest('button[data-mv]')){moved=!moved;draw()}});
+  draw();
+};
+
+/* F7: latihan memfaktorkan. Jawaban harus berupa perkalian, setara, dan tidak bisa difaktorkan lagi. */
+const gcd2=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+function checkFactored(input,target){
+  const s=String(input).toLowerCase().replace(/\s+/g,'').replace(/−|–/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/×|·/g,'*');
+  const f=mmExpr.compile(s).f,g=mmExpr.compile(target).f;
+  if(![-2.5,-1,0.5,2,3,4.5].every(x=>Math.abs(f(x)-g(x))<1e-7*Math.max(1,Math.abs(g(x)))))return 'wrong';
+  let depth=0,groups=[],start=-1;
+  for(let i=0;i<s.length;i++){const ch=s[i];
+    if(ch==='('){if(!depth)start=i+1;depth++}
+    else if(ch===')'){depth--;if(!depth)groups.push(s.slice(start,i))}
+    else if(!depth&&(ch==='+'||(ch==='-'&&i>0&&s[i-1]!=='^')))return 'sum';
+  }
+  if(!groups.length)return 'sum';
+  for(const t of groups){const h=mmExpr.compile(t).f,c=h(0),a=(h(1)+h(-1))/2-c,b=(h(1)-h(-1))/2,cs=[a,b,c].map(v=>Math.round(v*1e6)/1e6);
+    if(cs.every(Number.isInteger)&&cs.reduce(gcd2,0)>1)return 'common';
+    if(cs[0]){const D=cs[1]*cs[1]-4*cs[0]*cs[2];if(D>=0&&Number.isInteger(Math.sqrt(D)))return 'more'}
+  }
+  return 'ok';
+}
+const FP=[
+  {q:'x^2+7x+12',e:'x^2+7x+12',a:'(x+3)(x+4)',hint:'Two numbers with product 12 and sum 7.',sol:['$3\\cdot 4=12$ and $3+4=7$.','So $x^2+7x+12=(x+3)(x+4)$.']},
+  {q:'x^2-2x-15',e:'x^2-2x-15',a:'(x-5)(x+3)',hint:'The product is negative, so the signs differ.',sol:['We need product $-15$ and sum $-2$.','The pair is $-5$ and $3$.']},
+  {q:'3x^2+12x',e:'3x^2+12x',a:'3x(x+4)',hint:'Start with the common factor.',sol:['Both terms share $3x$.','$3x^2+12x=3x(x+4)$.']},
+  {q:'2x^2-18',e:'2x^2-18',a:'2(x-3)(x+3)',hint:'Take out the common factor, then look at what is left.',sol:['$2x^2-18=2(x^2-9)$.','$x^2-9$ is a difference of squares.']},
+  {q:'x^2-10x+25',e:'x^2-10x+25',a:'(x-5)^2',hint:'Is it a perfect square?',sol:['$x^2$ and $25$ are squares, and $2\\cdot x\\cdot 5=10x$.','The middle sign is minus.']},
+  {q:'6x^2+7x+2',e:'6x^2+7x+2',a:'(2x+1)(3x+2)',hint:'Use the ac method with product 12 and sum 7.',sol:['The pair is $3$ and $4$: $6x^2+3x+4x+2$.','Group: $3x(2x+1)+2(2x+1)$.']},
+];
+const FPMSG={wrong:'<b>Not yet.</b> Expand your answer: it does not give the same expression.',sum:'That has the same value, but it is still a sum. Write it as a <b>product</b>, using brackets.',common:'<b>Almost.</b> A bracket still has a common number factor. Take it out too.',more:'<b>Almost.</b> One bracket can still be factored.',ok:'<b>Correct.</b> Factored completely.',bad:'Type it like <b>(x+1)(x+2)</b>. Use ^ for a power.'};
+W.fpractice=el=>{
+  const st=FP.map(()=>({val:'',res:null,hint:false,sol:false}));
+  const draw=()=>{
+    el.innerHTML=head('Your turn','Factor each expression completely')+`<div class="fpg">${FP.map((p,i)=>`<div class="wp"><div class="pk">Problem ${i+1}</div><div class="pq" data-q="${i}"></div>
+      <div class="wi"><label>= <input data-in="${i}" value="${E(st[i].val)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Factored form for problem ${i+1}"></label><button class="wbt p" data-ck="${i}">Check</button></div>
+      <div class="wc"><button class="wbt" data-hn="${i}">${st[i].hint?'Hide hint':'Hint'}</button><button class="wbt" data-sl="${i}">${st[i].sol?'Hide solution':'Show solution'}</button></div>
+      <div aria-live="polite">${st[i].res?`<div class="wv ${st[i].res==='ok'?'ok':st[i].res==='wrong'?'no':'am'}">${FPMSG[st[i].res]}</div>`:''}</div>
+      ${st[i].hint?`<div class="wv am">${inl(p.hint)}</div>`:''}
+      ${st[i].sol?`<ol class="lsteps" style="margin-top:10px">${p.sol.map((x,k)=>`<li><span class="ln">${k+1}</span><span class="lt">${inl(x)}</span></li>`).join('')}</ol><div class="lans"><span>Answer</span><div data-at="${i}"></div></div>`:''}</div>`).join('')}</div>`;
+    FP.forEach((p,i)=>{el.querySelector(`[data-q="${i}"]`).textContent='$$'+p.q+'$$';const a=el.querySelector(`[data-at="${i}"]`);if(a)a.textContent='$$'+p.a+'$$'});rich2(el)};
+  const check=i=>{const v=st[i].val;try{st[i].res=checkFactored(v,FP[i].e)}catch(e){st[i].res='bad'}draw()};
+  el.addEventListener('input',e=>{const d=e.target.dataset;if(d&&d.in!==undefined)st[+d.in].val=e.target.value});
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.ck!==undefined)return check(+d.ck);
+    if(d.hn!==undefined){st[+d.hn].hint=!st[+d.hn].hint;return draw()}
+    if(d.sl!==undefined){st[+d.sl].sol=!st[+d.sl].sol;return draw()}});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.in!==undefined)check(+e.target.dataset.in)});
+  draw();
 };
 
 /* ---------- halaman bacaan ---------- */
