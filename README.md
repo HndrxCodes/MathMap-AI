@@ -149,7 +149,19 @@ flowchart LR
 
 **What is in the banks.** 430 diagnostic questions, 227 topic questions, 157 SAT and 100 SNBT practice questions.
 
-**Keeping it affordable.** AI requests have per-student, per-IP and global limits, and common first questions to the Tutor are cached.
+### Fair use limits
+
+MathMap is free to try, and every AI reply costs real money. Limits keep it available for everyone. They apply to the AI features (Tutor, Navigator and AI-written lessons). **Tests, scoring, practice and the full lessons do not use your AI quota.**
+
+| Limit | How it works |
+|---|---|
+| 5-hour window | Starts with your first AI message and resets 5 hours later. Tutor and Navigator each have their own |
+| Daily | A second cap per helper, reset at 00:00 UTC (07:00 WIB) |
+| Guests | 60% of the signed-in allowance by default |
+| Burst and network | 8 requests per minute per student, 150 per hour per IP address |
+| Whole app | A daily and monthly spending ceiling, with part of the daily amount reserved for signed-in users |
+
+The app shows a usage meter, and a rejected message does not count against your quota. Common first questions to the Tutor are cached. All values can be changed with `RL_*` environment variables (see `app/ratelimit.py`).
 
 ### Run it yourself
 
