@@ -1,214 +1,213 @@
-# MathMap AI
+<div align="center">
 
-**Find the root cause behind a student's math mistakes, not just whether an answer is right or wrong.**
+<img src="docs/img/logo.png" alt="MathMap, Diagnose and AI" width="260">
 
-Built for the **Nebius x NVIDIA Global AI Hackathon** (track: Best Apps and Agents). Everything runs on **Nebius Token Factory**, with **NVIDIA Nemotron** powering the planning agent and verifying every generated questionapp
+### Stop practicing what you already know. Find where the trouble really starts.
 
-- **Live Demo:**
-https://mathmap-ai.onrender.com
-- **Video Demo:**
-https://youtu.be/s2OKHyAU2FI?si=X29NlwPf-ZWgyt2U
-- **​Explore the Landing Page:**
-https://mathmap-ai-tau.vercel.app
-- **License:** MIT
+MathMap traces every math mistake back to its **root cause**, then helps you repair it, one skill at a time.
+
+**[Open the app](https://app.mathmap-ai.web.id)** · **[Visit the landing page](https://mathmap-ai.web.id)** · [MIT License](LICENSE)
+
+</div>
 
 ---
 
-## The idea
+## The problem is rarely where it shows up
 
-A wrong answer tells a student very little. MathMap traces it back to a *specific misconception* and then to the *prerequisite skill* it comes from. A mistake in Limits can turn out to be a Factoring problem, which can turn out to be an Integer Operations problem.
+A student gets a Limits question wrong. So they practice more limits. They get those wrong too, and slowly decide that they are "just not a math person".
 
-**Principle: the deterministic core is the source of truth.** The question bank, scoring and prerequisite graph decide what is correct, what is mastered and where a mistake comes from. LLMs only provide language: lessons, explanations and planning text. A model never decides right or wrong.
+But look closer. The limit needed an expression to be factored first. Factoring needed a confident hand with algebra. And the algebra slipped on a minus sign that was never really understood, back in integer operations.
 
-**Non-goals:** MathMap is not a general chatbot and not a free-form homework solver.
+Mathematics is a tower. Each floor stands on the one below, and a crack near the ground shows up as a collapse near the top. A score of 60 cannot tell a student where that crack is. A longer set of the same questions cannot tell them either.
 
----
+**MathMap was built to answer one question: where does your difficulty actually start?**
 
-## How it works
+```mermaid
+flowchart LR
+    INT[Integer Operations] --> FRAC[Fractions and Decimals]
+    INT --> ALG[Basic Algebra]
+    FRAC --> ALG
+    ALG --> FACT[Factoring]
+    ALG --> COORD[Coordinate Geometry]
+    ALG --> FUNC[Functions]
+    COORD --> FUNC
+    FACT --> LIM[Limits]
+    FUNC --> LIM
+```
 
-1. **Diagnose.** A 10-question scan (*Find my root cause*) covers four foundations, or a 15-question focused test covers two main topics (Limits & Algebra). Each question has five options. Every wrong option is the result of one specific mistake and carries a misconception code and a short reason. The server shuffles option order per session and never sends the answer key or misconception codes to the browser during a test.
-2. **Score.** Mastery per concept is `(correct + 1) / (total + 2)` (rule of succession), so two or three questions never overstate the evidence. `strong` is 0.70 or higher, `developing` is 0.45 or higher, and below that is `needs work`. "I don't know" counts as incorrect and carries no misconception.
-3. **Map.** Mistakes are linked to root concepts on the prerequisite graph, and the result shows a learning path with a *Start here* marker. The path is Integer Operations → Basic Algebra → Factoring → (Quadratic Equations) and Basic Algebra → Functions; Limits need Factoring and Functions.
-4. **Learn.** Tap any topic on the path for a short lesson. Open any wrong answer and tap *Ask the tutor about this* for an explanation of the student's specific mistake.
-5. **Practice and re-measure.** *Practice* serves five unseen questions weighted toward the student's own misconceptions, then shows the mastery change (for example *Needs work → Developing*). *History* keeps every test and practice session.
-6. **Plan.** *Navigator* (below) turns the student's data and daily study plan into a concrete next step.
+<sub>A part of the prerequisite graph. The full map covers 15 topics.</sub>
 
-Other features: a study plan (minutes per day, number of days, a "Day N" flame), a lightweight profile (nickname only, no password), exam-prep modes for SAT, SNBT and school tests (no official exam questions are used; the app states what it covers and what it doesn't), and LaTeX rendering with KaTeX.
+## How MathMap helps
 
----
+### 1. A short check that adapts to you
 
-### Two ways to practice
+Choose **Find my root cause**. The questions are not a fixed list. Answer well and MathMap moves up to skills that build on what you just showed. Struggle, and it steps down to the prerequisites to look for the source. It stops when it has seen enough, after at most 24 questions.
 
-- **Master a topic** goes deep on **one** topic. The test traces your mistakes back through the topic's prerequisites, and the result shows a path to that topic. Use it when you know what you need to learn.
-- **Prepare for a test** mixes **several** topics, split evenly across the ones you keep selected. For **SAT** and **SNBT**, you choose the parts (SNBT: Pengetahuan Kuantitatif and/or Penalaran Matematika; SAT: the four content areas), the number of questions (up to 30) and the difficulty (mixed or any of easy, medium, hard); each question shows a green, blue or red difficulty flag and a timer. For a **school exam**, you choose the topics yourself. While you practice, an exam timer runs, and the result adds an **Exam pace** card that compares your seconds per question with the real test's format. Questions are original MathMap questions, not official exam items, and the topic mapping is our own approximation, not an official syllabus.
+There is also an honest way out: **I don't know**. Guessing hides the very gap you came to find.
 
----
+### 2. Wrong answers that mean something
 
-## Navigator: the planning agent
+Each wrong option is tied to a specific mistake, such as adding numerators and denominators separately, or losing a minus sign in front of a bracket. MathMap keeps a catalogue of **121 such patterns**, each linked to the skill it comes from. So the result does not just say "incorrect". It says what probably happened, and where it began.
 
-Navigator is a single tool-calling agent, orchestrated by **NVIDIA Nemotron 3 Super** on Nebius Token Factory. It answers questions like *"I only have 10 minutes today, where do I start?"* or *"Am I ready for Limits?"*
+### 3. A map, not a mark
 
-The model decides which tools to call, up to four rounds per message:
+<p align="center">
+  <img src="docs/img/d-result.webp" alt="Desktop diagnostic result with score, learning path and a Start here marker" width="100%">
+</p>
+
+You see which skills are strong, which need work, which were not tested, and one clear **Start here**. Nobody has to study everything again. They only need the right next step.
+
+### 4. Lessons you can touch
+
+Reading a rule is one thing. Moving a slider and watching the rule stay true is another. **Basic Algebra, Factoring, Quadratic Equations and Limits** have full lessons with interactive tools such as balance scales, area models and live graphs, plus worked examples, common mistakes and practice. The other topics have short lessons to get you moving.
+
+<p align="center">
+  <img src="docs/img/d-lesson.webp" alt="Desktop lesson with contents rail and an interactive widget" width="100%">
+</p>
+
+### 5. Practice that aims at your own mistakes
+
+Practice sets lean toward the patterns you actually fell for and prefer questions you have not seen. When you finish, you see whether your level moved. History keeps the record, so progress stops being a feeling and becomes something you can look at.
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="docs/img/m-menu.webp" alt="Main menu on a phone" width="260"><br><sub>Pick what brings you here</sub></td>
+    <td width="33%" align="center"><img src="docs/img/m-question.webp" alt="Adaptive question on a phone" width="260"><br><sub>One question at a time</sub></td>
+    <td width="33%" align="center"><img src="docs/img/m-result.webp" alt="Diagnostic result on a phone" width="260"><br><sub>See where to begin</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/img/m-lesson.webp" alt="Factoring area model on a phone" width="260"><br><sub>Learn by moving things</sub></td>
+    <td align="center"><img src="docs/img/m-exam.webp" alt="SNBT practice setup on a phone" width="260"><br><sub>Prepare for a test</sub></td>
+    <td align="center"><img src="docs/img/m-navigator.webp" alt="Navigator chat on a phone" width="260"><br><sub>Ask what to do next</sub></td>
+  </tr>
+</table>
+
+## Two AI helpers, with clear jobs
+
+A diagnosis tells you where you are. Students still ask two very human questions: *"Why was I wrong?"* and *"What should I do now?"* MathMap answers each with its own helper.
+
+### Tutor: "Why was I wrong?"
+
+Open any question in your review and ask. The Tutor already knows the question, the option you chose, the mistake behind it and the worked solution. It explains **your** slip, not a generic textbook paragraph. Ask for a hint and it aims to give a hint, not the answer. It replies in English or Indonesian.
+
+### Navigator: "What should I do now?"
+
+*"I only have 10 minutes today."* *"Am I ready for Limits?"* Navigator is an AI agent that looks at your real data before it speaks. It decides which tools to use, builds a time-boxed plan and puts a button in front of you to start.
 
 | Tool | What it does |
 |---|---|
-| `get_progress` | Mastery per topic, recurring mistakes, study-plan minutes |
-| `check_readiness` | Weak, developing and unchecked prerequisites for a target topic |
-| `build_session_plan` | A time-boxed plan for today |
-| `get_history` | Recent completed tests and practice sessions |
-| `get_lesson` | Fetches a lesson and shows an *Open lesson* button |
-| `propose_practice` | Shows a *Start practice* button |
+| `get_progress` | Reads your level per topic, recurring mistakes and daily study time |
+| `check_readiness` | Lists weak or unchecked prerequisites for a target topic |
+| `build_session_plan` | Fits a plan into the minutes you have today |
+| `get_history` | Looks at recent tests and practice |
+| `get_lesson` | Offers an **Open lesson** button |
+| `propose_practice` | Offers a **Start practice** button |
 
-- **Time comes from the student's plan.** Navigator reads the study-plan minutes (the flame in the header). If the student states a time in the message, that overrides the plan.
-- **The tools are read-only.** Facts come from the deterministic core, and the agent can only *propose* actions as buttons that the student taps. The agent changes no data.
-- **Transparent by design.** The UI shows which tools were actually called and which model answered ("NVIDIA Nemotron · Nebius Token Factory").
-- **Persistent memory.** Navigator chats are stored server-side (up to three per student) next to mastery, history and profile.
-- **Guardrails.** Navigator does not solve problems or explain a specific question. It points the student to the lesson or the per-question tutor.
+The agent suggests and **you decide**. Its tools never change your results, and its actions are buttons that you tap.
 
-If the primary model fails, Navigator falls back to the secondary model and logs it.
+> [!IMPORTANT]
+> **AI explains. It does not grade.** Question banks, answer keys, scoring and the prerequisite graph are fixed data and code. During a test, no language model decides whether your answer is right.
 
----
+## Preparing for SAT or SNBT
 
-## How we use Nebius Token Factory and NVIDIA Nemotron
+Choose **Prepare for a test**, pick the parts, the number of questions and the difficulty, then practice against a timer. SAT covers Algebra, Advanced Math, Problem-Solving and Data Analysis, and Geometry and Trigonometry. SNBT covers Quantitative Knowledge (PK) and Mathematical Reasoning (PM), with questions in Indonesian. For a school exam, you choose your own topics.
 
-All LLM calls go to Nebius Token Factory (OpenAI-compatible API).
+> [!WARNING]
+> **These are not official questions.** MathMap's SAT and SNBT questions are original, written in the style of the real tests. They will not match the real exams exactly, and difficulty levels and ability estimates are not yet calibrated with real student data. Use MathMap to find and repair weak foundations, then confirm with official practice materials.
 
-| Model | Role |
+> [!NOTE]
+> **Not covered yet:** SAT student-produced responses (grid-in), and SNBT complex multiple choice and short answers.
+
+## Made for real study habits
+
+- **Start without an account.** Use it as a guest. Sign in with Google only if you want your progress on every device.
+- **Leave and come back.** A refresh does not throw away your place in a test or a lesson.
+- **Phone first, desktop ready.** The desktop layout uses the extra space with a side rail and two-pane screens.
+- **Small daily steps.** Set the minutes you really have, and plan around them.
+
+## Under the hood
+
+```mermaid
+flowchart LR
+    B[Browser: vanilla JS and KaTeX] --> A[FastAPI]
+    A --> C[Question banks, scoring and prerequisite graph]
+    A --> D[(PostgreSQL or SQLite)]
+    A --> G[Rate and budget limits]
+    G --> M[Nebius Token Factory: Tutor and Navigator]
+```
+
+| Layer | Choice |
 |---|---|
-| `nvidia/nemotron-3-super-120b-a12b` (**NVIDIA**) | **Navigator** agent (tool calling). **Blind verification** of every generated question (it solves the question without seeing the key and must agree, with exactly one correct option). Fallback model for the tutor. Orchestrator of the earlier experimental agent. |
-| `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B` (**NVIDIA**) | Misconception classifier tool of the earlier experimental agent |
-| `deepseek-ai/DeepSeek-V4-Pro` | Lessons, the per-question tutor, and question generation |
+| Frontend | Plain HTML, CSS and JavaScript in `public/`, no build step, KaTeX for math |
+| Backend | FastAPI in `app/` |
+| Data | PostgreSQL (Neon) in production, SQLite for local development |
+| Accounts | Guest sessions in HttpOnly cookies, optional Google sign-in, ownership checks on student data |
+| Models | NVIDIA Nemotron 3 Super through Nebius Token Factory, with a Qwen fallback |
+| Hosting | Vercel |
 
-We chose DeepSeek for the per-question tutor after comparing it with Nemotron on the same questions; its diagnosis of the student's mistake was more accurate. Nemotron stays where tool-calling and verification matter most.
+**How a level is decided.** Mastery is `(correct + 1) / (total + 2)`, so two or three answers never claim more than they show. `0.70` or higher is **Strong**, `0.45` or higher is **Developing**, and below that is **Needs work**.
 
-**Question pipeline.** DeepSeek generates questions as JSON, and structural validation then checks the number of distractors, duplicate options, valid misconception codes and balanced LaTeX. Nemotron blind-verifies each question, and failures are dropped and regenerated. In manual review, every question flagged by the verifier turned out to be genuinely broken.
+**What is in the banks.** 430 diagnostic questions, 227 topic questions, 157 SAT and 100 SNBT practice questions.
 
----
+**Keeping it affordable.** AI requests have per-student, per-IP and global limits, and common first questions to the Tutor are cached.
 
-## Track fit
-
-We submit under **Best Apps and Agents**: a practical app students can use daily, with a Nemotron-powered agent on Nebius Token Factory.
-
-To be clear about what MathMap is *not*: it is not an always-on, locally run personal assistant, and we did **not** use NVIDIA NemoClaw, OpenShell, Hermes Agent or Nebius Serverless. Those tools fit a local agent that runs continuously. MathMap is a web app with per-browser profiles, so we chose not to bolt them on. What it does share with a personal-AI design:
-
-- **Persistent memory:** mastery, attempt history, profile and Navigator chats in SQLite.
-- **Reusable skills and tools:** the six Navigator tools above.
-- **User control:** the agent proposes, the student decides.
-
----
-
-## Try it
-
-1. Open the live demo. There is no login. You can skip the nickname prompt.
-2. Choose **Find my root cause**. It takes about 10 questions.
-3. Read the result: the donut, the learning path, and the mistakes with their root concepts.
-4. Tap *Start here* for a lesson, then **Practice** for five targeted questions.
-5. Tap the **Navigator** button (bottom right) and ask: *"I only have 10 minutes today."*
-
-For a quick check of the Limits topic, pick **Master a topic → Limits**.
-
----
-
-## Live demo and hosting notes
-
-The demo is hosted on a free tier (Render). Please expect the following:
-
-- **The first load can take 30–50 seconds.** Free instances sleep after about 15 minutes without traffic. If the page looks slow or empty, wait a minute and reload.
-- **Progress may reset when the server restarts.** The free tier has no persistent disk, so the SQLite database (progress, history, Navigator chats) is recreated on restart or redeploy. Question banks and lessons are files in this repository and are unaffected.
-- **Privacy.** There are no accounts and no emails. A random ID is stored in your browser, plus an optional nickname. *Reset my data* in the profile menu deletes everything tied to that ID.
-- **Fair use.** Every endpoint that calls an LLM (tutor, lessons, Navigator) is rate-limited per student, per IP and for the whole app. See [Rate limit](#rate-limit) below.
-
----
-
-## Rate limit
-
-Limits are counted in points: a tutor question or lesson costs 1, a Navigator message costs 3 (it can call the model several times). Each limit can be changed with an environment variable, with no code change.
-
-| Variable | Default | Meaning |
-|---|---|---|
-| `RL_STUDENT_PER_HOUR` | 20 | Points per student per hour (main quota) |
-| `RL_STUDENT_PER_DAY` | 60 | Points per student per day |
-| `RL_IP_PER_HOUR` | 150 | Points per IP per hour (a loose fence, because a school Wi-Fi shares one IP) |
-| `RL_GLOBAL_PER_DAY` | 3000 | Points for the whole app per day (emergency brake on cost) |
-| `TRUSTED_PROXY_HOPS` | 1 | How many trusted proxies sit in front of the app |
-
-Student and IP limits are checked before the global one, so one person cannot use up the global budget for everyone. When a limit is hit, the app answers with a normal message (`error: "rate_limited"`) and a `Retry-After` header. Counters live in memory and reset when the server restarts.
-
-**Checking `TRUSTED_PROXY_HOPS` after a deploy.** Set `DEBUG_WHOAMI=1`, then open `/api/_whoami`. `ip_used` must be your real public IP. If it shows a proxy address instead, raise `TRUSTED_PROXY_HOPS` by one and try again. Remove `DEBUG_WHOAMI` afterwards.
-
-Tests: `pip install pytest httpx` then `python -m pytest tests -q`.
-
----
-
-## Run it locally
+### Run it yourself
 
 ```bash
-git clone https://github.com/HndrxCodes/MathMap-AI
-cd MathMap-AI
 pip install -r requirements.txt
-export NEBIUS_API_KEY=your_key_here      # Windows: set NEBIUS_API_KEY=your_key_here
-python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+python -m uvicorn app.main:app --port 8000
 ```
 
-Open http://localhost:8000. Python 3.11 is recommended. The question banks and lessons ship in the repo, and the SQLite database (`mathmap.db`) is created automatically on first run. The API key stays on the server and is never sent to the browser.
+| Variable | Needed for |
+|---|---|
+| `NEBIUS_API_KEY` | Tutor and Navigator |
+| `DATABASE_URL` | PostgreSQL. Leave empty to use SQLite |
+| `SESSION_SECRET` | Required when using PostgreSQL |
+| `GOOGLE_CLIENT_ID` | Google sign-in |
 
-On Replit: add `NEBIUS_API_KEY` in Secrets and run `python3.11 -m uvicorn app.main:app --host 0.0.0.0 --port 8000`. A health check is available at `/health`.
+Tests run with `python -m pytest tests -q` (install `pytest` first). The full deployment guide is in [`DEPLOY.md`](DEPLOY.md) (Indonesian).
+
+## Honest limits
+
+MathMap is a young product, and a diagnosis from a few questions is a starting point, not a verdict.
+
+- Full interactive lessons exist for 4 of the 15 topics so far.
+- A wrong option points to a likely mistake. It cannot read what you were thinking.
+- Difficulty levels are estimates until enough real students have answered.
+- AI explanations can contain errors. Use **Report a problem** when something looks wrong.
+
+## What's New on MathMap
+
+Everything below was developed on the `further-improvement` branch.
+
+| Area | What's new |
+|---|---|
+| **Diagnosis** | Adaptive root cause check that follows the prerequisite graph |
+| | New question bank for all 15 topics, with a catalogue of mistake patterns |
+| | **Master a topic** with its own questions, saved progress and 10-question practice |
+| **Exam prep** | SAT practice with figures, checked against the official skill list |
+| | SNBT practice (PK and PM) in Indonesian, replacing CSCA |
+| | Choice of question count and difficulty, timer, ability estimate, result chart |
+| | Sessions survive a refresh and can be resumed from History |
+| **Lessons** | Short lessons for all 15 topics |
+| | Full interactive lessons: Basic Algebra, Factoring, Quadratic Equations, Limits |
+| | Resume where you stopped, and take a topic test straight from a lesson |
+| **AI** | Tutor redesign with saved chats and follow-up questions |
+| | Navigator redesign with chat history, pinned chats and action buttons |
+| | One main model with retry and fallback, cached answers, shorter context |
+| | **Report** for questions, lessons and AI answers |
+| **Accounts and data** | Guest sessions and Google sign-in that keeps guest progress |
+| | PostgreSQL database, deletable History, Terms and Privacy pages |
+| | Ownership checks, rate limits and a spending budget |
+| **Design** | New dark interface and consistent math typesetting |
+| | Desktop layout with side rail, two-pane screens and collapsible question list |
+| | Smoother, calmer motion and fewer page flickers |
+| | Network notices, and a refresh keeps the current page |
 
 ---
 
-## Project structure
+<div align="center">
 
-```
-app/
-  main.py           FastAPI app, routers, session middleware
-  baseline.py       Tests, results, practice, history, profile, lessons, tutor
-  navigator.py      Navigator agent: six tools and the tool-calling loop
-  navchats.py       Server-side storage for Navigator chats (max 3 per student)
-  clients.py        Nebius client and model constants
-  database.py       SQLite schema
-  question_bank_v2.json   Baseline bank (about 12 questions per concept, 6 concepts)
-  topic_bank_v2.json      Dedicated topic bank (Limits and Basic Algebra: 15 questions)
-  baseline_bank_v3.json   Added bank: 430 questions, all 15 concepts (Integers through Limits), every wrong option tagged with a misconception code and a reason, easy/medium/hard with IRT priors
-  sat_bank_v1.json        SAT Math bank: 157 original questions in English, 4 options, each mapped to an official College Board skill element (see docs/SAT_reference.md), easy/medium/hard, IRT priors, 19 vector (SVG) figures
-  snbt_bank_v1.json       SNBT bank: 100 original questions in Indonesian (50 Pengetahuan Kuantitatif, 50 Penalaran Matematika), 5 options, each mapped to an official 2026 syllabus indicator, 18 SVG figures
-  examprep.py             Exam practice API (/api/exam-bank): choose question count (max 30) and difficulty mix, per-question timer, IRT ability estimate (provisional)
-  taxonomy_v3.json        15-concept prerequisite graph, misconception taxonomy, "I don't know" policy
-  misconceptions_v2.json  Misconception codes, labels and root concepts
-  concepts_v2.json        Display names and plain-language descriptions
-  lessons_v1.json         Pre-generated lessons
-  agent.py, tools.py      Earlier experimental agent (not used by the current UI)
-public/             Vanilla JS front end (index.html, app.css, app.js ... app5.js)
-generate_bank_v2.py, generate_topic_bank.py, review_v2.py   Question tooling
-```
+**Built Entirely on Mobile Phone**
 
-**Regenerating questions** (needs `NEBIUS_API_KEY`): `python generate_topic_bank.py Limit` generates a topic bank with blind verification, and `python review_v2.py topic limit` helps review it before it is committed.
-
----
-
-## Known limitations
-
-- **Limits** and **Basic Algebra** have dedicated topic banks. Practice for every concept draws on the baseline bank plus the v3 bank (20+ questions per concept, added on top of the older ones), so repeats are much rarer. Dedicated banks also receive the v3 questions of their concept.
-- A small number of misconception explanations (22 answer options) were cleaned up after generation and now show a generic description of the mistake type instead of the exact worked slip. All other explanations are specific to the question.
-- A new test overwrites the stored mastery score for the concepts it covers, while Practice accumulates across all attempts. Older results keep showing the snapshot from when that test was taken.
-- Lessons are LLM-generated. The Limits lesson was reviewed by hand; the others have not been reviewed yet.
-- Navigator is English-only, read-only and limited to six tools.
-- Progress is tied to the browser (no accounts). Clearing browser data starts a fresh profile.
-- The repository also contains an earlier experimental tool-calling agent (`/api/agent/chat`, Indonesian prompt) and a SymPy-based free-text answer checker. The current UI does not use them.
-
-Built entirely from an Android phone.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
-
-<!-- END README -->
-
-
-## Accounts, database and deployment (branch `further-improvement`)
-
-- **Database**: `DATABASE_URL` set -> PostgreSQL (Neon); empty -> a local SQLite file (`MATHMAP_DB`, default `mathmap.db`). See `app/db.py`.
-- **Identity**: everyone gets a guest session (HttpOnly cookie); signing in with Google moves the guest progress to the account. Every endpoint that takes a `student_id` checks it against the cookie. See `app/auth.py`.
-- **Rate limit**: counters live in the database; guests get `RL_GUEST_FACTOR` (default 0.5) of the per-student quota.
-- **Environment variables**: `NEBIUS_API_KEY`, `DATABASE_URL`, `SESSION_SECRET` (required with Postgres), `GOOGLE_CLIENT_ID`, `RL_*`, `TRUSTED_PROXY_HOPS`.
-- **Deploy**: step-by-step guide for Vercel + Neon + Google in [`DEPLOY.md`](DEPLOY.md) (Indonesian).
-- **Tests**: `python -m pytest tests -q` (SQLite) and `DATABASE_URL=postgresql://... SESSION_SECRET=x python -m pytest tests -q` (Postgres).
+</div>

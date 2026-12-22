@@ -54,9 +54,11 @@ body:has(.rdpage) #nvfab{display:none}
 .rdw svg:not(.katex *){display:block;width:100%;height:auto;touch-action:pan-y;border-radius:12px;background:#07070d}
 .rdw .wf{margin:2px 0 10px;color:#f3f3fc;font-size:1.02rem;overflow-x:auto;overflow-y:hidden}
 .wc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.wc button,.wbt{font:600 13px var(--fh,'Plus Jakarta Sans',system-ui,sans-serif);color:#d5d8f7;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 14px;cursor:pointer;transition:transform .12s,background .2s,border-color .2s}
+.wc button,.wbt{font:600 13px var(--fh,'Plus Jakarta Sans',system-ui,sans-serif);color:#d5d8f7;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 16px;cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);transition:transform .12s,background .25s,border-color .25s,box-shadow .25s,color .25s}
 .wc button:active,.wbt:active{transform:scale(.96)}
-.wc button.on{color:#fff;border-color:rgba(255,255,255,.5);background:linear-gradient(135deg,rgba(61,107,255,.55),rgba(139,92,246,.5) 55%,rgba(209,75,255,.5))}
+@media(hover:hover){.wc button:not(.on):hover,.wbt:not(.p):hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}}
+/* sama dengan chip di landing page: pink, biru, cyan dengan cahaya ungu */
+.wc button.on{color:#fff;border-color:rgba(255,255,255,.5);background:linear-gradient(135deg,rgba(236,72,255,.55),rgba(99,102,255,.5) 55%,rgba(34,211,238,.45));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 26px rgba(168,85,247,.45)}
 .wbt.p{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--bl),var(--mg))}
 .wbt:disabled{opacity:.4;cursor:default}
 .wr{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
@@ -915,7 +917,7 @@ function block(b){
   return '';
 }
 
-const TESTI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-left:2px"><path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg>';
+const TESTI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg>';
 const FLAGI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>';
 async function topicTest(btn){
   if(!RD)return;const c=RD.concept;if(btn)btn.disabled=true;saveY();

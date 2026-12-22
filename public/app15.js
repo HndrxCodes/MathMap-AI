@@ -37,23 +37,31 @@ function panelHTML(c){
     :'<h2>Which areas?</h2><p class="mut">All four areas are selected. Tap to remove any you do not need.</p>'+c.domains.map(d=>`<button class="card pick ${X.dom.includes(d.domain)?'on':''}" data-xd="${esc(d.domain)}"><b>${esc(d.domain)}</b><div class="mut">${d.count} questions</div></button>`).join('');
   const all=X.lv.length===3;
   const chips=`<button class="xchip ${all?'on':''}" data-xl="mix">Mixed</button>`+['easy','medium','hard'].map(l=>`<button class="xchip ${!all&&X.lv.includes(l)||all&&false?'on':''}" style="color:${FL[l]}" data-xl="${l}"><span class="xdot" style="background:${FL[l]}"></span>${LBL[l]}</button>`).join('');
-  return parts+`<h2>How many questions?</h2><div class="row"><b id="xnv">${X.n}</b><span class="mut" id="xinfo"></span></div><input class="xr" id="xn" type="range" min="1" max="${mx}" value="${X.n}">
+  return parts+`<h2>How many questions?</h2><div class="row"><b id="xnv">${X.n}</b><span class="mut" id="xinfo"></span></div><input class="wsl xr" id="xn" type="range" min="1" max="${mx}" value="${X.n}">
   <h2>Difficulty</h2><div class="xchips">${chips}</div>
   <h2>Order</h2><div class="xchips"><button class="xchip ${X.order==='mixed'?'on':''}" data-xo="mixed">Mixed</button><button class="xchip ${X.order==='easy_first'?'on':''}" data-xo="easy_first">Easy first</button></div>`;
 }
 function info(c){const el=document.getElementById('xinfo');if(!el)return;
   const sec=S.exam==='snbt'?(X.sub.length===1&&X.sub[0]==='PK'?60:X.sub.length===1?90:75):90;
   el.textContent='about '+Math.round(X.n*sec/60)+' min'}
-async function mountPanel(){
-  if(!isBank())return;
-  const c=await cfg(S.exam);if(!X||X.exam!==S.exam)X=fresh(c);
+/* Sinkron: pengaturan sudah ada di CFG, jadi halaman tidak sempat tampil dengan daftar topik lama (kedipan). */
+function mountPanel(){
+  const c=CFG[S.exam];if(!isBank()||!c)return;if(!X||X.exam!==S.exam)X=fresh(c);
   const h=[...app.querySelectorAll('h2')].find(e=>/topics/i.test(e.textContent));if(!h)return;
   let n=h.nextSibling;while(n&&n.tagName!=='DIV'){const nx=n.nextSibling;n.remove();n=nx}
   const box=document.createElement('div');box.id='expanel';box.innerHTML=panelHTML(c);h.replaceWith(box);info(c);
   app.querySelectorAll('.tsearch,#tg,.tempty').forEach(e=>e.remove());   // daftar topik lama sudah digantikan panel di atas
 }
 const _g=window.goalScreen;
-window.goalScreen=function(){const r=_g.apply(this,arguments);if(isBank())mountPanel();else X=null;return r};
+let WAIT='';
+window.goalScreen=function(){
+  if(S.goal==='test_prep'&&!S.exam)BANK.forEach(e=>cfg(e).catch(()=>{}));   // ambil lebih awal, sebelum kartu SAT/SNBT diketuk
+  if(isBank()&&!CFG[S.exam]){                                              // belum ada: tunggu dulu, lalu gambar sekali saja
+    const e=S.exam,a=arguments,self=this;if(WAIT===e)return;WAIT=e;
+    cfg(e).catch(()=>null).then(()=>{WAIT='';if(isBank()&&S.exam===e){_g.apply(self,a);mountPanel()}});
+    return;
+  }
+  const r=_g.apply(this,arguments);if(isBank())mountPanel();else X=null;return r};
 const redraw=async()=>{const c=await cfg(S.exam),b=document.getElementById('expanel');if(b){b.innerHTML=panelHTML(c);info(c)}};
 const tog=(arr,v)=>arr.includes(v)?(arr.length>1?arr.filter(x=>x!==v):arr):[...arr,v];
 
