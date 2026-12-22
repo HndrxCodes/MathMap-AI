@@ -124,3 +124,13 @@ def test_navigator_levels_have_no_underscore():
     from app.navigator import _lv
     assert _lv("needs_work") == "needs work"
     assert "needs(?:[ _-]" in open("public/app4.js", encoding="utf-8").read()
+
+
+def test_basic_algebra_reading_content():
+    r = READINGS["Aljabar Dasar"]
+    assert r["title"] == "Basic Algebra" and len(r["pages"]) == 7
+    ids = [b["id"] for pg in r["pages"] for b in pg["blocks"] if b["type"] == "widget"]
+    assert ids == ["aval", "aterms", "aexpand", "abalance", "asteps", "aword", "apractice"]
+    js = open("public/app24.js", encoding="utf-8").read()
+    assert all(f"W.{i}=" in js for i in ids)
+    assert c.get("/api/readings").json()["Aljabar Dasar"]["pages"] == 7

@@ -93,6 +93,12 @@ body:has(.rdpage){padding-bottom:calc(10px + env(safe-area-inset-bottom))!import
 :root.dsk .rdw .fx2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:center}
 :root.dsk .rdw .fpg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start}
 :root.dsk .rdw .fpg>.wp:nth-of-type(2){border-top:0;padding-top:2px}
+.atg{margin:0 0 10px}.atg>div{display:flex;flex-wrap:wrap;gap:5px;min-height:34px;align-items:center}
+.atl{display:grid;place-items:center;height:32px;border-radius:7px;font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;font-style:normal;color:#fff;border:2px solid transparent;box-sizing:border-box}
+.atl.ax{width:50px;background:#d14bff}.atl.a1{width:32px;background:#3d6bff}.atl.neg{border:2px dashed #fff}
+.abx{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr)}
+.rdw button{font-variant-ligatures:none;font-feature-settings:"calt" 0}
+.aws{margin:6px 0 12px;line-height:1.6}.awo{flex-direction:column;align-items:stretch}
 @media(min-width:900px){.rdbody{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.rdpage{animation:none}}
 `;
@@ -715,6 +721,171 @@ W.fpractice=el=>{
       ${st[i].sol?`<ol class="lsteps" style="margin-top:10px">${p.sol.map((x,k)=>`<li><span class="ln">${k+1}</span><span class="lt">${inl(x)}</span></li>`).join('')}</ol><div class="lans"><span>Answer</span><div data-at="${i}"></div></div>`:''}</div>`).join('')}</div>`;
     FP.forEach((p,i)=>{el.querySelector(`[data-q="${i}"]`).textContent='$$'+p.q+'$$';const a=el.querySelector(`[data-at="${i}"]`);if(a)a.textContent='$$'+p.a+'$$'});rich2(el)};
   const check=i=>{const v=st[i].val;try{st[i].res=checkFactored(v,FP[i].e)}catch(e){st[i].res='bad'}draw()};
+  el.addEventListener('input',e=>{const d=e.target.dataset;if(d&&d.in!==undefined)st[+d.in].val=e.target.value});
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.ck!==undefined)return check(+d.ck);
+    if(d.hn!==undefined){st[+d.hn].hint=!st[+d.hn].hint;return draw()}
+    if(d.sl!==undefined){st[+d.sl].sol=!st[+d.sl].sol;return draw()}});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.in!==undefined)check(+e.target.dataset.in)});
+  draw();
+};
+
+/* ========== Aljabar Dasar: alat interaktif ========== */
+const sgn=v=>v<0?'−'+(-v):String(v);
+const lx=(a,b)=>{const t=a?(a===1?'x':a===-1?'−x':sgn(a)+'x'):'';return t?(b?t+(b<0?' − ':' + ')+Math.abs(b):t):sgn(b)};
+const tex=(a,b)=>lx(a,b).replace(/−/g,'-');
+
+/* A1: substitusi. [tex, fungsi, langkah] */
+const AV=[
+  {n:'3x + 2',t:'3x+2',f:x=>3*x+2,s:x=>`3(${x})+2=${3*x}+2=${3*x+2}`},
+  {n:'10 − 2x',t:'10-2x',f:x=>10-2*x,s:x=>`10-2(${x})=10${x<0?'+'+(-2*x):'-'+2*x}=${10-2*x}`},
+  {n:'x² + 1',t:'x^2+1',f:x=>x*x+1,s:x=>`(${x})^2+1=${x*x}+1=${x*x+1}`},
+  {n:'4(x − 1)',t:'4(x-1)',f:x=>4*(x-1),s:x=>`4(${x}-1)=4(${x-1})=${4*(x-1)}`},
+];
+W.aval=el=>{
+  let ei=0,x=2;
+  const draw=()=>{const z=AV[ei];
+    el.querySelector('[data-lx]').textContent=sgn(x);
+    el.querySelector('[data-r=x]').textContent=sgn(x);el.querySelector('[data-r=v]').textContent=sgn(z.f(x));
+    texTo(el.querySelector('#avs'),z.s(x))};
+  const build=()=>{el.innerHTML=head('Try it · put a number in','Choose an expression, then slide x')+chipRow(AV.map(z=>z.n),ei,'data-wp')+`<div class="wf" id="avf"></div>`
+      +slider('x','x',-6,6,x)+`<div class="wr"><div><small>number in</small><b data-r="x"></b></div><div><small>value out</small><b data-r="v"></b></div></div><div class="wf" id="avs" aria-live="polite"></div>`;
+    texTo(el.querySelector('#avf'),AV[ei].t);draw()};
+  el.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.s==='x'){x=+e.target.value;draw()}});
+  el.addEventListener('click',e=>{const b=e.target.closest('button[data-wp]');if(b){ei=+b.dataset.wp;build()}});
+  build();
+};
+
+/* A2: ubin suku sejenis: (a x + b) + (c x + d) */
+W.aterms=el=>{
+  const v={a:4,b:3,c:-1,d:5};
+  const tiles=(n,cls)=>Array.from({length:Math.abs(n)},()=>`<i class="atl ${cls}${n<0?' neg':''}">${n<0?'−':''}${cls==='ax'?'x':'1'}</i>`).join('');
+  const draw=()=>{const A=v.a+v.c,B=v.b+v.d;
+    for(const k in v)el.querySelector(`[data-l${k}]`).textContent=sgn(v[k]);
+    el.querySelector('[data-g1]').innerHTML=tiles(v.a,'ax')+tiles(v.b,'a1')||'<span class="mut">nothing</span>';
+    el.querySelector('[data-g2]').innerHTML=tiles(v.c,'ax')+tiles(v.d,'a1')||'<span class="mut">nothing</span>';
+    texTo(el.querySelector('#atf'),`(${tex(v.a,v.b)})+(${tex(v.c,v.d)})=${tex(A,B)}`);
+    const zx=Math.min(Math.abs(v.a),Math.abs(v.c))*(v.a*v.c<0),z1=Math.min(Math.abs(v.b),Math.abs(v.d))*(v.b*v.d<0);
+    el.querySelector('.wv').innerHTML=`x tiles: ${sgn(v.a)} and ${sgn(v.c)} give <b>${sgn(A)}</b>. Unit tiles: ${sgn(v.b)} and ${sgn(v.d)} give <b>${sgn(B)}</b>.${zx||z1?' A tile and its negative cancel to zero.':''}`};
+  el.innerHTML=head('Try it · collect like terms','Set the two groups')+`<div class="wf" id="atf"></div>`
+    +two(`<div class="atg"><small class="fsm">first group</small><div data-g1></div></div><div class="atg"><small class="fsm">second group</small><div data-g2></div></div><div class="wlg"><span><i class="sw" style="background:${FPINK}"></i>x tile</span><span><i class="sw" style="background:${FBLUE}"></i>unit tile</span><span><i class="sw" style="background:transparent;border:2px dashed #d5d8f7"></i>dashed = negative</span></div>`,
+      slider('a','x tiles, group 1',-5,5,v.a)+slider('b','units, group 1',-5,5,v.b)+slider('c','x tiles, group 2',-5,5,v.c)+slider('d','units, group 2',-5,5,v.d)+`<div class="wv" aria-live="polite"></div>`);
+  el.addEventListener('input',e=>{const s=e.target.dataset&&e.target.dataset.s;if(s in v){v[s]=+e.target.value;draw()}});
+  draw();
+};
+
+/* A3: distributif k(x + c) */
+W.aexpand=el=>{
+  let k=3,c=4;
+  const draw=()=>{const m=k*c;
+    el.querySelector('[data-lk]').textContent=sgn(k);el.querySelector('[data-lc]').textContent=sgn(c);
+    el.querySelector('[data-b]').innerHTML=`<div class="fh">×</div><div class="fh">x</div><div class="fh">${c<0?'−'+(-c):'+'+c}</div><div class="fh">${sgn(k)}</div><div style="background:${FPINK}">${k?lx(k,0):'0'}</div><div style="background:${FBLUE}">${sgn(m)}</div>`;
+    texTo(el.querySelector('#aef'),`${k}(${tex(1,c)})=${tex(k,m)}`);
+    const o=el.querySelector('.wv');
+    o.innerHTML=k<0?`The multiplier is negative, so <b>both signs flip</b>: ${sgn(k)} × x = ${lx(k,0)} and ${sgn(k)} × ${sgn(c)} = ${sgn(m)}.`:`${sgn(k)} multiplies <b>both</b> pieces: ${sgn(k)} × x and ${sgn(k)} × ${sgn(c)}.`};
+  el.innerHTML=head('Try it · one number, every term','Change the multiplier and the bracket')+`<div class="wf" id="aef"></div>`
+    +two(`<div class="fbx abx" data-b aria-label="The two products inside the bracket"></div>`,slider('k','multiplier',-5,5,k)+slider('c','number in the bracket',-6,6,c)+`<div class="wv" aria-live="polite"></div>`);
+  el.addEventListener('input',e=>{const s=e.target.dataset&&e.target.dataset.s;if(s==='k')k=+e.target.value;else if(s==='c')c=+e.target.value;else return;draw()});
+  draw();
+};
+
+/* A4: timbangan. a x + b = c. Langkah: [operasi, angka] */
+const BAL=[
+  {a:3,b:2,c:14,o:[['−',2],['÷',3],['+',2]]},
+  {a:2,b:-5,c:9,o:[['+',5],['÷',2],['−',5]]},
+  {a:4,b:6,c:-2,o:[['−',6],['÷',4],['+',6]]},
+  {a:5,b:-3,c:17,o:[['+',3],['÷',5],['−',3]]},
+];
+W.abalance=el=>{
+  let ei=0,s,log,msg;
+  const reset=()=>{const z=BAL[ei];s={a:z.a,b:z.b,c:z.c};log=[tex(z.a,z.b)+'='+z.c];msg=null};
+  const build=()=>{const z=BAL[ei],done=s.a===1&&s.b===0;
+    const pan=(x,t,col)=>`<rect x="${x-62}" y="62" width="124" height="44" rx="10" fill="${col}"/><text x="${x}" y="90" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">${t}</text><line x1="${x-62}" x2="${x+62}" y1="110" y2="110" stroke="#d5d8f7" stroke-width="3" stroke-linecap="round"/><line x1="${x}" x2="${x}" y1="110" y2="124" stroke="#d5d8f7" stroke-width="3"/>`;
+    el.innerHTML=head('Try it · keep the balance','Get x alone')+chipRow(BAL.map(y=>lx(y.a,y.b)+' = '+sgn(y.c)),ei,'data-wp')
+      +two(`<svg viewBox="0 46 320 130" role="img" aria-label="Balance scale: ${E(lx(s.a,s.b))} equals ${s.c}">${pan(82,lx(s.a,s.b),FPINK)}${pan(238,sgn(s.c),FBLUE)}<line x1="82" x2="238" y1="125" y2="125" stroke="#d5d8f7" stroke-width="4" stroke-linecap="round"/><path d="M160 125 L144 164 L176 164 Z" fill="${FAMB}"/><text x="160" y="90" text-anchor="middle" font-size="22" font-weight="700" fill="#d5d8f7">=</text></svg>`,
+        `<small class="fsm" style="margin-bottom:6px">apply to both sides</small><div class="wc" role="group" aria-label="Operation on both sides">${z.o.map((o,i)=>`<button data-wg="${i}" ${done?'disabled':''}>${o[0]} ${o[1]}</button>`).join('')}<button data-rs="1">Start again</button></div><div aria-live="polite">${done?`<div class="wv ok"><b>Solved:</b> x = ${sgn(s.c)}. Check: ${z.a}(${sgn(s.c)}) ${z.b<0?'−':'+'} ${Math.abs(z.b)} = ${sgn(z.c)}.</div>`:`<div class="wv ${msg?'no':'am'}">${msg||'Which move brings x closer to being alone?'}</div>`}</div>`)
+      +`<div class="wf" id="abl"></div>`;
+    texTo(el.querySelector('#abl'),log.join('\\;\\Rightarrow\\;'))};
+  const move=i=>{const [op,n]=BAL[ei].o[i];msg=null;
+    if(op==='÷'){if(s.b!==0){msg='Allowed, but it creates fractions. Remove the number beside x first.';return build()}s={a:s.a/n,b:0,c:s.c/n}}
+    else{const d=op==='+'?n:-n;if(Math.abs(s.b+d)>Math.abs(s.b)){msg=`That keeps the scale level, but moves away from x alone. Undo ${s.b<0?'− '+(-s.b):'+ '+s.b} instead.`;return build()}s={a:s.a,b:s.b+d,c:s.c+d}}
+    log.push(tex(s.a,s.b)+'='+s.c);build()};
+  el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.dataset.wp!==undefined){ei=+t.dataset.wp;reset();return build()}
+    if(t.dataset.rs!==undefined){reset();return build()}
+    if(t.dataset.wg!==undefined){const i=+t.dataset.wg;move(i);const n=el.querySelector(`[data-wg="${i}"]:not([disabled])`)||el.querySelector('[data-rs]');n.focus({preventScroll:true})}});
+  reset();build();
+};
+
+/* A5: persamaan panjang, baris demi baris [keterangan, tex] */
+const AS=[
+  {n:'x on both sides',l:[['Start','5(x+2)=3x+16'],['Expand the bracket','5x+10=3x+16'],['Subtract 3x from both sides','2x+10=16'],['Subtract 10 from both sides','2x=6'],['Divide both sides by 2','x=3']]},
+  {n:'two fractions',l:[['Start','\\dfrac{x+3}{2}=\\dfrac{x-1}{3}'],['Multiply both sides by 6','3(x+3)=2(x-1)'],['Expand','3x+9=2x-2'],['Subtract 2x from both sides','x+9=-2'],['Subtract 9 from both sides','x=-11']]},
+  {n:'minus before a bracket',l:[['Start','5-2(x-3)=3x-4(1-x)'],['Expand, watching the signs','5-2x+6=3x-4+4x'],['Collect each side','11-2x=7x-4'],['Add 2x to both sides','11=9x-4'],['Add 4 to both sides','15=9x'],['Divide by 9 and simplify','x=\\dfrac{5}{3}']]},
+  {n:'no solution',l:[['Start','2(x+1)=2x+5'],['Expand','2x+2=2x+5'],['Subtract 2x: this is false, so no number works','2=5']]},
+];
+W.asteps=el=>{
+  let ei=0,k=1;
+  const build=()=>{const z=AS[ei],end=k>=z.l.length;
+    el.innerHTML=head('Try it · one line at a time','Guess the move, then reveal it')+chipRow(AS.map(y=>y.n),ei,'data-wp')
+      +`<ol class="lsteps" aria-live="polite" style="margin-top:12px">${z.l.slice(0,k).map((r,i)=>`<li><span class="ln">${i+1}</span><span class="lt"><small class="fsm">${r[0]}</small><span data-a="${i}"></span></span></li>`).join('')}</ol><div class="wc"><button class="wbt p" data-nx="1">${end?'Start again':'Show the next line'}</button></div>`;
+    z.l.slice(0,k).forEach((r,i)=>{el.querySelector(`[data-a="${i}"]`).textContent='$'+r[1]+'$'});rich2(el)};
+  el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.dataset.wp!==undefined){ei=+t.dataset.wp;k=1;return build()}
+    if(t.dataset.nx!==undefined){k=k>=AS[ei].l.length?1:k+1;build();el.querySelector('[data-nx]').focus({preventScroll:true})}});
+  build();
+};
+
+/* A6: soal cerita: pilih persamaan yang benar */
+const AW=[
+  {q:'Maya has x stickers. Ben has 5 more than twice as many. Together they have 38. How many does Maya have?',o:['x + (2x + 5) = 38','x + 2(x + 5) = 38','2x + 5 = 38'],r:0,w:['','2(x + 5) doubles the 5 as well. Ben has twice Maya’s number, then 5 more.','That counts only Ben. The 38 is both of them together.'],s:'3x+5=38\\;\\Rightarrow\\;3x=33\\;\\Rightarrow\\;x=11',a:'Maya has 11 stickers and Ben has 27.'},
+  {q:'A theatre sold 40 tickets for 245 dollars. Adult tickets cost 8 dollars and child tickets 5 dollars. How many adult tickets x were sold?',o:['8x + 5x = 245','8x + 5(40 − x) = 245','8x + 5(x − 40) = 245'],r:1,w:['That gives adults and children the same count x. The children are the rest of the 40.','','x − 40 is negative here. The number of child tickets is 40 − x.'],s:'8x+200-5x=245\\;\\Rightarrow\\;3x=45\\;\\Rightarrow\\;x=15',a:'15 adult tickets and 25 child tickets.'},
+  {q:'A taxi charges 4 dollars to start and 2 dollars per kilometre. A ride costs 18 dollars. How far is it, in x km?',o:['4x + 2 = 18','(4 + 2)x = 18','4 + 2x = 18'],r:2,w:['The 4 is paid once. The 2 is the part that repeats for each kilometre.','That charges the start fee again on every kilometre.',''],s:'2x=14\\;\\Rightarrow\\;x=7',a:'The ride is 7 km.'},
+];
+W.aword=el=>{
+  let i=0,pick=-1;
+  const build=()=>{const z=AW[i];
+    el.innerHTML=head('Try it · choose the equation',`Story ${i+1} of ${AW.length}`)+`<p class="aws">${E(z.q)}</p><div class="wc awo" role="group" aria-label="Equations">${z.o.map((t,k)=>`<button data-wg="${k}" class="${k===pick?'on':''}" aria-pressed="${k===pick}">${E(t)}</button>`).join('')}</div><div id="awr" aria-live="polite"></div><div class="wc" style="margin-top:12px"><button class="wbt p" data-nx="1">Next story</button></div>`;
+    const o=el.querySelector('#awr');
+    if(pick<0){o.innerHTML='<div class="wv am">Which equation says what the story says?</div>';return}
+    if(pick!==z.r){o.innerHTML=`<div class="wv no">${E(z.w[pick])}</div>`;return}
+    o.innerHTML=`<div class="wf" id="aws"></div><div class="wv ok"><b>Right.</b> ${E(z.a)}</div>`;texTo(o.querySelector('#aws'),z.s)};
+  el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.dataset.wg!==undefined){pick=+t.dataset.wg;build();el.querySelector(`[data-wg="${pick}"]`).focus({preventScroll:true})}
+    else if(t.dataset.nx!==undefined){i=(i+1)%AW.length;pick=-1;build();el.querySelector('[data-nx]').focus({preventScroll:true})}});
+  build();
+};
+
+/* A7: latihan. kind 'simp' = ekspresi sudah sederhana; 'solve' = nilai x */
+function checkAlgebra(input,p){
+  let s=String(input).toLowerCase().replace(/\s+/g,'').replace(/−|–/g,'-');
+  if(p.kind==='solve'){s=s.replace(/^x=/,'');if(!s||s.includes('x'))throw new Error('number');const v=mmExpr.compile(s).f(0);return Math.abs(v-p.v)<=5e-4?'ok':'wrong'}
+  const f=mmExpr.compile(s).f,g=mmExpr.compile(p.e).f;
+  if(![-2.5,-1,0,0.5,2,3].every(x=>Math.abs(f(x)-g(x))<1e-7*Math.max(1,Math.abs(g(x)))))return 'wrong';
+  const terms=s.replace(/^[+-]/,'').split(/[+-]/);
+  if(s.includes('(')||terms.filter(t=>t.includes('x')).length>1||terms.filter(t=>!t.includes('x')).length>1)return 'long';
+  return 'ok';
+}
+const AP=[
+  {kind:'simp',q:'7x-2+3x+9',e:'10x+7',a:'10x+7',ask:'Simplify',hint:'Collect the x terms, then the numbers.',sol:['$7x+3x=10x$.','$-2+9=7$.']},
+  {kind:'simp',q:'3(2x-5)-2(x-4)',e:'4x-7',a:'4x-7',ask:'Expand and simplify',hint:'The second multiplier is −2, so both of its signs matter.',sol:['$3(2x-5)=6x-15$ and $-2(x-4)=-2x+8$.','Collect: $4x-7$.']},
+  {kind:'solve',q:'4x+9=1',v:-2,a:'x=-2',ask:'Solve',hint:'Remove the 9 first.',sol:['Subtract $9$: $4x=-8$.','Divide by $4$: $x=-2$.']},
+  {kind:'solve',q:'6(x-1)=2x+10',v:4,a:'x=4',ask:'Solve',hint:'Expand, then bring the x terms together.',sol:['$6x-6=2x+10$.','$4x=16$, so $x=4$.']},
+  {kind:'solve',q:'\\dfrac{x}{3}-2=\\dfrac{x}{5}',v:15,a:'x=15',ask:'Solve',hint:'Multiply every term by 15.',sol:['$5x-30=3x$.','$2x=30$, so $x=15$.']},
+  {kind:'solve',q:'3x-4=20',text:'Three times a number, minus 4, is 20. What is the number?',v:8,a:'x=8',ask:'Word problem',hint:'Write it as an equation in x first.',sol:['$3x-4=20$.','$3x=24$, so $x=8$.']},
+];
+const APMSG={ok:'<b>Correct.</b> Nice work.',wrong:'<b>Not yet.</b> Check the signs, or open the hint.',long:'That has the right value, but it can still be tidied. Remove brackets and combine like terms.',bad:'Type it like <b>4x-7</b>.',num:'Type a number, like <b>-2</b> or <b>5/3</b>.'};
+W.apractice=el=>{
+  const st=AP.map(()=>({val:'',res:null,hint:false,sol:false}));
+  const draw=()=>{
+    el.innerHTML=head('Your turn','Simplify or solve')+`<div class="fpg">${AP.map((p,i)=>`<div class="wp"><div class="pk">Problem ${i+1} · ${E(p.ask)}</div>${p.text?`<p class="aws">${E(p.text)}</p>`:`<div class="pq" data-q="${i}"></div>`}
+      <div class="wi"><label>${p.kind==='solve'?'x =':'='} <input data-in="${i}" value="${E(st[i].val)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer to problem ${i+1}"></label><button class="wbt p" data-ck="${i}">Check</button></div>
+      <div class="wc"><button class="wbt" data-hn="${i}">${st[i].hint?'Hide hint':'Hint'}</button><button class="wbt" data-sl="${i}">${st[i].sol?'Hide solution':'Show solution'}</button></div>
+      <div aria-live="polite">${st[i].res?`<div class="wv ${st[i].res==='ok'?'ok':st[i].res==='wrong'?'no':'am'}">${APMSG[st[i].res]}</div>`:''}</div>
+      ${st[i].hint?`<div class="wv am">${inl(p.hint)}</div>`:''}
+      ${st[i].sol?`<ol class="lsteps" style="margin-top:10px">${p.sol.map((x,k)=>`<li><span class="ln">${k+1}</span><span class="lt">${inl(x)}</span></li>`).join('')}</ol><div class="lans"><span>Answer</span><div data-at="${i}"></div></div>`:''}</div>`).join('')}</div>`;
+    AP.forEach((p,i)=>{const q=el.querySelector(`[data-q="${i}"]`);if(q)q.textContent='$$'+p.q+'$$';const a=el.querySelector(`[data-at="${i}"]`);if(a)a.textContent='$$'+p.a+'$$'});rich2(el)};
+  const check=i=>{try{st[i].res=checkAlgebra(st[i].val,AP[i])}catch(e){st[i].res=AP[i].kind==='solve'?'num':'bad'}draw()};
   el.addEventListener('input',e=>{const d=e.target.dataset;if(d&&d.in!==undefined)st[+d.in].val=e.target.value});
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
     if(d.ck!==undefined)return check(+d.ck);

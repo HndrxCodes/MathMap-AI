@@ -78,14 +78,18 @@ async function fetchUsage(pocket){
 let hadAmsg=false,seen={tutor:false,navigator:false};
 function growAmsg(el){
   if(!el.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const h=el.getBoundingClientRect().height;
+  /* tinggi layout asli: getBoundingClientRect ikut terskala animasi masuk .agent, sehingga kurang ~3px dan "melompat" di akhir */
+  const h=parseFloat(getComputedStyle(el).height);
   if(!h)return;
-  const gap=parseFloat(getComputedStyle(el.parentNode).rowGap)||12;
+  const box=el.parentNode,gap=parseFloat(getComputedStyle(box).rowGap)||12;
+  const opt={duration:520,easing:'cubic-bezier(.2,.8,.2,1)'};
   el.style.overflow='hidden';
+  /* celah dianimasikan di induknya (margin negatif membuat awal gerakan tertahan) */
+  box.animate([{rowGap:'0px'},{rowGap:gap+'px'}],opt);
   const an=el.animate([
-    {height:'0px',marginBottom:(-gap)+'px',opacity:0,transform:'translateY(-6px)'},
-    {height:h+'px',marginBottom:'0px',opacity:1,transform:'none'}
-  ],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'});
+    {height:'0px',minHeight:'0px',opacity:0,transform:'translateY(-6px)'},
+    {height:h+'px',minHeight:'0px',opacity:1,transform:'none'}
+  ],opt);
   an.onfinish=an.oncancel=()=>{el.style.overflow=''};
 }
 new MutationObserver(()=>{

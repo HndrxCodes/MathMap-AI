@@ -164,3 +164,18 @@ KaTeX and Google Fonts CDNs are blocked in the sandbox, so tests route the KaTeX
 ## 9. Open points
 - The owner has not yet decided whether to write lessons for the remaining topics; Limits and Quadratic Equations are the pilot.
 - Real-device check of the scroll resume and slider feel is still needed.
+
+## Basic Algebra (patch 0044)
+
+File: `app/readings/basic-algebra.md`, concept `Aljabar Dasar`, 7 pages. Widgets in `public/app24.js`:
+`aval` (substitution), `aterms` (like-term tiles), `aexpand` (distributive law), `abalance` (balance scale),
+`asteps` (long equations line by line), `aword` (word problem to equation), `apractice` (6 problems; `kind:'simp'`
+needs a collected expression without brackets, `kind:'solve'` needs a number).
+
+Notes: `.rdw button` disables font ligatures, otherwise "3x + 2" is drawn with a times sign. Maths check:
+`python3 tools/verify_basic_algebra_reading.py`.
+
+## Agent card animation (patch 0044)
+
+`growAmsg` in `public/app20.js` measures the text with `getComputedStyle(el).height`, not `getBoundingClientRect()`:
+the card is scaled while it enters, which made the measured height ~3px short and caused a jump at the end.
