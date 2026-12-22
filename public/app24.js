@@ -367,14 +367,13 @@ W.factor=el=>{
 };
 
 /* ---------- alat Q3: area model completing the square ---------- */
-const SQ={a:[C.bl,C.vi,C.mg],b:[C.cy,C.bl],c:C.am};
+const SQ={a:C.mg,b:C.bl,c:C.am};
 W.square=el=>{
   let X=4,B=6,corner=false;
   const draw=()=>{const h=B/2,u=200/(X+h),ox=14,oy=10,s=X*u,t=h*u;
     const svg=el.querySelector('svg');
     const bx2=(x,y,w,hh,fill,txt,tc)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${fill}" stroke="rgba(255,255,255,.4)" stroke-width="1"/>`+(txt&&w>=46&&hh>=26?`<text x="${x+w/2}" y="${y+hh/2+5}" text-anchor="middle" font-size="15" font-weight="700" fill="${tc||'#fff'}" font-family="Plus Jakarta Sans,system-ui,sans-serif">${txt}</text>`:'');
-    svg.innerHTML=`<defs><linearGradient id="sqA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${SQ.a[0]}"/><stop offset=".55" stop-color="${SQ.a[1]}"/><stop offset="1" stop-color="${SQ.a[2]}"/></linearGradient><linearGradient id="sqB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${SQ.b[0]}"/><stop offset="1" stop-color="${SQ.b[1]}"/></linearGradient></defs>`
-      +bx2(ox,oy,s,s,'url(#sqA)','x²')+bx2(ox+s,oy,t,s,'url(#sqB)','')+bx2(ox,oy+s,s,t,'url(#sqB)','')
+    svg.innerHTML=bx2(ox,oy,s,s,SQ.a,'x²')+bx2(ox+s,oy,t,s,SQ.b,'')+bx2(ox,oy+s,s,t,SQ.b,'')
       +(corner?bx2(ox+s,oy+s,t,t,SQ.c,'(b/2)²','#2a1d00'):`<rect x="${ox+s}" y="${oy+s}" width="${t}" height="${t}" fill="none" stroke="${SQ.c}" stroke-width="2" stroke-dasharray="5 4"/>`);
     const x2=X*X,bx=B*X,cn=h*h,tot=(X+h)*(X+h);
     el.querySelector('[data-r=a]').textContent=nf(x2);el.querySelector('[data-r=b]').textContent=nf(bx);el.querySelector('[data-r=c]').textContent=nf(cn);el.querySelector('[data-r=t]').textContent=nf(tot);
@@ -387,7 +386,7 @@ W.square=el=>{
     texTo(el.querySelector('#sqf'),'x^2+'+nf(B)+'x+'+nf(cn)+'=(x+'+nf(h)+')^2')};
   el.innerHTML=head('Try it · build the square','Move x and b, then add the corner')
     +`<div class="wf" id="sqf"></div><svg viewBox="0 0 320 230" role="img" aria-label="Area model: a square of side x, two strips and a missing corner"></svg>`
-    +`<div class="wlg"><span><i class="sw" style="background:linear-gradient(90deg,${SQ.a[0]},${SQ.a[1]} 55%,${SQ.a[2]})"></i>x²</span><span><i class="sw" style="background:linear-gradient(90deg,${SQ.b[0]},${SQ.b[1]})"></i>two strips, b/2 by x</span><span><i class="sw" style="background:${SQ.c}"></i>missing corner</span></div>`
+    +`<div class="wlg"><span><i class="sw" style="background:${SQ.a}"></i>x²</span><span><i class="sw" style="background:${SQ.b}"></i>two strips, b/2 by x</span><span><i class="sw" style="background:${SQ.c}"></i>missing corner</span></div>`
     +`<div class="wsl-l"><span>x = <b data-lx></b></span></div><input class="wsl" data-s="x" type="range" min="1" max="8" step="0.5" value="${X}" aria-label="x">`
     +`<div class="wsl-l"><span>b = <b data-lb></b></span></div><input class="wsl" data-s="b" type="range" min="1" max="10" step="1" value="${B}" aria-label="b">`
     +`<div class="wc"><button class="wbt p" data-cn="1"></button></div>`

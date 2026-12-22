@@ -29,7 +29,7 @@ Page UI
 - In Master a topic, `Read the lesson` / `Continue reading` and `Start topic test` have the same width, height and text size.
 - The `Full lesson` tag is small, sits at the top right like the `Recommended` tag, with a corner radius concentric with the card frame.
 - Slider thumbs are pink (`#d14bff`, the same as the dot in the Quadratic page 1 widget) with a white ring, for contrast. This applies to every slider.
-- A legend must show exactly the same colour as the drawn shape (same gradient, same direction). Colours follow MathMap: blue `#3d6bff`, violet `#8b5cf6`, magenta `#d14bff`, cyan `#22d3ee`; amber `#fbbf24` for the "missing" or warning element.
+- A legend must show exactly the same colour as the drawn shape (a solid fill uses the same hex; a gradient uses the same direction). Colours follow MathMap: blue `#3d6bff`, violet `#8b5cf6`, magenta `#d14bff`, cyan `#22d3ee`; amber `#fbbf24` for the "missing" or warning element.
 
 Persistence
 - Refresh keeps the same page and the same scroll position.
@@ -111,7 +111,7 @@ Rules learned the hard way
 - Use `data-w*` style attribute names (`data-wp`, `data-wc`, `data-we`, `data-wh`, `data-wa`, ...). Names like `data-e`, `data-h`, `data-p`, `data-c`, `data-t` collide with the app's global click handlers and re-render the whole page.
 - Do not put text labels inside small SVG shapes; use an HTML legend. Only draw text when the block is large enough.
 - Widget CSS must not style KaTeX's own SVGs (the radical sign disappears). Scope with `svg:not(.katex *)`.
-- A legend swatch must use the same gradient and direction as the shape. Use `x1=0 y1=0 x2=1 y2=0` in the SVG gradient and `linear-gradient(90deg, ...)` in CSS.
+- A legend swatch must use the same colour as the shape. The area model uses solid fills: magenta for x², blue for the two strips, amber for the missing corner.
 - Sliders need `-webkit-appearance:none` on the input itself, or the custom thumb colour is ignored.
 - Each page only has its own widgets in the DOM. Tests must navigate to the page first.
 
