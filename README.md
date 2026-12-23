@@ -142,7 +142,7 @@ flowchart LR
 | Backend | FastAPI in `app/` |
 | Data | PostgreSQL (Neon) in production, SQLite for local development |
 | Accounts | Guest sessions in HttpOnly cookies, optional Google sign-in, ownership checks on student data |
-| Models | NVIDIA Nemotron 3 Super through Nebius Token Factory, with a Qwen fallback |
+| Models | NVIDIA Nemotron 3.5 Super through Nebius Token Factory, with a Qwen fallback |
 | Hosting | Vercel |
 
 **How a level is decided.** Mastery is `(correct + 1) / (total + 2)`, so two or three answers never claim more than they show. `0.70` or higher is **Strong**, `0.45` or higher is **Developing**, and below that is **Needs work**.

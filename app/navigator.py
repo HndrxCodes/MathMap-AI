@@ -330,7 +330,7 @@ def _run(sid, msg, hist):
     fb = getattr(clients, "FALLBACK_MODEL", None)
     if fb and fb != main:
         models.append(fb)
-    cap = int(os.environ.get("NAV_MAX_TOKENS", "1500") or 1500)
+    cap = int(os.environ.get("NAV_MAX_TOKENS", "4000") or 4000)
     started = time.time()
     for attempt, model in enumerate(models):
         A, trace, msgs = [], [], list(base)

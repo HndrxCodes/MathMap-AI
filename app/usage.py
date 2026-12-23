@@ -19,6 +19,7 @@ import time
 from app.db import conn
 
 PRICES = {
+    "nvidia/nemotron-3.5-super-vl": (0.30, 0.90, 0.06),
     "nvidia/nemotron-3-super-120b-a12b": (0.30, 0.90, 0.06),
     "qwen/qwen3-30b-a3b-instruct-2507": (0.10, 0.30, None),
 }

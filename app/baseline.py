@@ -1010,7 +1010,7 @@ def _tutor_call(clients, model, msgs, used=None, sid=None):
     from app import usage
     fb = getattr(clients, "FALLBACK_MODEL", None)
     tries = [model, model] + ([fb] if fb and fb != model else [])
-    cap = int(os.environ.get("TUTOR_MAX_TOKENS", "2000") or 2000)
+    cap = int(os.environ.get("TUTOR_MAX_TOKENS", "4000") or 4000)
     for n, m in enumerate(tries):
         t0 = _t.time()
         try:

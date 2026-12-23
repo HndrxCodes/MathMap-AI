@@ -11,8 +11,9 @@ nebius_client = OpenAI(
     api_key=NEBIUS_API_KEY,
 )
 
-ORCHESTRATOR_MODEL = "nvidia/nemotron-3-super-120b-a12b"
-CLASSIFIER_MODEL = "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B"
+# Patch 0049: Nebius menghentikan Nemotron 3 Super dan Nano (21 Des 2026). Pengganti resminya:
+ORCHESTRATOR_MODEL = "nvidia/Nemotron-3.5-Super-VL"
+CLASSIFIER_MODEL = ORCHESTRATOR_MODEL
 # Patch 0030: satu model untuk semua fitur (Tutor, Navigator, pelajaran). DeepSeek tidak dipakai lagi.
 # Variabel lama TUTOR_MODEL di Vercel tidak dibaca lagi; ganti hanya lewat MM_TUTOR_MODEL kalau perlu.
 TUTOR_MODEL = os.getenv("MM_TUTOR_MODEL") or ORCHESTRATOR_MODEL

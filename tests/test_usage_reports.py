@@ -100,7 +100,7 @@ def test_tutor_berhasil_dicatat():
     used = []
     assert B._tutor_call(types.SimpleNamespace(nebius_client=fc, FALLBACK_MODEL=None), "A", msgs, used, sid="s") == "Halo"
     assert used == ["A"] and [(f, ok) for f, _, ok, *_ in _rows()] == [("tutor", 1)]
-    assert fc.calls[0][1] == 2000  # batas panjang jawaban terpasang
+    assert fc.calls[0][1] == 4000  # batas panjang jawaban terpasang
 
 
 def test_tutor_retry_sekali_lalu_berhasil():
@@ -125,7 +125,7 @@ def test_tutor_tanpa_cadangan_menyerah_dengan_pesan_ramah():
 
 
 def test_model_tutor_default_adalah_nemotron():
-    assert clients.TUTOR_MODEL == "nvidia/nemotron-3-super-120b-a12b"
+    assert clients.TUTOR_MODEL == "nvidia/Nemotron-3.5-Super-VL"
     assert clients.MICROLESSON_MODEL == clients.ORCHESTRATOR_MODEL
 
 
