@@ -8,6 +8,7 @@ from app.db import conn
 from app.ratelimit import guard
 
 router = APIRouter(prefix="/api", dependencies=[Depends(owner)])
+RETRY_BUDGET_S = 35  # lewat ini, percobaan ulang model utama dilewati
 LESSON_MIN, PRACTICE_MIN = 3, 6  # perkiraan menit: baca materi / latihan 5 soal
 
 
@@ -266,6 +267,50 @@ def one_action(text, actions):
     return [{"type": "lesson", "concept": pick, "label": "Start learning " + _disp(pick)}]
 
 
+FALLBACK_STYLE = """
+
+LAYOUT (follow this shape; every topic, level and number must come from the tool results):
+<the direct answer in one sentence>
+
+- **<Topic>** level: <level> (<correct>/<answered> correct), <its recurring mistake if the tools list one>.
+- <one or two more short bullets>
+
+| Topic | Level | Suggested action |
+|---|---|---|
+| <Topic> | <level> | <short action> |
+
+<one closing sentence that suggests what to study next>
+>> <short follow-up question>
+Add the table when two or more topics are compared. The tool results you already have are real; do not write tool or function names in the answer."""
+
+
+def _prefill(sid, msg, A, trace, msgs):
+    """Model cadangan sering menjawab tanpa memanggil alat lalu mengarang angka. Server memanggil alat
+    yang relevan lebih dulu (tampil di baris Tools) dan meminta bentuk jawaban yang sama."""
+    want = [("get_progress", {})]
+    topic = next(iter(_topics_in(msg)), None)
+    if topic:
+        want.append(("check_readiness", {"target": _disp(topic)}))
+    m = re.search(r"(\d+)\s*(?:minutes|mins|min|menit)\b", msg, re.I)
+    if m or re.search(r"\b(plan|today|session)\b", msg, re.I):
+        want.append(("build_session_plan", {"minutes": int(m.group(1))} if m else {}))
+    calls, results = [], []
+    for i, (name, args) in enumerate(want):
+        res = IMPL[name](sid, A, args)
+        trace.append({"tool": name, "ok": "error" not in res})
+        calls.append({"id": f"pre_{i}", "type": "function",
+                      "function": {"name": name, "arguments": json.dumps(args)}})
+        results.append({"role": "tool", "tool_call_id": f"pre_{i}", "content": json.dumps(res, ensure_ascii=False)})
+    msgs[0] = {"role": "system", "content": msgs[0]["content"] + FALLBACK_STYLE}
+    msgs.append({"role": "assistant", "content": "", "tool_calls": calls})
+    msgs.extend(results)
+
+
+def _note_empty(sid, model, resp):
+    why = getattr(resp.choices[0], "finish_reason", None)
+    usage.record(sid, "navigator", model, None, ok=False, error=f"empty reply, finish_reason={why}")
+
+
 def _clean(t):
     return re.sub(r"<think>.*?</think>", "", t or "", flags=re.S).strip()
 
@@ -281,16 +326,21 @@ def _run(sid, msg, hist):
     base += [{"role": m.get("role"), "content": str(m.get("content"))[:1200]} for m in hist[-6:]]
     base.append({"role": "user", "content": msg[:600]})
     main = os.environ.get("NAV_MODEL") or clients.ORCHESTRATOR_MODEL
-    models = [main, main]  # model utama dicoba 2 kali, lalu cadangan (kalau FALLBACK_MODEL diisi)
+    models = [main, main, main]  # model utama dicoba 3 kali, lalu cadangan (kalau FALLBACK_MODEL diisi)
     fb = getattr(clients, "FALLBACK_MODEL", None)
     if fb and fb != main:
         models.append(fb)
     cap = int(os.environ.get("NAV_MAX_TOKENS", "1500") or 1500)
+    started = time.time()
     for attempt, model in enumerate(models):
         A, trace, msgs = [], [], list(base)
-        if attempt == 1:
+        if attempt and model == main:
+            if fb and fb != main and time.time() - started > RETRY_BUDGET_S:
+                continue  # fungsi Vercel berhenti di 60 detik: sisakan waktu untuk cadangan
             time.sleep(0.8)
         try:
+            if model != main:
+                _prefill(sid, msg, A, trace, msgs)
             for _ in range(4):
                 t0 = time.time()
                 try:
@@ -305,6 +355,7 @@ def _run(sid, msg, hist):
                     text = _clean(m.content)
                     if text:
                         return text, trace, A, model
+                    _note_empty(sid, model, r)
                     raise RuntimeError("empty reply")
                 msgs.append({"role": "assistant", "content": m.content or "", "tool_calls": [
                     {"id": c.id, "type": "function",
@@ -328,6 +379,7 @@ def _run(sid, msg, hist):
             text = _clean(r.choices[0].message.content)
             if text:
                 return text, trace, A, model
+            _note_empty(sid, model, r)
         except Exception as e:
             print("navigator: model failed", model, repr(e)[:160])
     return None

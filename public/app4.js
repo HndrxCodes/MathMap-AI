@@ -35,6 +35,7 @@ const NAV='Navigator';
 .k-nw{color:#ff7497;font-weight:600}
 .k-tp{color:#b9a8ff;font-weight:600}
 .k-mn{color:#67e8f9;font-weight:600}
+.nvfn{display:inline-block;font:600 .8em/1.3 'JetBrains Mono',ui-monospace,monospace;vertical-align:1px;white-space:nowrap}
 .nvdots{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
 .nvdots i{width:6px;height:6px;border-radius:50%;background:#3d6bff;animation:nvb 1s infinite ease-in-out}
 .nvdots i:nth-child(2){animation-delay:.15s;background:#8b5cf6}
@@ -91,6 +92,7 @@ const NV_TOPIC_RX=new RegExp('\\b('+NV_TOPICS.join('|')+')(?![\\w])','g');
 function nvDecor(s){
   s=s.replace(/\b(HIGH|MEDIUM|LOW)\b(?:[\s-]risk)?|\b(high|medium|low)[\s-]risk\b/g,(m,u,l)=>`<span class="${nvCls[(u||l).toLowerCase()]}">${m}</span>`);
   s=s.replace(/(`?)\b(needs(?:[ _-]|\\_)?work|developing|strong)\b\1/gi,(m,t,k)=>{if(/^needs/i.test(k))k=(k[0]==='N'?'Needs':'needs')+' work';return `<span class="${nvCls[k.toLowerCase()]}">${k}</span>`});
+  s=s.replace(/`?\b(get_progress|check_readiness|build_session_plan|get_history|get_lesson|propose_practice)\b(?:\(\))?`?/g,'<span class="nvtp nvfn">$1</span>');
   s=s.replace(NV_TOPIC_RX,'<span class="k-tp">$1</span>');
   return s.replace(/\b(\d+\s?(?:minutes|mins|min))\b/gi,'<span class="k-mn">$1</span>');
 }
