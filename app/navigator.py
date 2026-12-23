@@ -230,42 +230,6 @@ def fallback_followups(actions):
     return ["Plan my study session", "How have I improved?"]
 
 
-_SUGGEST = re.compile(r"\b(try|start|focus(?:ing)?|practi[cs]e|review|read|learn|study|revisit|strengthen|begin|"
-                      r"tackle|fix|work(?:ing)? on|recommend\w*|next step)\b", re.I)
-
-
-def _topics_in(line):
-    """Topik yang disebut di satu baris, urut sesuai kemunculan."""
-    hit = []
-    for c in B.ORDER:
-        d = _disp(c)
-        m = re.search(r"\b" + re.escape(d[:-1] if d == "Limits" else d) + (r"s?" if d == "Limits" else "") + r"\b", line)
-        if m:
-            hit.append((m.start(), c))
-    return [c for _, c in sorted(hit)]
-
-
-def one_action(text, actions):
-    """Satu tombol saja: jalur belajar topik yang disarankan jawaban (sama seperti di learning path)."""
-    for a in actions or []:
-        if a.get("type") == "scan":  # belum pernah tes: itu langkah yang paling penting
-            return [a]
-    pick = None
-    for line in reversed((text or "").split("\n")):  # ajakan penutup ada di bawah
-        for part in reversed(re.split(r"(?<=[.!?])\s+", line)):
-            found = _topics_in(part) if _SUGGEST.search(part) else []
-            if found:
-                pick = found[0]
-                break
-        if pick:
-            break
-    if not pick:
-        pick = next((a["concept"] for a in actions or [] if a.get("concept")), None)
-    if not pick:
-        return []
-    return [{"type": "lesson", "concept": pick, "label": "Start learning " + _disp(pick)}]
-
-
 def _clean(t):
     return re.sub(r"<think>.*?</think>", "", t or "", flags=re.S).strip()
 
@@ -346,7 +310,7 @@ def navigator_chat(req: NavReq, request: Request):
     text, fups = split_followups(text)
     from app.auth import student_of
     from app.ratelimit import snapshot
-    return {"reply": text, "trace": trace, "actions": one_action(text, A), "model": model,
+    return {"reply": text, "trace": trace, "actions": A, "model": model,
             "followups": fups or fallback_followups(A),
             "usage": snapshot(student_of(request) or req.student_id[:64], "navigator")}
 # END navigator.py

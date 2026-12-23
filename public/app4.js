@@ -42,7 +42,7 @@ const NAV='Navigator';
 @keyframes nvb{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.nvdots i{animation:none}}
 .nvacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.nvacts .btn{flex:1 1 100%;max-width:420px;margin:0;padding:0 16px;min-height:48px;font-size:15px;font-weight:700}
+.nvacts .btn{flex:0 0 auto;padding:0 16px;min-height:40px;font-size:13.5px}
 .nvft{display:flex;align-items:center;gap:2px;margin:12px 0 0 -8px}
 .nvic{width:34px;height:34px;border:0;border-radius:10px;background:none;color:#8d8da8;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
 .nvic:hover{background:rgba(255,255,255,.06);color:#e9e9f5}.nvic:active{transform:scale(.92)}
@@ -101,7 +101,6 @@ const nvCells=l=>l.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>
 function nvFmt(t){
   let out='',gap=false;
   const L=fixMath(t).replace(/\$\$\s*([\s\S]+?)\s*\$\$/g,(m,x)=>'$$'+x.replace(/\s*\n\s*/g,' ')+'$$').split('\n');
-  const solo=L.filter(x=>/^\d+[.)]\s+/.test(x.trim())).length===1; /* satu langkah saja: tanpa nomor */
   for(let i=0;i<L.length;i++){
     const l=L[i].trim();
     if(!l){if(!gap)out+='<div class="nvgap"></div>';gap=true;continue}
@@ -119,7 +118,7 @@ function nvFmt(t){
     m=l.match(/^#{1,6}\s+(.*)$/);
     if(m){out+=`<div class="nvp"><b>${nvInline(m[1])}</b></div>`;continue}
     m=l.match(/^(\d+)[.)]\s+(.*)$/);
-    if(m){out+=solo?`<div class="nvp">${nvInline(m[2])}</div>`:`<div class="nvst"><span class="nvn">${m[1]}</span><span>${nvInline(m[2])}</span></div>`;continue}
+    if(m){out+=`<div class="nvst"><span class="nvn">${m[1]}</span><span>${nvInline(m[2])}</span></div>`;continue}
     m=l.match(/^[-•*]\s+(.*)$/);
     if(m){out+=`<div class="nvbl"><span class="nvd"></span><span>${nvInline(m[1])}</span></div>`;continue}
     out+=`<div class="nvp">${nvInline(l)}</div>`;
