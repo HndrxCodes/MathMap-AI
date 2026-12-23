@@ -122,6 +122,7 @@ def send(req: SendReq, request: Request):
     text, trace, A, model = out
     text, fups = N.split_followups(text)
     fups = fups or N.fallback_followups(A)
+    A = N.one_action(text, A)
     msgs += [{"role": "me", "text": message[:600]},
              {"role": "bot", "text": text, "trace": trace, "actions": A, "model": model, "followups": fups}]
     msgs = msgs[-MAX_MSGS:]
